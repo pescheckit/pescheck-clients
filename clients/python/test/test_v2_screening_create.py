@@ -47,6 +47,10 @@ class TestV2ScreeningCreate(unittest.TestCase):
                     postal_code = '', 
                     house_number = '', 
                     extension = '', ),
+                screened_organisation = pescheck.models.v2_screened_organisation.V2ScreenedOrganisation(
+                    name = '', 
+                    country = 'AD', 
+                    registration_number = '', ),
                 checks = [
                     pescheck.models.v2_screening_check.V2ScreeningCheck(
                         check_type = 'addresscheck', 
@@ -62,22 +66,12 @@ class TestV2ScreeningCreate(unittest.TestCase):
                         profile_check_id = '', 
                         check_type = 'addresscheck', )
                     ],
+                hold_for_screener = True,
                 division_id = ''
             )
         else:
             return V2ScreeningCreate(
                 profile_id = '',
-                candidate = pescheck.models.v2_candidate.V2Candidate(
-                    first_name = '', 
-                    last_name = '', 
-                    email = '', 
-                    initials = '', 
-                    date_of_birth = '', 
-                    gender = '', 
-                    nationality = '', 
-                    postal_code = '', 
-                    house_number = '', 
-                    extension = '', ),
         )
         """
 

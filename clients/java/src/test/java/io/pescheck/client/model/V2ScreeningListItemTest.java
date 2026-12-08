@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import io.pescheck.client.model.V2Candidate;
 import io.pescheck.client.model.V2ScreeningCheckListItem;
 import io.pescheck.client.model.V2ScreeningDetailOrganisation;
+import io.pescheck.client.model.V2ScreeningDetailScreenedOrganisation;
 import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -78,11 +79,27 @@ public class V2ScreeningListItemTest {
     }
 
     /**
+     * Test the property 'subjectType'
+     */
+    @Test
+    public void subjectTypeTest() {
+        // TODO: test subjectType
+    }
+
+    /**
      * Test the property 'candidate'
      */
     @Test
     public void candidateTest() {
         // TODO: test candidate
+    }
+
+    /**
+     * Test the property 'screenedOrganisation'
+     */
+    @Test
+    public void screenedOrganisationTest() {
+        // TODO: test screenedOrganisation
     }
 
     /**

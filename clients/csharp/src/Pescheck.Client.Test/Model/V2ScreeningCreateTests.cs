@@ -73,6 +73,15 @@ namespace Pescheck.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ScreenedOrganisation'
+        /// </summary>
+        [Fact]
+        public void ScreenedOrganisationTest()
+        {
+            // TODO unit test for the property 'ScreenedOrganisation'
+        }
+
+        /// <summary>
         /// Test the property 'Checks'
         /// </summary>
         [Fact]
@@ -88,6 +97,15 @@ namespace Pescheck.Client.Test.Model
         public void ScreeningNotesTest()
         {
             // TODO unit test for the property 'ScreeningNotes'
+        }
+
+        /// <summary>
+        /// Test the property 'HoldForScreener'
+        /// </summary>
+        [Fact]
+        public void HoldForScreenerTest()
+        {
+            // TODO unit test for the property 'HoldForScreener'
         }
 
         /// <summary>

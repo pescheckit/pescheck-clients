@@ -5,16 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProfileId** | **string** |  | 
-**Candidate** | [**V2Candidate**](V2Candidate.md) |  | 
+**Candidate** | Pointer to [**V2Candidate**](V2Candidate.md) | The candidate, for a candidate profile (every profile unless it says organisation). | [optional] 
+**ScreenedOrganisation** | Pointer to [**V2ScreenedOrganisation**](V2ScreenedOrganisation.md) | The organisation, for a profile whose subject_type is organisation. Replaces candidate. | [optional] 
 **Checks** | Pointer to [**[]V2ScreeningCheck**](V2ScreeningCheck.md) |  | [optional] 
 **ScreeningNotes** | Pointer to [**[]V2ScreeningNoteInput**](V2ScreeningNoteInput.md) |  | [optional] 
+**HoldForScreener** | Pointer to **bool** | Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT. | [optional] [default to false]
 **DivisionId** | Pointer to **string** | Create the screening for this department instead of the token&#39;s own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation. | [optional] 
 
 ## Methods
 
 ### NewV2ScreeningCreate
 
-`func NewV2ScreeningCreate(profileId string, candidate V2Candidate, ) *V2ScreeningCreate`
+`func NewV2ScreeningCreate(profileId string, ) *V2ScreeningCreate`
 
 NewV2ScreeningCreate instantiates a new V2ScreeningCreate object
 This constructor will assign default values to properties that have it defined,
@@ -68,6 +70,36 @@ and a boolean to check if the value has been set.
 
 SetCandidate sets Candidate field to given value.
 
+### HasCandidate
+
+`func (o *V2ScreeningCreate) HasCandidate() bool`
+
+HasCandidate returns a boolean if a field has been set.
+
+### GetScreenedOrganisation
+
+`func (o *V2ScreeningCreate) GetScreenedOrganisation() V2ScreenedOrganisation`
+
+GetScreenedOrganisation returns the ScreenedOrganisation field if non-nil, zero value otherwise.
+
+### GetScreenedOrganisationOk
+
+`func (o *V2ScreeningCreate) GetScreenedOrganisationOk() (*V2ScreenedOrganisation, bool)`
+
+GetScreenedOrganisationOk returns a tuple with the ScreenedOrganisation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScreenedOrganisation
+
+`func (o *V2ScreeningCreate) SetScreenedOrganisation(v V2ScreenedOrganisation)`
+
+SetScreenedOrganisation sets ScreenedOrganisation field to given value.
+
+### HasScreenedOrganisation
+
+`func (o *V2ScreeningCreate) HasScreenedOrganisation() bool`
+
+HasScreenedOrganisation returns a boolean if a field has been set.
 
 ### GetChecks
 
@@ -118,6 +150,31 @@ SetScreeningNotes sets ScreeningNotes field to given value.
 `func (o *V2ScreeningCreate) HasScreeningNotes() bool`
 
 HasScreeningNotes returns a boolean if a field has been set.
+
+### GetHoldForScreener
+
+`func (o *V2ScreeningCreate) GetHoldForScreener() bool`
+
+GetHoldForScreener returns the HoldForScreener field if non-nil, zero value otherwise.
+
+### GetHoldForScreenerOk
+
+`func (o *V2ScreeningCreate) GetHoldForScreenerOk() (*bool, bool)`
+
+GetHoldForScreenerOk returns a tuple with the HoldForScreener field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHoldForScreener
+
+`func (o *V2ScreeningCreate) SetHoldForScreener(v bool)`
+
+SetHoldForScreener sets HoldForScreener field to given value.
+
+### HasHoldForScreener
+
+`func (o *V2ScreeningCreate) HasHoldForScreener() bool`
+
+HasHoldForScreener returns a boolean if a field has been set.
 
 ### GetDivisionId
 

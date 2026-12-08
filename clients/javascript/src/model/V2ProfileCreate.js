@@ -39,6 +39,7 @@ class V2ProfileCreate {
     static initialize(obj, name, checks) { 
         obj['name'] = name;
         obj['description'] = '';
+        obj['subject_type'] = 'candidate';
         obj['checks'] = checks;
     }
 
@@ -58,6 +59,9 @@ class V2ProfileCreate {
             }
             if (data.hasOwnProperty('description')) {
                 obj['description'] = ApiClient.convertToType(data['description'], 'String');
+            }
+            if (data.hasOwnProperty('subject_type')) {
+                obj['subject_type'] = ApiClient.convertToType(data['subject_type'], 'String');
             }
             if (data.hasOwnProperty('checks')) {
                 obj['checks'] = ApiClient.convertToType(data['checks'], [V2ProfileCheck]);
@@ -85,6 +89,10 @@ class V2ProfileCreate {
         // ensure the json data is a string
         if (data['description'] && !(typeof data['description'] === 'string' || data['description'] instanceof String)) {
             throw new Error("Expected the field `description` to be a primitive type in the JSON string but got " + data['description']);
+        }
+        // ensure the json data is a string
+        if (data['subject_type'] && !(typeof data['subject_type'] === 'string' || data['subject_type'] instanceof String)) {
+            throw new Error("Expected the field `subject_type` to be a primitive type in the JSON string but got " + data['subject_type']);
         }
         if (data['checks']) { // data not null
             // ensure the json data is an array
@@ -117,12 +125,40 @@ V2ProfileCreate.prototype['name'] = undefined;
 V2ProfileCreate.prototype['description'] = '';
 
 /**
+ * Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * `candidate` - Candidate * `organisation` - Organisation
+ * @member {module:model/V2ProfileCreate.SubjectTypeEnum} subject_type
+ * @default 'candidate'
+ */
+V2ProfileCreate.prototype['subject_type'] = 'candidate';
+
+/**
  * @member {Array.<module:model/V2ProfileCheck>} checks
  */
 V2ProfileCreate.prototype['checks'] = undefined;
 
 
 
+
+
+/**
+ * Allowed values for the <code>subject_type</code> property.
+ * @enum {String}
+ * @readonly
+ */
+V2ProfileCreate['SubjectTypeEnum'] = {
+
+    /**
+     * value: "candidate"
+     * @const
+     */
+    "candidate": "candidate",
+
+    /**
+     * value: "organisation"
+     * @const
+     */
+    "organisation": "organisation"
+};
 
 
 

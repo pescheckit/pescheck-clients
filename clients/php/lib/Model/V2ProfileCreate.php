@@ -59,6 +59,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'name' => 'string',
         'description' => 'string',
+        'subject_type' => 'string',
         'checks' => '\Pescheck\Client\Model\V2ProfileCheck[]'
     ];
 
@@ -72,6 +73,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'name' => null,
         'description' => null,
+        'subject_type' => null,
         'checks' => null
     ];
 
@@ -83,6 +85,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'name' => false,
         'description' => false,
+        'subject_type' => false,
         'checks' => false
     ];
 
@@ -174,6 +177,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'name' => 'name',
         'description' => 'description',
+        'subject_type' => 'subject_type',
         'checks' => 'checks'
     ];
 
@@ -185,6 +189,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'name' => 'setName',
         'description' => 'setDescription',
+        'subject_type' => 'setSubjectType',
         'checks' => 'setChecks'
     ];
 
@@ -196,6 +201,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'name' => 'getName',
         'description' => 'getDescription',
+        'subject_type' => 'getSubjectType',
         'checks' => 'getChecks'
     ];
 
@@ -240,6 +246,21 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const SUBJECT_TYPE_CANDIDATE = 'candidate';
+    public const SUBJECT_TYPE_ORGANISATION = 'organisation';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSubjectTypeAllowableValues()
+    {
+        return [
+            self::SUBJECT_TYPE_CANDIDATE,
+            self::SUBJECT_TYPE_ORGANISATION,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -258,6 +279,7 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], '');
+        $this->setIfExists('subject_type', $data ?? [], 'candidate');
         $this->setIfExists('checks', $data ?? [], null);
     }
 
@@ -293,6 +315,15 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ((mb_strlen($this->container['name']) > 255)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 255.";
+        }
+
+        $allowedValues = $this->getSubjectTypeAllowableValues();
+        if (!is_null($this->container['subject_type']) && !in_array($this->container['subject_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'subject_type', must be one of '%s'",
+                $this->container['subject_type'],
+                implode("', '", $allowedValues)
+            );
         }
 
         if ($this->container['checks'] === null) {
@@ -367,6 +398,43 @@ class V2ProfileCreate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable description cannot be null');
         }
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets subject_type
+     *
+     * @return string|null
+     */
+    public function getSubjectType()
+    {
+        return $this->container['subject_type'];
+    }
+
+    /**
+     * Sets subject_type
+     *
+     * @param string|null $subject_type Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * `candidate` - Candidate * `organisation` - Organisation
+     *
+     * @return self
+     */
+    public function setSubjectType($subject_type)
+    {
+        if (is_null($subject_type)) {
+            throw new \InvalidArgumentException('non-nullable subject_type cannot be null');
+        }
+        $allowedValues = $this->getSubjectTypeAllowableValues();
+        if (!in_array($subject_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'subject_type', must be one of '%s'",
+                    $subject_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['subject_type'] = $subject_type;
 
         return $this;
     }

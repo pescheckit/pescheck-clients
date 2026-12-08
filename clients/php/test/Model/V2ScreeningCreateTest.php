@@ -98,6 +98,15 @@ class V2ScreeningCreateTest extends TestCase
     }
 
     /**
+     * Test attribute "screened_organisation"
+     */
+    public function testPropertyScreenedOrganisation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "checks"
      */
     public function testPropertyChecks()
@@ -110,6 +119,15 @@ class V2ScreeningCreateTest extends TestCase
      * Test attribute "screening_notes"
      */
     public function testPropertyScreeningNotes()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "hold_for_screener"
+     */
+    public function testPropertyHoldForScreener()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

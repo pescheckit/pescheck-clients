@@ -26,6 +26,8 @@ V2ProfileDetail::V2ProfileDetail()
     m_NameIsSet = false;
     m_Is_custom = false;
     m_Is_customIsSet = false;
+    m_Subject_type = utility::conversions::to_string_t("");
+    m_Subject_typeIsSet = false;
     m_ChecksIsSet = false;
     m_Total_priceIsSet = false;
     m_Supported_countries_of_workIsSet = false;
@@ -71,6 +73,11 @@ web::json::value V2ProfileDetail::toJson() const
     {
         
         val[utility::conversions::to_string_t(_XPLATSTR("is_custom"))] = ModelBase::toJson(m_Is_custom);
+    }
+    if(m_Subject_typeIsSet)
+    {
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("subject_type"))] = ModelBase::toJson(m_Subject_type);
     }
     if(m_ChecksIsSet)
     {
@@ -165,6 +172,17 @@ bool V2ProfileDetail::fromJson(const web::json::value& val)
             bool refVal_setIsCustom;
             ok &= ModelBase::fromJson(fieldValue, refVal_setIsCustom);
             setIsCustom(refVal_setIsCustom);
+            
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("subject_type")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setSubjectType;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setSubjectType);
+            setSubjectType(refVal_setSubjectType);
             
         }
     }
@@ -293,6 +311,10 @@ void V2ProfileDetail::toMultipart(std::shared_ptr<MultipartFormData> multipart, 
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("is_custom")), m_Is_custom));
     }
+    if(m_Subject_typeIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("subject_type")), m_Subject_type));
+    }
     if(m_ChecksIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("checks")), m_Checks));
@@ -363,6 +385,12 @@ bool V2ProfileDetail::fromMultiPart(std::shared_ptr<MultipartFormData> multipart
         bool refVal_setIsCustom;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("is_custom"))), refVal_setIsCustom );
         setIsCustom(refVal_setIsCustom);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        utility::string_t refVal_setSubjectType;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))), refVal_setSubjectType );
+        setSubjectType(refVal_setSubjectType);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
@@ -503,6 +531,27 @@ bool V2ProfileDetail::isCustomIsSet() const
 void V2ProfileDetail::unsetIs_custom()
 {
     m_Is_customIsSet = false;
+}
+utility::string_t V2ProfileDetail::getSubjectType() const
+{
+    return m_Subject_type;
+}
+
+
+void V2ProfileDetail::setSubjectType(const utility::string_t& value)
+{
+    m_Subject_type = value;
+    m_Subject_typeIsSet = true;
+}
+
+bool V2ProfileDetail::subjectTypeIsSet() const
+{
+    return m_Subject_typeIsSet;
+}
+
+void V2ProfileDetail::unsetSubject_type()
+{
+    m_Subject_typeIsSet = false;
 }
 std::vector<std::shared_ptr<V2ProfileCheckEntry>> V2ProfileDetail::getChecks() const
 {

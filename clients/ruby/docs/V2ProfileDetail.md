@@ -8,6 +8,7 @@
 | **name** | **String** |  |  |
 | **description** | **String** |  |  |
 | **is_custom** | **Boolean** |  | [optional] |
+| **subject_type** | **String** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional] |
 | **checks** | [**Array&lt;V2ProfileCheckEntry&gt;**](V2ProfileCheckEntry.md) |  | [readonly] |
 | **total_price** | [**V2Money**](V2Money.md) |  | [readonly] |
 | **supported_countries_of_work** | **Array&lt;String&gt;** |  | [readonly] |
@@ -28,6 +29,7 @@ instance = Pescheck::V2ProfileDetail.new(
   name: null,
   description: null,
   is_custom: null,
+  subject_type: null,
   checks: null,
   total_price: null,
   supported_countries_of_work: null,

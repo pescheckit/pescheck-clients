@@ -41,21 +41,20 @@ namespace Pescheck.Client.Model
         /// Initializes a new instance of the <see cref="V2ScreeningCreate" /> class.
         /// </summary>
         /// <param name="profileId">profileId (required).</param>
-        /// <param name="candidate">candidate (required).</param>
+        /// <param name="candidate">The candidate, for a candidate profile (every profile unless it says organisation)..</param>
+        /// <param name="screenedOrganisation">The organisation, for a profile whose subject_type is organisation. Replaces candidate..</param>
         /// <param name="checks">checks.</param>
         /// <param name="screeningNotes">screeningNotes.</param>
+        /// <param name="holdForScreener">Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT. (default to false).</param>
         /// <param name="divisionId">Create the screening for this department instead of the token&#39;s own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation..</param>
-        public V2ScreeningCreate(Guid profileId = default, V2Candidate candidate = default, List<V2ScreeningCheck> checks = default, List<V2ScreeningNoteInput> screeningNotes = default, Guid divisionId = default)
+        public V2ScreeningCreate(Guid profileId = default, V2Candidate candidate = default, V2ScreenedOrganisation screenedOrganisation = default, List<V2ScreeningCheck> checks = default, List<V2ScreeningNoteInput> screeningNotes = default, bool holdForScreener = false, Guid divisionId = default)
         {
             this.ProfileId = profileId;
-            // to ensure "candidate" is required (not null)
-            if (candidate == null)
-            {
-                throw new ArgumentNullException("candidate is a required property for V2ScreeningCreate and cannot be null");
-            }
             this.Candidate = candidate;
+            this.ScreenedOrganisation = screenedOrganisation;
             this.Checks = checks;
             this.ScreeningNotes = screeningNotes;
+            this.HoldForScreener = holdForScreener;
             this.DivisionId = divisionId;
         }
 
@@ -66,10 +65,18 @@ namespace Pescheck.Client.Model
         public Guid ProfileId { get; set; }
 
         /// <summary>
-        /// Gets or Sets Candidate
+        /// The candidate, for a candidate profile (every profile unless it says organisation).
         /// </summary>
-        [DataMember(Name = "candidate", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The candidate, for a candidate profile (every profile unless it says organisation).</value>
+        [DataMember(Name = "candidate", EmitDefaultValue = false)]
         public V2Candidate Candidate { get; set; }
+
+        /// <summary>
+        /// The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+        /// </summary>
+        /// <value>The organisation, for a profile whose subject_type is organisation. Replaces candidate.</value>
+        [DataMember(Name = "screened_organisation", EmitDefaultValue = false)]
+        public V2ScreenedOrganisation ScreenedOrganisation { get; set; }
 
         /// <summary>
         /// Gets or Sets Checks
@@ -82,6 +89,13 @@ namespace Pescheck.Client.Model
         /// </summary>
         [DataMember(Name = "screening_notes", EmitDefaultValue = false)]
         public List<V2ScreeningNoteInput> ScreeningNotes { get; set; }
+
+        /// <summary>
+        /// Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+        /// </summary>
+        /// <value>Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT.</value>
+        [DataMember(Name = "hold_for_screener", EmitDefaultValue = true)]
+        public bool HoldForScreener { get; set; }
 
         /// <summary>
         /// Create the screening for this department instead of the token&#39;s own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
@@ -100,8 +114,10 @@ namespace Pescheck.Client.Model
             sb.Append("class V2ScreeningCreate {\n");
             sb.Append("  ProfileId: ").Append(ProfileId).Append("\n");
             sb.Append("  Candidate: ").Append(Candidate).Append("\n");
+            sb.Append("  ScreenedOrganisation: ").Append(ScreenedOrganisation).Append("\n");
             sb.Append("  Checks: ").Append(Checks).Append("\n");
             sb.Append("  ScreeningNotes: ").Append(ScreeningNotes).Append("\n");
+            sb.Append("  HoldForScreener: ").Append(HoldForScreener).Append("\n");
             sb.Append("  DivisionId: ").Append(DivisionId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

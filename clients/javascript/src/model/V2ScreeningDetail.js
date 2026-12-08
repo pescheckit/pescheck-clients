@@ -15,6 +15,7 @@ import ApiClient from '../ApiClient';
 import V2Candidate from './V2Candidate';
 import V2ScreeningCheckEntry from './V2ScreeningCheckEntry';
 import V2ScreeningDetailOrganisation from './V2ScreeningDetailOrganisation';
+import V2ScreeningDetailScreenedOrganisation from './V2ScreeningDetailScreenedOrganisation';
 import V2ScreeningNote from './V2ScreeningNote';
 
 /**
@@ -30,7 +31,9 @@ class V2ScreeningDetail {
      * @param status {String} 
      * @param organisation {module:model/V2ScreeningDetailOrganisation} 
      * @param profile {module:model/V2ScreeningDetailOrganisation} 
+     * @param subjectType {String} * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
      * @param candidate {module:model/V2Candidate} 
+     * @param screenedOrganisation {module:model/V2ScreeningDetailScreenedOrganisation} 
      * @param checks {Array.<module:model/V2ScreeningCheckEntry>} 
      * @param screeningNotes {Array.<module:model/V2ScreeningNote>} 
      * @param candidateWizardUrl {String} Public wizard URL for the candidate. Null when no check needs candidate input.
@@ -38,9 +41,9 @@ class V2ScreeningDetail {
      * @param createdAt {Date} 
      * @param updatedAt {Date} 
      */
-    constructor(id, status, organisation, profile, candidate, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
+    constructor(id, status, organisation, profile, subjectType, candidate, screenedOrganisation, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
         
-        V2ScreeningDetail.initialize(this, id, status, organisation, profile, candidate, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt);
+        V2ScreeningDetail.initialize(this, id, status, organisation, profile, subjectType, candidate, screenedOrganisation, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt);
     }
 
     /**
@@ -48,12 +51,14 @@ class V2ScreeningDetail {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, status, organisation, profile, candidate, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
+    static initialize(obj, id, status, organisation, profile, subjectType, candidate, screenedOrganisation, checks, screeningNotes, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
         obj['id'] = id;
         obj['status'] = status;
         obj['organisation'] = organisation;
         obj['profile'] = profile;
+        obj['subject_type'] = subjectType;
         obj['candidate'] = candidate;
+        obj['screened_organisation'] = screenedOrganisation;
         obj['checks'] = checks;
         obj['screening_notes'] = screeningNotes;
         obj['candidate_wizard_url'] = candidateWizardUrl;
@@ -85,8 +90,14 @@ class V2ScreeningDetail {
             if (data.hasOwnProperty('profile')) {
                 obj['profile'] = V2ScreeningDetailOrganisation.constructFromObject(data['profile']);
             }
+            if (data.hasOwnProperty('subject_type')) {
+                obj['subject_type'] = ApiClient.convertToType(data['subject_type'], 'String');
+            }
             if (data.hasOwnProperty('candidate')) {
                 obj['candidate'] = ApiClient.convertToType(data['candidate'], V2Candidate);
+            }
+            if (data.hasOwnProperty('screened_organisation')) {
+                obj['screened_organisation'] = V2ScreeningDetailScreenedOrganisation.constructFromObject(data['screened_organisation']);
             }
             if (data.hasOwnProperty('checks')) {
                 obj['checks'] = ApiClient.convertToType(data['checks'], [V2ScreeningCheckEntry]);
@@ -138,9 +149,17 @@ class V2ScreeningDetail {
         if (data['profile']) { // data not null
           V2ScreeningDetailOrganisation.validateJSON(data['profile']);
         }
+        // ensure the json data is a string
+        if (data['subject_type'] && !(typeof data['subject_type'] === 'string' || data['subject_type'] instanceof String)) {
+            throw new Error("Expected the field `subject_type` to be a primitive type in the JSON string but got " + data['subject_type']);
+        }
         // validate the optional field `candidate`
         if (data['candidate']) { // data not null
           V2Candidate.validateJSON(data['candidate']);
+        }
+        // validate the optional field `screened_organisation`
+        if (data['screened_organisation']) { // data not null
+          V2ScreeningDetailScreenedOrganisation.validateJSON(data['screened_organisation']);
         }
         if (data['checks']) { // data not null
             // ensure the json data is an array
@@ -177,7 +196,7 @@ class V2ScreeningDetail {
 
 }
 
-V2ScreeningDetail.RequiredProperties = ["id", "status", "organisation", "profile", "candidate", "checks", "screening_notes", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"];
+V2ScreeningDetail.RequiredProperties = ["id", "status", "organisation", "profile", "subject_type", "candidate", "screened_organisation", "checks", "screening_notes", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"];
 
 /**
  * @member {String} id
@@ -200,9 +219,20 @@ V2ScreeningDetail.prototype['organisation'] = undefined;
 V2ScreeningDetail.prototype['profile'] = undefined;
 
 /**
+ * * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+ * @member {String} subject_type
+ */
+V2ScreeningDetail.prototype['subject_type'] = undefined;
+
+/**
  * @member {module:model/V2Candidate} candidate
  */
 V2ScreeningDetail.prototype['candidate'] = undefined;
+
+/**
+ * @member {module:model/V2ScreeningDetailScreenedOrganisation} screened_organisation
+ */
+V2ScreeningDetail.prototype['screened_organisation'] = undefined;
 
 /**
  * @member {Array.<module:model/V2ScreeningCheckEntry>} checks

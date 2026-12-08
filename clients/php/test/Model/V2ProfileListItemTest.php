@@ -116,6 +116,15 @@ class V2ProfileListItemTest extends TestCase
     }
 
     /**
+     * Test attribute "subject_type"
+     */
+    public function testPropertySubjectType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "check_types"
      */
     public function testPropertyCheckTypes()

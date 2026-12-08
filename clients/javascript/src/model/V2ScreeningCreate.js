@@ -13,6 +13,7 @@
 
 import ApiClient from '../ApiClient';
 import V2Candidate from './V2Candidate';
+import V2ScreenedOrganisation from './V2ScreenedOrganisation';
 import V2ScreeningCheck from './V2ScreeningCheck';
 import V2ScreeningNoteInput from './V2ScreeningNoteInput';
 
@@ -26,11 +27,10 @@ class V2ScreeningCreate {
      * Constructs a new <code>V2ScreeningCreate</code>.
      * @alias module:model/V2ScreeningCreate
      * @param profileId {String} 
-     * @param candidate {module:model/V2Candidate} 
      */
-    constructor(profileId, candidate) { 
+    constructor(profileId) { 
         
-        V2ScreeningCreate.initialize(this, profileId, candidate);
+        V2ScreeningCreate.initialize(this, profileId);
     }
 
     /**
@@ -38,9 +38,9 @@ class V2ScreeningCreate {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, profileId, candidate) { 
+    static initialize(obj, profileId) { 
         obj['profile_id'] = profileId;
-        obj['candidate'] = candidate;
+        obj['hold_for_screener'] = false;
     }
 
     /**
@@ -58,13 +58,19 @@ class V2ScreeningCreate {
                 obj['profile_id'] = ApiClient.convertToType(data['profile_id'], 'String');
             }
             if (data.hasOwnProperty('candidate')) {
-                obj['candidate'] = V2Candidate.constructFromObject(data['candidate']);
+                obj['candidate'] = ApiClient.convertToType(data['candidate'], V2Candidate);
+            }
+            if (data.hasOwnProperty('screened_organisation')) {
+                obj['screened_organisation'] = ApiClient.convertToType(data['screened_organisation'], V2ScreenedOrganisation);
             }
             if (data.hasOwnProperty('checks')) {
                 obj['checks'] = ApiClient.convertToType(data['checks'], [V2ScreeningCheck]);
             }
             if (data.hasOwnProperty('screening_notes')) {
                 obj['screening_notes'] = ApiClient.convertToType(data['screening_notes'], [V2ScreeningNoteInput]);
+            }
+            if (data.hasOwnProperty('hold_for_screener')) {
+                obj['hold_for_screener'] = ApiClient.convertToType(data['hold_for_screener'], 'Boolean');
             }
             if (data.hasOwnProperty('division_id')) {
                 obj['division_id'] = ApiClient.convertToType(data['division_id'], 'String');
@@ -92,6 +98,10 @@ class V2ScreeningCreate {
         // validate the optional field `candidate`
         if (data['candidate']) { // data not null
           V2Candidate.validateJSON(data['candidate']);
+        }
+        // validate the optional field `screened_organisation`
+        if (data['screened_organisation']) { // data not null
+          V2ScreenedOrganisation.validateJSON(data['screened_organisation']);
         }
         if (data['checks']) { // data not null
             // ensure the json data is an array
@@ -124,7 +134,7 @@ class V2ScreeningCreate {
 
 }
 
-V2ScreeningCreate.RequiredProperties = ["profile_id", "candidate"];
+V2ScreeningCreate.RequiredProperties = ["profile_id"];
 
 /**
  * @member {String} profile_id
@@ -132,9 +142,16 @@ V2ScreeningCreate.RequiredProperties = ["profile_id", "candidate"];
 V2ScreeningCreate.prototype['profile_id'] = undefined;
 
 /**
+ * The candidate, for a candidate profile (every profile unless it says organisation).
  * @member {module:model/V2Candidate} candidate
  */
 V2ScreeningCreate.prototype['candidate'] = undefined;
+
+/**
+ * The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+ * @member {module:model/V2ScreenedOrganisation} screened_organisation
+ */
+V2ScreeningCreate.prototype['screened_organisation'] = undefined;
 
 /**
  * @member {Array.<module:model/V2ScreeningCheck>} checks
@@ -145,6 +162,13 @@ V2ScreeningCreate.prototype['checks'] = undefined;
  * @member {Array.<module:model/V2ScreeningNoteInput>} screening_notes
  */
 V2ScreeningCreate.prototype['screening_notes'] = undefined;
+
+/**
+ * Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+ * @member {Boolean} hold_for_screener
+ * @default false
+ */
+V2ScreeningCreate.prototype['hold_for_screener'] = false;
 
 /**
  * Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.

@@ -37,6 +37,7 @@ class TestV2ProfileUpdate(unittest.TestCase):
             return V2ProfileUpdate(
                 name = '',
                 description = '',
+                subject_type = 'candidate',
                 checks = [
                     pescheck.models.v2_profile_update_check.V2ProfileUpdateCheck(
                         check_type = 'addresscheck', 

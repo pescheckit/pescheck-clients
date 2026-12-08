@@ -44,6 +44,15 @@ export interface V2ProfileListItem {
      */
     isCustom?: boolean;
     /**
+     * * `candidate` - Candidate
+     * * `organisation` - Organisation
+     * 
+     * Known values: candidate, organisation. New values may be added; handle unknown values.
+     * @type {string}
+     * @memberof V2ProfileListItem
+     */
+    subjectType?: string;
+    /**
      * 
      * @type {Array<string>}
      * @memberof V2ProfileListItem
@@ -90,6 +99,7 @@ export function V2ProfileListItemFromJSONTyped(json: any, ignoreDiscriminator: b
         'name': json['name'],
         'description': json['description'],
         'isCustom': json['is_custom'] == null ? undefined : json['is_custom'],
+        'subjectType': json['subject_type'] == null ? undefined : json['subject_type'],
         'checkTypes': json['check_types'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -110,6 +120,7 @@ export function V2ProfileListItemToJSONTyped(value?: Omit<V2ProfileListItem, 'id
         'name': value['name'],
         'description': value['description'],
         'is_custom': value['isCustom'],
+        'subject_type': value['subjectType'],
     };
 }
 

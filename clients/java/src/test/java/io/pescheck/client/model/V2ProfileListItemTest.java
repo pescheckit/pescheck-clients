@@ -74,6 +74,14 @@ public class V2ProfileListItemTest {
     }
 
     /**
+     * Test the property 'subjectType'
+     */
+    @Test
+    public void subjectTypeTest() {
+        // TODO: test subjectType
+    }
+
+    /**
      * Test the property 'checkTypes'
      */
     @Test

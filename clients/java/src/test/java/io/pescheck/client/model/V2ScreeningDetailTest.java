@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import io.pescheck.client.model.V2Candidate;
 import io.pescheck.client.model.V2ScreeningCheckEntry;
 import io.pescheck.client.model.V2ScreeningDetailOrganisation;
+import io.pescheck.client.model.V2ScreeningDetailScreenedOrganisation;
 import io.pescheck.client.model.V2ScreeningNote;
 import java.io.IOException;
 import java.net.URI;
@@ -79,11 +80,27 @@ public class V2ScreeningDetailTest {
     }
 
     /**
+     * Test the property 'subjectType'
+     */
+    @Test
+    public void subjectTypeTest() {
+        // TODO: test subjectType
+    }
+
+    /**
      * Test the property 'candidate'
      */
     @Test
     public void candidateTest() {
         // TODO: test candidate
+    }
+
+    /**
+     * Test the property 'screenedOrganisation'
+     */
+    @Test
+    public void screenedOrganisationTest() {
+        // TODO: test screenedOrganisation
     }
 
     /**

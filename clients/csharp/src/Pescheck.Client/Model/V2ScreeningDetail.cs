@@ -42,7 +42,8 @@ namespace Pescheck.Client.Model
         /// </summary>
         /// <param name="organisation">organisation (required).</param>
         /// <param name="profile">profile (required).</param>
-        public V2ScreeningDetail(V2ScreeningDetailOrganisation organisation = default, V2ScreeningDetailOrganisation profile = default)
+        /// <param name="screenedOrganisation">screenedOrganisation (required).</param>
+        public V2ScreeningDetail(V2ScreeningDetailOrganisation organisation = default, V2ScreeningDetailOrganisation profile = default, V2ScreeningDetailScreenedOrganisation screenedOrganisation = default)
         {
             // to ensure "organisation" is required (not null)
             if (organisation == null)
@@ -56,6 +57,12 @@ namespace Pescheck.Client.Model
                 throw new ArgumentNullException("profile is a required property for V2ScreeningDetail and cannot be null");
             }
             this.Profile = profile;
+            // to ensure "screenedOrganisation" is required (not null)
+            if (screenedOrganisation == null)
+            {
+                throw new ArgumentNullException("screenedOrganisation is a required property for V2ScreeningDetail and cannot be null");
+            }
+            this.ScreenedOrganisation = screenedOrganisation;
         }
 
         /// <summary>
@@ -99,6 +106,21 @@ namespace Pescheck.Client.Model
         public V2ScreeningDetailOrganisation Profile { get; set; }
 
         /// <summary>
+        /// * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+        /// </summary>
+        /// <value>* &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.</value>
+        [DataMember(Name = "subject_type", IsRequired = true, EmitDefaultValue = true)]
+        public string SubjectType { get; private set; }
+
+        /// <summary>
+        /// Returns false as SubjectType should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeSubjectType()
+        {
+            return false;
+        }
+        /// <summary>
         /// Gets or Sets Candidate
         /// </summary>
         [DataMember(Name = "candidate", IsRequired = true, EmitDefaultValue = true)]
@@ -112,6 +134,12 @@ namespace Pescheck.Client.Model
         {
             return false;
         }
+        /// <summary>
+        /// Gets or Sets ScreenedOrganisation
+        /// </summary>
+        [DataMember(Name = "screened_organisation", IsRequired = true, EmitDefaultValue = true)]
+        public V2ScreeningDetailScreenedOrganisation ScreenedOrganisation { get; set; }
+
         /// <summary>
         /// Gets or Sets Checks
         /// </summary>
@@ -210,7 +238,9 @@ namespace Pescheck.Client.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Organisation: ").Append(Organisation).Append("\n");
             sb.Append("  Profile: ").Append(Profile).Append("\n");
+            sb.Append("  SubjectType: ").Append(SubjectType).Append("\n");
             sb.Append("  Candidate: ").Append(Candidate).Append("\n");
+            sb.Append("  ScreenedOrganisation: ").Append(ScreenedOrganisation).Append("\n");
             sb.Append("  Checks: ").Append(Checks).Append("\n");
             sb.Append("  ScreeningNotes: ").Append(ScreeningNotes).Append("\n");
             sb.Append("  CandidateWizardUrl: ").Append(CandidateWizardUrl).Append("\n");

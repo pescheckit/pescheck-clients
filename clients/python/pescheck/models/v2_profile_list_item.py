@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from typing import Optional, Set
@@ -33,10 +33,11 @@ class V2ProfileListItem(BaseModel):
     name: StrictStr
     description: Optional[StrictStr]
     is_custom: Optional[StrictBool] = None
+    subject_type: Optional[StrictStr] = Field(default=None, description="* `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.")
     check_types: List[StrictStr]
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "is_custom", "check_types", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "is_custom", "subject_type", "check_types", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +107,7 @@ class V2ProfileListItem(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "is_custom": obj.get("is_custom"),
+            "subject_type": obj.get("subject_type"),
             "check_types": obj.get("check_types"),
             "created_at": obj.get("created_at"),
             "updated_at": obj.get("updated_at")
