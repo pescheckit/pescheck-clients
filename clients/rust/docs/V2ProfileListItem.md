@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **String** |  | 
 **description** | Option<**String**> |  | 
 **is_custom** | Option<**bool**> |  | [optional]
+**subject_type** | Option<**String**> | * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional]
 **check_types** | **Vec<String>** |  | [readonly]
 **created_at** | **chrono::DateTime<chrono::FixedOffset>** |  | [readonly]
 **updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | [readonly]

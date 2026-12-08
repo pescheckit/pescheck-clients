@@ -39,6 +39,7 @@ class TestV2ProfileListItem(unittest.TestCase):
                 name = '',
                 description = '',
                 is_custom = True,
+                subject_type = '',
                 check_types = [
                     ''
                     ],

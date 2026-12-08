@@ -44,6 +44,7 @@ class TestPaginatedV2ProfileListItemList(unittest.TestCase):
                         name = '', 
                         description = '', 
                         is_custom = True, 
+                        subject_type = '', 
                         check_types = [
                             ''
                             ], 
@@ -62,6 +63,7 @@ class TestPaginatedV2ProfileListItemList(unittest.TestCase):
                         name = '', 
                         description = '', 
                         is_custom = True, 
+                        subject_type = '', 
                         check_types = [
                             ''
                             ], 

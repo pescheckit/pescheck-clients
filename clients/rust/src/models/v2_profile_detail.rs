@@ -21,6 +21,9 @@ pub struct V2ProfileDetail {
     pub description: Option<String>,
     #[serde(rename = "is_custom", skip_serializing_if = "Option::is_none")]
     pub is_custom: Option<bool>,
+    /// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    #[serde(rename = "subject_type", skip_serializing_if = "Option::is_none")]
+    pub subject_type: Option<String>,
     #[serde(rename = "checks")]
     pub checks: Vec<models::V2ProfileCheckEntry>,
     #[serde(rename = "total_price")]
@@ -48,6 +51,7 @@ impl V2ProfileDetail {
             name,
             description,
             is_custom: None,
+            subject_type: None,
             checks,
             total_price: Box::new(total_price),
             supported_countries_of_work,

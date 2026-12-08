@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import io.pescheck.client.model.V2Candidate;
 import io.pescheck.client.model.V2ScreeningCheckListItem;
 import io.pescheck.client.model.V2ScreeningDetailOrganisation;
+import io.pescheck.client.model.V2ScreeningDetailScreenedOrganisation;
 import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -78,10 +79,20 @@ public class V2ScreeningListItem {
   @javax.annotation.Nullable
   private V2ScreeningDetailOrganisation profile;
 
+  public static final String SERIALIZED_NAME_SUBJECT_TYPE = "subject_type";
+  @SerializedName(SERIALIZED_NAME_SUBJECT_TYPE)
+  @javax.annotation.Nullable
+  private String subjectType;
+
   public static final String SERIALIZED_NAME_CANDIDATE = "candidate";
   @SerializedName(SERIALIZED_NAME_CANDIDATE)
   @javax.annotation.Nonnull
   private V2Candidate candidate;
+
+  public static final String SERIALIZED_NAME_SCREENED_ORGANISATION = "screened_organisation";
+  @SerializedName(SERIALIZED_NAME_SCREENED_ORGANISATION)
+  @javax.annotation.Nullable
+  private V2ScreeningDetailScreenedOrganisation screenedOrganisation;
 
   public static final String SERIALIZED_NAME_CHECKS = "checks";
   @SerializedName(SERIALIZED_NAME_CHECKS)
@@ -198,6 +209,25 @@ public class V2ScreeningListItem {
   }
 
 
+  public V2ScreeningListItem subjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
+    return this;
+  }
+
+  /**
+   * * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+   * @return subjectType
+   */
+  @javax.annotation.Nullable
+  public String getSubjectType() {
+    return subjectType;
+  }
+
+  public void setSubjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
+  }
+
+
   /**
    * Get candidate
    * @return candidate
@@ -207,6 +237,25 @@ public class V2ScreeningListItem {
     return candidate;
   }
 
+
+
+  public V2ScreeningListItem screenedOrganisation(@javax.annotation.Nullable V2ScreeningDetailScreenedOrganisation screenedOrganisation) {
+    this.screenedOrganisation = screenedOrganisation;
+    return this;
+  }
+
+  /**
+   * Get screenedOrganisation
+   * @return screenedOrganisation
+   */
+  @javax.annotation.Nullable
+  public V2ScreeningDetailScreenedOrganisation getScreenedOrganisation() {
+    return screenedOrganisation;
+  }
+
+  public void setScreenedOrganisation(@javax.annotation.Nullable V2ScreeningDetailScreenedOrganisation screenedOrganisation) {
+    this.screenedOrganisation = screenedOrganisation;
+  }
 
 
   /**
@@ -322,7 +371,9 @@ public class V2ScreeningListItem {
         Objects.equals(this.status, v2ScreeningListItem.status) &&
         Objects.equals(this.organisation, v2ScreeningListItem.organisation) &&
         Objects.equals(this.profile, v2ScreeningListItem.profile) &&
+        Objects.equals(this.subjectType, v2ScreeningListItem.subjectType) &&
         Objects.equals(this.candidate, v2ScreeningListItem.candidate) &&
+        Objects.equals(this.screenedOrganisation, v2ScreeningListItem.screenedOrganisation) &&
         Objects.equals(this.checks, v2ScreeningListItem.checks) &&
         Objects.equals(this.candidateWizardUrl, v2ScreeningListItem.candidateWizardUrl) &&
         Objects.equals(this.dashboardUrl, v2ScreeningListItem.dashboardUrl) &&
@@ -333,7 +384,7 @@ public class V2ScreeningListItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, status, organisation, profile, candidate, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, status, organisation, profile, subjectType, candidate, screenedOrganisation, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -344,7 +395,9 @@ public class V2ScreeningListItem {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    organisation: ").append(toIndentedString(organisation)).append("\n");
     sb.append("    profile: ").append(toIndentedString(profile)).append("\n");
+    sb.append("    subjectType: ").append(toIndentedString(subjectType)).append("\n");
     sb.append("    candidate: ").append(toIndentedString(candidate)).append("\n");
+    sb.append("    screenedOrganisation: ").append(toIndentedString(screenedOrganisation)).append("\n");
     sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
     sb.append("    candidateWizardUrl: ").append(toIndentedString(candidateWizardUrl)).append("\n");
     sb.append("    dashboardUrl: ").append(toIndentedString(dashboardUrl)).append("\n");
@@ -369,10 +422,10 @@ public class V2ScreeningListItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "status", "organisation", "profile", "candidate", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "status", "organisation", "profile", "subject_type", "candidate", "screened_organisation", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "organisation", "profile", "candidate", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "organisation", "profile", "candidate", "screened_organisation", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"));
   }
 
   /**
@@ -409,8 +462,15 @@ public class V2ScreeningListItem {
       // validate the required field `profile`
       V2ScreeningDetailOrganisation.validateJsonElement(jsonObj.get("profile"));
       }
+      if ((jsonObj.get("subject_type") != null && !jsonObj.get("subject_type").isJsonNull()) && !jsonObj.get("subject_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subject_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject_type").toString()));
+      }
       // validate the required field `candidate`
       V2Candidate.validateJsonElement(jsonObj.get("candidate"));
+      if (jsonObj.get("screened_organisation") != null && !jsonObj.get("screened_organisation").isJsonNull()) {
+      // validate the required field `screened_organisation`
+      V2ScreeningDetailScreenedOrganisation.validateJsonElement(jsonObj.get("screened_organisation"));
+      }
       if (jsonObj.get("checks") != null) {
         if (!jsonObj.get("checks").isJsonArray()) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `checks` to be an array in the JSON string but got `%s`", jsonObj.get("checks").toString()));

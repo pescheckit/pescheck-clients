@@ -18,12 +18,13 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from pescheck.models.v2_candidate import V2Candidate
 from pescheck.models.v2_screening_check_list_item import V2ScreeningCheckListItem
 from pescheck.models.v2_screening_detail_organisation import V2ScreeningDetailOrganisation
+from pescheck.models.v2_screening_detail_screened_organisation import V2ScreeningDetailScreenedOrganisation
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,13 +37,15 @@ class V2ScreeningListItem(BaseModel):
     status: Optional[StrictStr] = None
     organisation: Optional[V2ScreeningDetailOrganisation]
     profile: Optional[V2ScreeningDetailOrganisation]
+    subject_type: Optional[StrictStr] = Field(default=None, description="* `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.")
     candidate: V2Candidate
+    screened_organisation: Optional[V2ScreeningDetailScreenedOrganisation]
     checks: List[V2ScreeningCheckListItem]
     candidate_wizard_url: Optional[StrictStr]
     dashboard_url: StrictStr
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["id", "status", "organisation", "profile", "candidate", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "status", "organisation", "profile", "subject_type", "candidate", "screened_organisation", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +109,9 @@ class V2ScreeningListItem(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of candidate
         if self.candidate:
             _dict['candidate'] = self.candidate.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of screened_organisation
+        if self.screened_organisation:
+            _dict['screened_organisation'] = self.screened_organisation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in checks (list)
         _items = []
         if self.checks:
@@ -122,6 +128,11 @@ class V2ScreeningListItem(BaseModel):
         # and model_fields_set contains the field
         if self.profile is None and "profile" in self.model_fields_set:
             _dict['profile'] = None
+
+        # set to None if screened_organisation (nullable) is None
+        # and model_fields_set contains the field
+        if self.screened_organisation is None and "screened_organisation" in self.model_fields_set:
+            _dict['screened_organisation'] = None
 
         # set to None if candidate_wizard_url (nullable) is None
         # and model_fields_set contains the field
@@ -144,7 +155,9 @@ class V2ScreeningListItem(BaseModel):
             "status": obj.get("status"),
             "organisation": V2ScreeningDetailOrganisation.from_dict(obj["organisation"]) if obj.get("organisation") is not None else None,
             "profile": V2ScreeningDetailOrganisation.from_dict(obj["profile"]) if obj.get("profile") is not None else None,
+            "subject_type": obj.get("subject_type"),
             "candidate": V2Candidate.from_dict(obj["candidate"]) if obj.get("candidate") is not None else None,
+            "screened_organisation": V2ScreeningDetailScreenedOrganisation.from_dict(obj["screened_organisation"]) if obj.get("screened_organisation") is not None else None,
             "checks": [V2ScreeningCheckListItem.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "candidate_wizard_url": obj.get("candidate_wizard_url"),
             "dashboard_url": obj.get("dashboard_url"),

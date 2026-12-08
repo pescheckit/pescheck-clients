@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **string** |  |
 **description** | **string** |  |
 **is_custom** | **bool** |  | [optional]
+**subject_type** | **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional]
 **checks** | [**\Pescheck\Client\Model\V2ProfileCheckEntry[]**](V2ProfileCheckEntry.md) |  | [readonly]
 **total_price** | [**\Pescheck\Client\Model\V2Money**](V2Money.md) |  | [readonly]
 **supported_countries_of_work** | **string[]** |  | [readonly]

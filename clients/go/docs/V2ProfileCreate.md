@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] [default to ""]
+**SubjectType** | Pointer to **string** | Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation | [optional] [default to "candidate"]
 **Checks** | [**[]V2ProfileCheck**](V2ProfileCheck.md) |  | 
 
 ## Methods
@@ -71,6 +72,31 @@ SetDescription sets Description field to given value.
 `func (o *V2ProfileCreate) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetSubjectType
+
+`func (o *V2ProfileCreate) GetSubjectType() string`
+
+GetSubjectType returns the SubjectType field if non-nil, zero value otherwise.
+
+### GetSubjectTypeOk
+
+`func (o *V2ProfileCreate) GetSubjectTypeOk() (*string, bool)`
+
+GetSubjectTypeOk returns a tuple with the SubjectType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubjectType
+
+`func (o *V2ProfileCreate) SetSubjectType(v string)`
+
+SetSubjectType sets SubjectType field to given value.
+
+### HasSubjectType
+
+`func (o *V2ProfileCreate) HasSubjectType() bool`
+
+HasSubjectType returns a boolean if a field has been set.
 
 ### GetChecks
 

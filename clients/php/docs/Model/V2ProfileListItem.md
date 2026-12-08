@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **string** |  |
 **description** | **string** |  |
 **is_custom** | **bool** |  | [optional]
+**subject_type** | **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional]
 **check_types** | **string[]** |  | [readonly]
 **created_at** | **\DateTime** |  | [readonly]
 **updated_at** | **\DateTime** |  | [readonly]

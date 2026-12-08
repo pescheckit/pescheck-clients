@@ -23,6 +23,9 @@ module Pescheck
 
     attr_accessor :is_custom
 
+    # * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    attr_accessor :subject_type
+
     attr_accessor :checks
 
     attr_accessor :total_price
@@ -48,6 +51,7 @@ module Pescheck
         :'name' => :'name',
         :'description' => :'description',
         :'is_custom' => :'is_custom',
+        :'subject_type' => :'subject_type',
         :'checks' => :'checks',
         :'total_price' => :'total_price',
         :'supported_countries_of_work' => :'supported_countries_of_work',
@@ -77,6 +81,7 @@ module Pescheck
         :'name' => :'String',
         :'description' => :'String',
         :'is_custom' => :'Boolean',
+        :'subject_type' => :'String',
         :'checks' => :'Array<V2ProfileCheckEntry>',
         :'total_price' => :'V2Money',
         :'supported_countries_of_work' => :'Array<String>',
@@ -132,6 +137,10 @@ module Pescheck
 
       if attributes.key?(:'is_custom')
         self.is_custom = attributes[:'is_custom']
+      end
+
+      if attributes.key?(:'subject_type')
+        self.subject_type = attributes[:'subject_type']
       end
 
       if attributes.key?(:'checks')
@@ -388,6 +397,7 @@ module Pescheck
           name == o.name &&
           description == o.description &&
           is_custom == o.is_custom &&
+          subject_type == o.subject_type &&
           checks == o.checks &&
           total_price == o.total_price &&
           supported_countries_of_work == o.supported_countries_of_work &&
@@ -408,7 +418,7 @@ module Pescheck
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, is_custom, checks, total_price, supported_countries_of_work, supported_countries_of_residence, candidate_fields, creates_as_draft, draft_reasons, created_at, updated_at].hash
+      [id, name, description, is_custom, subject_type, checks, total_price, supported_countries_of_work, supported_countries_of_residence, candidate_fields, creates_as_draft, draft_reasons, created_at, updated_at].hash
     end
 
     # Builds the object from hash

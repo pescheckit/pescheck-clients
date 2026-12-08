@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 **Status** | **string** |  | [readonly] 
 **Organisation** | [**NullableV2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
 **Profile** | [**NullableV2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
+**SubjectType** | **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [readonly] 
 **Candidate** | [**V2Candidate**](V2Candidate.md) |  | [readonly] 
+**ScreenedOrganisation** | [**NullableV2ScreeningDetailScreenedOrganisation**](V2ScreeningDetailScreenedOrganisation.md) |  | 
 **Checks** | [**[]V2ScreeningCheckEntry**](V2ScreeningCheckEntry.md) |  | [readonly] 
 **ScreeningNotes** | [**[]V2ScreeningNote**](V2ScreeningNote.md) |  | [readonly] 
 **CandidateWizardUrl** | **NullableString** | Public wizard URL for the candidate. Null when no check needs candidate input. | [readonly] 
@@ -20,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewV2ScreeningDetail
 
-`func NewV2ScreeningDetail(id string, status string, organisation NullableV2ScreeningDetailOrganisation, profile NullableV2ScreeningDetailOrganisation, candidate V2Candidate, checks []V2ScreeningCheckEntry, screeningNotes []V2ScreeningNote, candidateWizardUrl NullableString, dashboardUrl string, createdAt time.Time, updatedAt time.Time, ) *V2ScreeningDetail`
+`func NewV2ScreeningDetail(id string, status string, organisation NullableV2ScreeningDetailOrganisation, profile NullableV2ScreeningDetailOrganisation, subjectType string, candidate V2Candidate, screenedOrganisation NullableV2ScreeningDetailScreenedOrganisation, checks []V2ScreeningCheckEntry, screeningNotes []V2ScreeningNote, candidateWizardUrl NullableString, dashboardUrl string, createdAt time.Time, updatedAt time.Time, ) *V2ScreeningDetail`
 
 NewV2ScreeningDetail instantiates a new V2ScreeningDetail object
 This constructor will assign default values to properties that have it defined,
@@ -135,6 +137,26 @@ SetProfile sets Profile field to given value.
 `func (o *V2ScreeningDetail) UnsetProfile()`
 
 UnsetProfile ensures that no value is present for Profile, not even an explicit nil
+### GetSubjectType
+
+`func (o *V2ScreeningDetail) GetSubjectType() string`
+
+GetSubjectType returns the SubjectType field if non-nil, zero value otherwise.
+
+### GetSubjectTypeOk
+
+`func (o *V2ScreeningDetail) GetSubjectTypeOk() (*string, bool)`
+
+GetSubjectTypeOk returns a tuple with the SubjectType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubjectType
+
+`func (o *V2ScreeningDetail) SetSubjectType(v string)`
+
+SetSubjectType sets SubjectType field to given value.
+
+
 ### GetCandidate
 
 `func (o *V2ScreeningDetail) GetCandidate() V2Candidate`
@@ -155,6 +177,36 @@ and a boolean to check if the value has been set.
 SetCandidate sets Candidate field to given value.
 
 
+### GetScreenedOrganisation
+
+`func (o *V2ScreeningDetail) GetScreenedOrganisation() V2ScreeningDetailScreenedOrganisation`
+
+GetScreenedOrganisation returns the ScreenedOrganisation field if non-nil, zero value otherwise.
+
+### GetScreenedOrganisationOk
+
+`func (o *V2ScreeningDetail) GetScreenedOrganisationOk() (*V2ScreeningDetailScreenedOrganisation, bool)`
+
+GetScreenedOrganisationOk returns a tuple with the ScreenedOrganisation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScreenedOrganisation
+
+`func (o *V2ScreeningDetail) SetScreenedOrganisation(v V2ScreeningDetailScreenedOrganisation)`
+
+SetScreenedOrganisation sets ScreenedOrganisation field to given value.
+
+
+### SetScreenedOrganisationNil
+
+`func (o *V2ScreeningDetail) SetScreenedOrganisationNil(b bool)`
+
+ SetScreenedOrganisationNil sets the value for ScreenedOrganisation to be an explicit nil
+
+### UnsetScreenedOrganisation
+`func (o *V2ScreeningDetail) UnsetScreenedOrganisation()`
+
+UnsetScreenedOrganisation ensures that no value is present for ScreenedOrganisation, not even an explicit nil
 ### GetChecks
 
 `func (o *V2ScreeningDetail) GetChecks() []V2ScreeningCheckEntry`

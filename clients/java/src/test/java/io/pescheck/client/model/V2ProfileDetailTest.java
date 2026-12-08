@@ -76,6 +76,14 @@ public class V2ProfileDetailTest {
     }
 
     /**
+     * Test the property 'subjectType'
+     */
+    @Test
+    public void subjectTypeTest() {
+        // TODO: test subjectType
+    }
+
+    /**
      * Test the property 'checks'
      */
     @Test

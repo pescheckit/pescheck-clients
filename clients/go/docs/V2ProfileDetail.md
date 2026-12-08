@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Description** | **NullableString** |  | 
 **IsCustom** | Pointer to **bool** |  | [optional] 
+**SubjectType** | Pointer to **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional] 
 **Checks** | [**[]V2ProfileCheckEntry**](V2ProfileCheckEntry.md) |  | [readonly] 
 **TotalPrice** | [**V2Money**](V2Money.md) |  | [readonly] 
 **SupportedCountriesOfWork** | **[]string** |  | [readonly] 
@@ -131,6 +132,31 @@ SetIsCustom sets IsCustom field to given value.
 `func (o *V2ProfileDetail) HasIsCustom() bool`
 
 HasIsCustom returns a boolean if a field has been set.
+
+### GetSubjectType
+
+`func (o *V2ProfileDetail) GetSubjectType() string`
+
+GetSubjectType returns the SubjectType field if non-nil, zero value otherwise.
+
+### GetSubjectTypeOk
+
+`func (o *V2ProfileDetail) GetSubjectTypeOk() (*string, bool)`
+
+GetSubjectTypeOk returns a tuple with the SubjectType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubjectType
+
+`func (o *V2ProfileDetail) SetSubjectType(v string)`
+
+SetSubjectType sets SubjectType field to given value.
+
+### HasSubjectType
+
+`func (o *V2ProfileDetail) HasSubjectType() bool`
+
+HasSubjectType returns a boolean if a field has been set.
 
 ### GetChecks
 

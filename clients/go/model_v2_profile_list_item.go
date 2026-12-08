@@ -25,6 +25,8 @@ type V2ProfileListItem struct {
 	Name string `json:"name"`
 	Description NullableString `json:"description"`
 	IsCustom *bool `json:"is_custom,omitempty"`
+	// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+	SubjectType *string `json:"subject_type,omitempty"`
 	CheckTypes []string `json:"check_types"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
@@ -162,6 +164,38 @@ func (o *V2ProfileListItem) SetIsCustom(v bool) {
 	o.IsCustom = &v
 }
 
+// GetSubjectType returns the SubjectType field value if set, zero value otherwise.
+func (o *V2ProfileListItem) GetSubjectType() string {
+	if o == nil || IsNil(o.SubjectType) {
+		var ret string
+		return ret
+	}
+	return *o.SubjectType
+}
+
+// GetSubjectTypeOk returns a tuple with the SubjectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ProfileListItem) GetSubjectTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubjectType) {
+		return nil, false
+	}
+	return o.SubjectType, true
+}
+
+// HasSubjectType returns a boolean if a field has been set.
+func (o *V2ProfileListItem) HasSubjectType() bool {
+	if o != nil && !IsNil(o.SubjectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectType gets a reference to the given string and assigns it to the SubjectType field.
+func (o *V2ProfileListItem) SetSubjectType(v string) {
+	o.SubjectType = &v
+}
+
 // GetCheckTypes returns the CheckTypes field value
 func (o *V2ProfileListItem) GetCheckTypes() []string {
 	if o == nil {
@@ -250,6 +284,9 @@ func (o V2ProfileListItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsCustom) {
 		toSerialize["is_custom"] = o.IsCustom
 	}
+	if !IsNil(o.SubjectType) {
+		toSerialize["subject_type"] = o.SubjectType
+	}
 	toSerialize["check_types"] = o.CheckTypes
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
@@ -305,6 +342,7 @@ func (o *V2ProfileListItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "is_custom")
+		delete(additionalProperties, "subject_type")
 		delete(additionalProperties, "check_types")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "updated_at")

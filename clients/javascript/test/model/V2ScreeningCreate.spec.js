@@ -66,6 +66,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property screenedOrganisation (base name: "screened_organisation")', function() {
+      // uncomment below and update the code to test the property screenedOrganisation
+      //var instance = new PescheckApi.V2ScreeningCreate();
+      //expect(instance).to.be();
+    });
+
     it('should have the property checks (base name: "checks")', function() {
       // uncomment below and update the code to test the property checks
       //var instance = new PescheckApi.V2ScreeningCreate();
@@ -74,6 +80,12 @@
 
     it('should have the property screeningNotes (base name: "screening_notes")', function() {
       // uncomment below and update the code to test the property screeningNotes
+      //var instance = new PescheckApi.V2ScreeningCreate();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property holdForScreener (base name: "hold_for_screener")', function() {
+      // uncomment below and update the code to test the property holdForScreener
       //var instance = new PescheckApi.V2ScreeningCreate();
       //expect(instance).to.be();
     });

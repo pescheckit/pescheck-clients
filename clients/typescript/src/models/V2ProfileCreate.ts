@@ -40,12 +40,32 @@ export interface V2ProfileCreate {
      */
     description?: string;
     /**
+     * Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.
+     * 
+     * * `candidate` - Candidate
+     * * `organisation` - Organisation
+     * @type {V2ProfileCreateSubjectTypeEnum}
+     * @memberof V2ProfileCreate
+     */
+    subjectType?: V2ProfileCreateSubjectTypeEnum;
+    /**
      * 
      * @type {Array<V2ProfileCheck>}
      * @memberof V2ProfileCreate
      */
     checks: Array<V2ProfileCheck>;
 }
+
+
+/**
+ * @export
+ */
+export const V2ProfileCreateSubjectTypeEnum = {
+    Candidate: 'candidate',
+    Organisation: 'organisation'
+} as const;
+export type V2ProfileCreateSubjectTypeEnum = typeof V2ProfileCreateSubjectTypeEnum[keyof typeof V2ProfileCreateSubjectTypeEnum];
+
 
 /**
  * Check if a given object implements the V2ProfileCreate interface.
@@ -68,6 +88,7 @@ export function V2ProfileCreateFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
+        'subjectType': json['subject_type'] == null ? undefined : json['subject_type'],
         'checks': ((json['checks'] as Array<any>).map(V2ProfileCheckFromJSON)),
     };
 }
@@ -85,6 +106,7 @@ export function V2ProfileCreateToJSONTyped(value?: V2ProfileCreate | null, ignor
         
         'name': value['name'],
         'description': value['description'],
+        'subject_type': value['subjectType'],
         'checks': ((value['checks'] as Array<any>).map(V2ProfileCheckToJSON)),
     };
 }

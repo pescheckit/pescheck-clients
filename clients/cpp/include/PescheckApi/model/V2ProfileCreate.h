@@ -18,6 +18,7 @@
 #ifndef ORG_OPENAPITOOLS_CLIENT_MODEL_V2ProfileCreate_H_
 #define ORG_OPENAPITOOLS_CLIENT_MODEL_V2ProfileCreate_H_
 
+#include <stdexcept>
 #include <boost/optional.hpp>
 
 #include "PescheckApi/ModelBase.h"
@@ -56,6 +57,18 @@ public:
     /////////////////////////////////////////////
     /// V2ProfileCreate members
 
+    enum class Subject_typeEnum
+    {
+        CANDIDATE,
+        ORGANISATION,
+    };
+    /// <summary>
+    /// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+    /// </summary>
+
+    Subject_typeEnum toSubject_typeEnum(const utility::string_t& value) const;
+    const utility::string_t fromSubject_typeEnum(const Subject_typeEnum value) const;
+
 
     utility::string_t getName() const;
     bool nameIsSet() const;
@@ -66,6 +79,14 @@ public:
     bool descriptionIsSet() const;
     void unsetDescription();
     void setDescription(const utility::string_t& value);
+
+    /// <summary>
+    /// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+    /// </summary>
+    Subject_typeEnum getSubjectType() const;
+    bool subjectTypeIsSet() const;
+    void unsetSubject_type();
+    void setSubjectType(const Subject_typeEnum value);
 
     std::vector<std::shared_ptr<V2ProfileCheck>> getChecks() const;
     bool checksIsSet() const;
@@ -79,6 +100,9 @@ protected:
 
     utility::string_t m_Description;
     bool m_DescriptionIsSet;
+
+    Subject_typeEnum m_Subject_type;
+    bool m_Subject_typeIsSet;
 
     std::vector<std::shared_ptr<V2ProfileCheck>> m_Checks;
     bool m_ChecksIsSet;

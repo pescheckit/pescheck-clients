@@ -98,7 +98,7 @@ Pescheck.configure do |config|
 end
 
 api_instance = Pescheck::ScreeningsApi.new
-v2_screening_create = Pescheck::V2ScreeningCreate.new({profile_id: 'profile_id_example', candidate: Pescheck::V2Candidate.new({first_name: 'first_name_example', last_name: 'last_name_example', email: 'email_example'})}) # V2ScreeningCreate | 
+v2_screening_create = Pescheck::V2ScreeningCreate.new({profile_id: 'profile_id_example'}) # V2ScreeningCreate | 
 
 begin
   

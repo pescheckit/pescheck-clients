@@ -80,6 +80,14 @@ public:
     void unsetIs_custom();
     void setIsCustom(bool value);
 
+    /// <summary>
+    /// * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    /// </summary>
+    utility::string_t getSubjectType() const;
+    bool subjectTypeIsSet() const;
+    void unsetSubject_type();
+    void setSubjectType(const utility::string_t& value);
+
     std::vector<std::shared_ptr<V2ProfileCheckEntry>> getChecks() const;
     bool checksIsSet() const;
     void unsetChecks();
@@ -137,6 +145,9 @@ protected:
 
     bool m_Is_custom;
     bool m_Is_customIsSet;
+
+    utility::string_t m_Subject_type;
+    bool m_Subject_typeIsSet;
 
     std::vector<std::shared_ptr<V2ProfileCheckEntry>> m_Checks;
     bool m_ChecksIsSet;

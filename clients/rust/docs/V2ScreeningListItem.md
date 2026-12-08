@@ -8,7 +8,9 @@ Name | Type | Description | Notes
 **status** | Option<**String**> |  | [optional]
 **organisation** | Option<[**models::V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md)> |  | 
 **profile** | Option<[**models::V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md)> |  | 
+**subject_type** | Option<**String**> | * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional]
 **candidate** | [**models::V2Candidate**](V2Candidate.md) |  | [readonly]
+**screened_organisation** | Option<[**models::V2ScreeningDetailScreenedOrganisation**](V2ScreeningDetailScreenedOrganisation.md)> |  | 
 **checks** | [**Vec<models::V2ScreeningCheckListItem>**](V2ScreeningCheckListItem.md) |  | [readonly]
 **candidate_wizard_url** | Option<**String**> |  | [readonly]
 **dashboard_url** | **String** |  | [readonly]

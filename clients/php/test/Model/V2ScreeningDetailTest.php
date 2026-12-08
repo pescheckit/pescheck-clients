@@ -116,9 +116,27 @@ class V2ScreeningDetailTest extends TestCase
     }
 
     /**
+     * Test attribute "subject_type"
+     */
+    public function testPropertySubjectType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "candidate"
      */
     public function testPropertyCandidate()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "screened_organisation"
+     */
+    public function testPropertyScreenedOrganisation()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

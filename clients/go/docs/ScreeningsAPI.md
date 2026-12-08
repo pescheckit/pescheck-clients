@@ -101,7 +101,7 @@ import (
 )
 
 func main() {
-	v2ScreeningCreate := *openapiclient.NewV2ScreeningCreate("ProfileId_example", *openapiclient.NewV2Candidate("FirstName_example", "LastName_example", "Email_example")) // V2ScreeningCreate | 
+	v2ScreeningCreate := *openapiclient.NewV2ScreeningCreate("ProfileId_example") // V2ScreeningCreate | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

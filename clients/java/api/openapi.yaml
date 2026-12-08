@@ -731,6 +731,7 @@ paths:
                       description: Dutch certificate of good behavior plus international
                         watchlist check.
                       is_custom: true
+                      subject_type: candidate
                       check_types:
                       - vogcheck
                       - watchlist2check
@@ -789,6 +790,7 @@ paths:
                     description: Dutch certificate of good behavior plus international
                       watchlist check.
                     is_custom: true
+                    subject_type: candidate
                     checks:
                     - id: 018e9f1e-3a85-7f50-a4f3-d4f6e7b9c1d2
                       check_type: vogcheck
@@ -931,6 +933,7 @@ paths:
                     description: Dutch certificate of good behavior plus international
                       watchlist check.
                     is_custom: true
+                    subject_type: candidate
                     checks:
                     - id: 018e9f1e-3a85-7f50-a4f3-d4f6e7b9c1d2
                       check_type: vogcheck
@@ -1067,6 +1070,7 @@ paths:
                     name: VOG + Watchlist Screening (NL)
                     description: Adjusted description for the Dutch market.
                     is_custom: true
+                    subject_type: candidate
                     checks:
                     - id: 018e9f1e-3a85-7f50-a4f3-d4f6e7b9c1d2
                       check_type: vogcheck
@@ -1226,6 +1230,7 @@ paths:
                     description: Dutch certificate of good behavior plus international
                       watchlist check.
                     is_custom: true
+                    subject_type: candidate
                     checks:
                     - id: 018e9f1e-3a85-7f50-a4f3-d4f6e7b9c1d2
                       check_type: vogcheck
@@ -1392,12 +1397,14 @@ paths:
                       profile:
                         id: 018e9f1e-3a73-7eba-b29c-c2c4a8c40c8a
                         name: VOG + Watchlist Screening
+                      subject_type: candidate
                       candidate:
                         first_name: Jan
                         last_name: de Vries
                         email: jan.devries@example.com
                         initials: J.
                         date_of_birth: 1985-04-12
+                      screened_organisation: null
                       checks:
                       - id: 018e9f1e-4b30-7c10-a4f2-c3d4e5f6a7b8
                         check_type: vogcheck
@@ -1460,6 +1467,15 @@ paths:
                   - check_type: openhealthcarecheck
                     input:
                       registration_number: "19000001"
+              ScreenAnOrganisationOnWatchlists(profileWithSubjectTypeOrganisation):
+                summary: Screen an organisation on watchlists (profile with subject_type
+                  organisation)
+                value:
+                  profile_id: 018e9f1e-5a02-7b1c-9d4e-a5b6c7d8e9f1
+                  screened_organisation:
+                    name: Example Holding B.V.
+                    country: NL
+                    registration_number: "12345678"
               ScreenACandidateWithNotes(scopedToACheckOrFree-standing):
                 summary: Screen a candidate with notes (scoped to a check or free-standing)
                 value:
@@ -1506,6 +1522,8 @@ paths:
                     profile:
                       id: 018e9f1e-3a73-7eba-b29c-c2c4a8c40c8a
                       name: VOG + Watchlist Screening
+                    subject_type: candidate
+                    screened_organisation: null
                     candidate:
                       first_name: Jan
                       last_name: de Vries
@@ -1572,6 +1590,8 @@ paths:
                     profile:
                       id: 018e9f1e-3a73-7eba-b29c-c2c4a8c40c8a
                       name: VOG + Watchlist Screening
+                    subject_type: candidate
+                    screened_organisation: null
                     candidate:
                       first_name: Jan
                       last_name: de Vries
@@ -1661,6 +1681,8 @@ paths:
                     profile:
                       id: 018e9f1e-3a73-7eba-b29c-c2c4a8c40c8a
                       name: VOG + Watchlist Screening
+                    subject_type: candidate
+                    screened_organisation: null
                     candidate:
                       first_name: Jan
                       last_name: de Vries
@@ -1757,6 +1779,8 @@ paths:
                     profile:
                       id: 018e9f1e-3a73-7eba-b29c-c2c4a8c40c8a
                       name: VOG + Watchlist Screening
+                    subject_type: candidate
+                    screened_organisation: null
                     candidate:
                       first_name: Jan
                       last_name: de Vries
@@ -1899,6 +1923,12 @@ paths:
                 - `profile.updated` - Profile has been updated
                 - `division.created` - New division has been created
                 - `division.updated` - Division has been updated
+                - `mail.sent` - An email about a screening has been sent
+                - `mail.delivered` - An email has been delivered
+                - `mail.bounced` - An email has bounced
+                - `mail.opened` - An email has been opened
+                - `note.created` - A note has been added to a screening
+                - `watchlist.result` - A watchlist check has a result
 
                 Limited to 5 webhooks per organization/division.
       operationId: createWebhook_2
@@ -2614,6 +2644,7 @@ components:
           name: name
           description: description
           is_custom: true
+          subject_type: subject_type
           check_types:
           - check_types
           - check_types
@@ -2623,6 +2654,7 @@ components:
           name: name
           description: description
           is_custom: true
+          subject_type: subject_type
           check_types:
           - check_types
           - check_types
@@ -2666,7 +2698,12 @@ components:
           profile:
             id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             name: name
+          subject_type: subject_type
           candidate: ""
+          screened_organisation:
+            name: name
+            country: country
+            registration_number: registration_number
           checks:
           - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             check_type: check_type
@@ -2686,7 +2723,12 @@ components:
           profile:
             id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             name: name
+          subject_type: subject_type
           candidate: ""
+          screened_organisation:
+            name: name
+            country: country
+            registration_number: registration_number
           checks:
           - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             check_type: check_type
@@ -2816,17 +2858,6 @@ components:
         Note: v2 tightens nationality vs v1 - v1 accepted any free-form string, v2 requires
         an ISO 3166-1 alpha-2 code so downstream consumers (watchlist matching, document
         readers, etc.) can rely on the value.
-      example:
-        first_name: first_name
-        last_name: last_name
-        email: email
-        initials: initials
-        date_of_birth: date_of_birth
-        gender: gender
-        nationality: nationality
-        postal_code: postal_code
-        house_number: house_number
-        extension: extension
       properties:
         first_name:
           maxLength: 255
@@ -3529,6 +3560,7 @@ components:
       example:
         name: name
         description: ""
+        subject_type: candidate
         checks:
         - check_type: addresscheck
           config:
@@ -3543,6 +3575,18 @@ components:
         description:
           default: ""
           type: string
+        subject_type:
+          default: candidate
+          description: |-
+            Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.
+
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+          enum:
+          - candidate
+          - organisation
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         checks:
           items:
             $ref: "#/components/schemas/V2ProfileCheck"
@@ -3557,6 +3601,7 @@ components:
         name: name
         description: description
         is_custom: true
+        subject_type: subject_type
         checks:
         - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           check_type: check_type
@@ -3606,6 +3651,14 @@ components:
           type: string
         is_custom:
           type: boolean
+        subject_type:
+          description: |-
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+
+            Known values: candidate, organisation. New values may be added; handle unknown values.
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         checks:
           items:
             $ref: "#/components/schemas/V2ProfileCheckEntry"
@@ -3666,6 +3719,7 @@ components:
         name: name
         description: description
         is_custom: true
+        subject_type: subject_type
         check_types:
         - check_types
         - check_types
@@ -3683,6 +3737,14 @@ components:
           type: string
         is_custom:
           type: boolean
+        subject_type:
+          description: |-
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+
+            Known values: candidate, organisation. New values may be added; handle unknown values.
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         check_types:
           items:
             type: string
@@ -3712,6 +3774,7 @@ components:
       example:
         name: name
         description: ""
+        subject_type: candidate
         checks:
         - check_type: addresscheck
           config:
@@ -3728,6 +3791,17 @@ components:
         description:
           default: ""
           type: string
+        subject_type:
+          description: |-
+            Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.
+
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+          enum:
+          - candidate
+          - organisation
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         checks:
           items:
             $ref: "#/components/schemas/V2ProfileUpdateCheck"
@@ -3805,6 +3879,530 @@ components:
           type: string
       required:
       - check_type
+      type: object
+    V2ScreenedOrganisation:
+      description: The organisation a screening on an organisation profile is about.
+      properties:
+        name:
+          maxLength: 255
+          type: string
+        country:
+          default: ""
+          description: |-
+            ISO 3166-1 alpha-2 country code (e.g. "NL").
+
+            * `AD` - AD
+            * `AE` - AE
+            * `AF` - AF
+            * `AG` - AG
+            * `AI` - AI
+            * `AL` - AL
+            * `AM` - AM
+            * `AO` - AO
+            * `AQ` - AQ
+            * `AR` - AR
+            * `AS` - AS
+            * `AT` - AT
+            * `AU` - AU
+            * `AW` - AW
+            * `AX` - AX
+            * `AZ` - AZ
+            * `BA` - BA
+            * `BB` - BB
+            * `BD` - BD
+            * `BE` - BE
+            * `BF` - BF
+            * `BG` - BG
+            * `BH` - BH
+            * `BI` - BI
+            * `BJ` - BJ
+            * `BL` - BL
+            * `BM` - BM
+            * `BN` - BN
+            * `BO` - BO
+            * `BQ` - BQ
+            * `BR` - BR
+            * `BS` - BS
+            * `BT` - BT
+            * `BV` - BV
+            * `BW` - BW
+            * `BY` - BY
+            * `BZ` - BZ
+            * `CA` - CA
+            * `CC` - CC
+            * `CD` - CD
+            * `CF` - CF
+            * `CG` - CG
+            * `CH` - CH
+            * `CI` - CI
+            * `CK` - CK
+            * `CL` - CL
+            * `CM` - CM
+            * `CN` - CN
+            * `CO` - CO
+            * `CR` - CR
+            * `CU` - CU
+            * `CV` - CV
+            * `CW` - CW
+            * `CX` - CX
+            * `CY` - CY
+            * `CZ` - CZ
+            * `DE` - DE
+            * `DJ` - DJ
+            * `DK` - DK
+            * `DM` - DM
+            * `DO` - DO
+            * `DZ` - DZ
+            * `EC` - EC
+            * `EE` - EE
+            * `EG` - EG
+            * `EH` - EH
+            * `ER` - ER
+            * `ES` - ES
+            * `ET` - ET
+            * `FI` - FI
+            * `FJ` - FJ
+            * `FK` - FK
+            * `FM` - FM
+            * `FO` - FO
+            * `FR` - FR
+            * `GA` - GA
+            * `GB` - GB
+            * `GD` - GD
+            * `GE` - GE
+            * `GF` - GF
+            * `GG` - GG
+            * `GH` - GH
+            * `GI` - GI
+            * `GL` - GL
+            * `GM` - GM
+            * `GN` - GN
+            * `GP` - GP
+            * `GQ` - GQ
+            * `GR` - GR
+            * `GS` - GS
+            * `GT` - GT
+            * `GU` - GU
+            * `GW` - GW
+            * `GY` - GY
+            * `HK` - HK
+            * `HM` - HM
+            * `HN` - HN
+            * `HR` - HR
+            * `HT` - HT
+            * `HU` - HU
+            * `ID` - ID
+            * `IE` - IE
+            * `IL` - IL
+            * `IM` - IM
+            * `IN` - IN
+            * `IO` - IO
+            * `IQ` - IQ
+            * `IR` - IR
+            * `IS` - IS
+            * `IT` - IT
+            * `JE` - JE
+            * `JM` - JM
+            * `JO` - JO
+            * `JP` - JP
+            * `KE` - KE
+            * `KG` - KG
+            * `KH` - KH
+            * `KI` - KI
+            * `KM` - KM
+            * `KN` - KN
+            * `KP` - KP
+            * `KR` - KR
+            * `KW` - KW
+            * `KY` - KY
+            * `KZ` - KZ
+            * `LA` - LA
+            * `LB` - LB
+            * `LC` - LC
+            * `LI` - LI
+            * `LK` - LK
+            * `LR` - LR
+            * `LS` - LS
+            * `LT` - LT
+            * `LU` - LU
+            * `LV` - LV
+            * `LY` - LY
+            * `MA` - MA
+            * `MC` - MC
+            * `MD` - MD
+            * `ME` - ME
+            * `MF` - MF
+            * `MG` - MG
+            * `MH` - MH
+            * `MK` - MK
+            * `ML` - ML
+            * `MM` - MM
+            * `MN` - MN
+            * `MO` - MO
+            * `MP` - MP
+            * `MQ` - MQ
+            * `MR` - MR
+            * `MS` - MS
+            * `MT` - MT
+            * `MU` - MU
+            * `MV` - MV
+            * `MW` - MW
+            * `MX` - MX
+            * `MY` - MY
+            * `MZ` - MZ
+            * `NA` - NA
+            * `NC` - NC
+            * `NE` - NE
+            * `NF` - NF
+            * `NG` - NG
+            * `NI` - NI
+            * `NL` - NL
+            * `NO` - NO
+            * `NP` - NP
+            * `NR` - NR
+            * `NU` - NU
+            * `NZ` - NZ
+            * `OM` - OM
+            * `PA` - PA
+            * `PE` - PE
+            * `PF` - PF
+            * `PG` - PG
+            * `PH` - PH
+            * `PK` - PK
+            * `PL` - PL
+            * `PM` - PM
+            * `PN` - PN
+            * `PR` - PR
+            * `PS` - PS
+            * `PT` - PT
+            * `PW` - PW
+            * `PY` - PY
+            * `QA` - QA
+            * `RE` - RE
+            * `RO` - RO
+            * `RS` - RS
+            * `RU` - RU
+            * `RW` - RW
+            * `SA` - SA
+            * `SB` - SB
+            * `SC` - SC
+            * `SD` - SD
+            * `SE` - SE
+            * `SG` - SG
+            * `SH` - SH
+            * `SI` - SI
+            * `SJ` - SJ
+            * `SK` - SK
+            * `SL` - SL
+            * `SM` - SM
+            * `SN` - SN
+            * `SO` - SO
+            * `SR` - SR
+            * `SS` - SS
+            * `ST` - ST
+            * `SV` - SV
+            * `SX` - SX
+            * `SY` - SY
+            * `SZ` - SZ
+            * `TC` - TC
+            * `TD` - TD
+            * `TF` - TF
+            * `TG` - TG
+            * `TH` - TH
+            * `TJ` - TJ
+            * `TK` - TK
+            * `TL` - TL
+            * `TM` - TM
+            * `TN` - TN
+            * `TO` - TO
+            * `TR` - TR
+            * `TT` - TT
+            * `TV` - TV
+            * `TW` - TW
+            * `TZ` - TZ
+            * `UA` - UA
+            * `UG` - UG
+            * `UM` - UM
+            * `US` - US
+            * `UY` - UY
+            * `UZ` - UZ
+            * `VA` - VA
+            * `VC` - VC
+            * `VE` - VE
+            * `VG` - VG
+            * `VI` - VI
+            * `VN` - VN
+            * `VU` - VU
+            * `WF` - WF
+            * `WS` - WS
+            * `XK` - XK
+            * `YE` - YE
+            * `YT` - YT
+            * `ZA` - ZA
+            * `ZM` - ZM
+            * `ZW` - ZW
+          enum:
+          - AD
+          - AE
+          - AF
+          - AG
+          - AI
+          - AL
+          - AM
+          - AO
+          - AQ
+          - AR
+          - AS
+          - AT
+          - AU
+          - AW
+          - AX
+          - AZ
+          - BA
+          - BB
+          - BD
+          - BE
+          - BF
+          - BG
+          - BH
+          - BI
+          - BJ
+          - BL
+          - BM
+          - BN
+          - BO
+          - BQ
+          - BR
+          - BS
+          - BT
+          - BV
+          - BW
+          - BY
+          - BZ
+          - CA
+          - CC
+          - CD
+          - CF
+          - CG
+          - CH
+          - CI
+          - CK
+          - CL
+          - CM
+          - CN
+          - CO
+          - CR
+          - CU
+          - CV
+          - CW
+          - CX
+          - CY
+          - CZ
+          - DE
+          - DJ
+          - DK
+          - DM
+          - DO
+          - DZ
+          - EC
+          - EE
+          - EG
+          - EH
+          - ER
+          - ES
+          - ET
+          - FI
+          - FJ
+          - FK
+          - FM
+          - FO
+          - FR
+          - GA
+          - GB
+          - GD
+          - GE
+          - GF
+          - GG
+          - GH
+          - GI
+          - GL
+          - GM
+          - GN
+          - GP
+          - GQ
+          - GR
+          - GS
+          - GT
+          - GU
+          - GW
+          - GY
+          - HK
+          - HM
+          - HN
+          - HR
+          - HT
+          - HU
+          - ID
+          - IE
+          - IL
+          - IM
+          - IN
+          - IO
+          - IQ
+          - IR
+          - IS
+          - IT
+          - JE
+          - JM
+          - JO
+          - JP
+          - KE
+          - KG
+          - KH
+          - KI
+          - KM
+          - KN
+          - KP
+          - KR
+          - KW
+          - KY
+          - KZ
+          - LA
+          - LB
+          - LC
+          - LI
+          - LK
+          - LR
+          - LS
+          - LT
+          - LU
+          - LV
+          - LY
+          - MA
+          - MC
+          - MD
+          - ME
+          - MF
+          - MG
+          - MH
+          - MK
+          - ML
+          - MM
+          - MN
+          - MO
+          - MP
+          - MQ
+          - MR
+          - MS
+          - MT
+          - MU
+          - MV
+          - MW
+          - MX
+          - MY
+          - MZ
+          - NA
+          - NC
+          - NE
+          - NF
+          - NG
+          - NI
+          - NL
+          - "NO"
+          - NP
+          - NR
+          - NU
+          - NZ
+          - OM
+          - PA
+          - PE
+          - PF
+          - PG
+          - PH
+          - PK
+          - PL
+          - PM
+          - PN
+          - PR
+          - PS
+          - PT
+          - PW
+          - PY
+          - QA
+          - RE
+          - RO
+          - RS
+          - RU
+          - RW
+          - SA
+          - SB
+          - SC
+          - SD
+          - SE
+          - SG
+          - SH
+          - SI
+          - SJ
+          - SK
+          - SL
+          - SM
+          - SN
+          - SO
+          - SR
+          - SS
+          - ST
+          - SV
+          - SX
+          - SY
+          - SZ
+          - TC
+          - TD
+          - TF
+          - TG
+          - TH
+          - TJ
+          - TK
+          - TL
+          - TM
+          - TN
+          - TO
+          - TR
+          - TT
+          - TV
+          - TW
+          - TZ
+          - UA
+          - UG
+          - UM
+          - US
+          - UY
+          - UZ
+          - VA
+          - VC
+          - VE
+          - VG
+          - VI
+          - VN
+          - VU
+          - WF
+          - WS
+          - XK
+          - YE
+          - YT
+          - ZA
+          - ZM
+          - ZW
+          - ""
+          type: string
+          x-spec-enum-id: 1a26a677cd317db4
+        registration_number:
+          default: ""
+          description: "Organisation registration number (e.g. KvK, OGRN, LEI). Improves\
+            \ matching."
+          maxLength: 100
+          type: string
+      required:
+      - name
       type: object
     V2ScreeningCheck:
       description: |-
@@ -4015,17 +4613,8 @@ components:
     V2ScreeningCreate:
       example:
         profile_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
-        candidate:
-          first_name: first_name
-          last_name: last_name
-          email: email
-          initials: initials
-          date_of_birth: date_of_birth
-          gender: gender
-          nationality: nationality
-          postal_code: postal_code
-          house_number: house_number
-          extension: extension
+        candidate: ""
+        screened_organisation: ""
         checks:
         - check_type: addresscheck
           config:
@@ -4044,13 +4633,22 @@ components:
         - note: note
           profile_check_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           check_type: addresscheck
+        hold_for_screener: false
         division_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
       properties:
         profile_id:
           format: uuid
           type: string
         candidate:
-          $ref: "#/components/schemas/V2Candidate"
+          allOf:
+          - $ref: "#/components/schemas/V2Candidate"
+          description: "The candidate, for a candidate profile (every profile unless\
+            \ it says organisation)."
+        screened_organisation:
+          allOf:
+          - $ref: "#/components/schemas/V2ScreenedOrganisation"
+          description: "The organisation, for a profile whose subject_type is organisation.\
+            \ Replaces candidate."
         checks:
           items:
             $ref: "#/components/schemas/V2ScreeningCheck"
@@ -4059,6 +4657,13 @@ components:
           items:
             $ref: "#/components/schemas/V2ScreeningNoteInput"
           type: array
+        hold_for_screener:
+          default: false
+          description: "Let a PESCHECK screener complete the VOG. When the only missing\
+            \ input is in the VOG check (no screening profiles chosen, for instance),\
+            \ the screening goes to HOLD, in the screeners' to-do list, instead of\
+            \ DRAFT. Any other missing input still gives DRAFT."
+          type: boolean
         division_id:
           description: Create the screening for this department instead of the token's
             own organisation. Omit for the usual case. Same field as on webhook and
@@ -4066,7 +4671,6 @@ components:
           format: uuid
           type: string
       required:
-      - candidate
       - profile_id
       type: object
     V2ScreeningDetail:
@@ -4079,7 +4683,12 @@ components:
         profile:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
+        subject_type: subject_type
         candidate: ""
+        screened_organisation:
+          name: name
+          country: country
+          registration_number: registration_number
         checks:
         - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           profile_check_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
@@ -4130,10 +4739,21 @@ components:
           $ref: "#/components/schemas/V2ScreeningDetail_organisation"
         profile:
           $ref: "#/components/schemas/V2ScreeningDetail_organisation"
+        subject_type:
+          description: |-
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+
+            Known values: candidate, organisation. New values may be added; handle unknown values.
+          readOnly: true
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         candidate:
           allOf:
           - $ref: "#/components/schemas/V2Candidate"
           readOnly: true
+        screened_organisation:
+          $ref: "#/components/schemas/V2ScreeningDetail_screened_organisation"
         checks:
           items:
             $ref: "#/components/schemas/V2ScreeningCheckEntry"
@@ -4173,8 +4793,10 @@ components:
       - id
       - organisation
       - profile
+      - screened_organisation
       - screening_notes
       - status
+      - subject_type
       - updated_at
       type: object
     V2ScreeningListItem:
@@ -4191,7 +4813,12 @@ components:
         profile:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           name: name
+        subject_type: subject_type
         candidate: ""
+        screened_organisation:
+          name: name
+          country: country
+          registration_number: registration_number
         checks:
         - id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           check_type: check_type
@@ -4214,10 +4841,20 @@ components:
           $ref: "#/components/schemas/V2ScreeningDetail_organisation"
         profile:
           $ref: "#/components/schemas/V2ScreeningDetail_organisation"
+        subject_type:
+          description: |-
+            * `candidate` - Candidate
+            * `organisation` - Organisation
+
+            Known values: candidate, organisation. New values may be added; handle unknown values.
+          type: string
+          x-spec-enum-id: 8a19da1a541c2e79
         candidate:
           allOf:
           - $ref: "#/components/schemas/V2Candidate"
           readOnly: true
+        screened_organisation:
+          $ref: "#/components/schemas/V2ScreeningDetail_screened_organisation"
         checks:
           items:
             $ref: "#/components/schemas/V2ScreeningCheckListItem"
@@ -4249,6 +4886,7 @@ components:
       - id
       - organisation
       - profile
+      - screened_organisation
       - updated_at
       type: object
     V2ScreeningNote:
@@ -4374,8 +5012,8 @@ components:
         name: name
         url: https://openapi-generator.tech
         events:
-        - check.status_changed
-        - check.status_changed
+        - screening.status_changed
+        - screening.status_changed
         active: true
         division_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
       properties:
@@ -4388,32 +5026,46 @@ components:
           format: uri
           type: string
         events:
-          description: "List of events to subscribe to. Valid events: check.status_changed,\
-            \ screening.status_changed, screening.archived, package.created, package.updated,\
-            \ profile.created, profile.updated, division.created, division.updated"
+          description: "List of events to subscribe to. Valid events: screening.status_changed,\
+            \ screening.archived, check.status_changed, package.created, package.updated,\
+            \ profile.created, profile.updated, division.created, division.updated,\
+            \ mail.sent, mail.delivered, mail.bounced, mail.opened, note.created,\
+            \ watchlist.result"
           items:
             description: |-
-              * `check.status_changed` - check.status_changed
               * `screening.status_changed` - screening.status_changed
               * `screening.archived` - screening.archived
+              * `check.status_changed` - check.status_changed
               * `package.created` - package.created
               * `package.updated` - package.updated
               * `profile.created` - profile.created
               * `profile.updated` - profile.updated
               * `division.created` - division.created
               * `division.updated` - division.updated
+              * `mail.sent` - mail.sent
+              * `mail.delivered` - mail.delivered
+              * `mail.bounced` - mail.bounced
+              * `mail.opened` - mail.opened
+              * `note.created` - note.created
+              * `watchlist.result` - watchlist.result
             enum:
-            - check.status_changed
             - screening.status_changed
             - screening.archived
+            - check.status_changed
             - package.created
             - package.updated
             - profile.created
             - profile.updated
             - division.created
             - division.updated
+            - mail.sent
+            - mail.delivered
+            - mail.bounced
+            - mail.opened
+            - note.created
+            - watchlist.result
             type: string
-            x-spec-enum-id: a3d120e98c30fb30
+            x-spec-enum-id: 416f26d0a79816e7
           type: array
         active:
           default: true
@@ -4497,6 +5149,23 @@ components:
           format: uuid
           type: string
         name:
+          type: string
+      readOnly: true
+      type: object
+    V2ScreeningDetail_screened_organisation:
+      description: The screened organisation when subject_type is organisation; null
+        for a candidate screening.
+      example:
+        name: name
+        country: country
+        registration_number: registration_number
+      nullable: true
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        registration_number:
           type: string
       readOnly: true
       type: object

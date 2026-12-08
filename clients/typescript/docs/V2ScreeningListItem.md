@@ -11,7 +11,9 @@ Name | Type
 `status` | string
 `organisation` | [V2ScreeningDetailOrganisation](V2ScreeningDetailOrganisation.md)
 `profile` | [V2ScreeningDetailOrganisation](V2ScreeningDetailOrganisation.md)
+`subjectType` | string
 `candidate` | [V2Candidate](V2Candidate.md)
+`screenedOrganisation` | [V2ScreeningDetailScreenedOrganisation](V2ScreeningDetailScreenedOrganisation.md)
 `checks` | [Array&lt;V2ScreeningCheckListItem&gt;](V2ScreeningCheckListItem.md)
 `candidateWizardUrl` | string
 `dashboardUrl` | string
@@ -29,7 +31,9 @@ const example = {
   "status": null,
   "organisation": null,
   "profile": null,
+  "subjectType": null,
   "candidate": null,
+  "screenedOrganisation": null,
   "checks": null,
   "candidateWizardUrl": null,
   "dashboardUrl": null,

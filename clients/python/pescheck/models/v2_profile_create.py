@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from pescheck.models.v2_profile_check import V2ProfileCheck
@@ -31,8 +31,19 @@ class V2ProfileCreate(BaseModel):
     """ # noqa: E501
     name: Annotated[str, Field(strict=True, max_length=255)]
     description: Optional[StrictStr] = ''
+    subject_type: Optional[StrictStr] = Field(default='candidate', description="Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * `candidate` - Candidate * `organisation` - Organisation")
     checks: List[V2ProfileCheck]
-    __properties: ClassVar[List[str]] = ["name", "description", "checks"]
+    __properties: ClassVar[List[str]] = ["name", "description", "subject_type", "checks"]
+
+    @field_validator('subject_type')
+    def subject_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['candidate', 'organisation']):
+            raise ValueError("must be one of enum values ('candidate', 'organisation')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +105,7 @@ class V2ProfileCreate(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "description": obj.get("description") if obj.get("description") is not None else '',
+            "subject_type": obj.get("subject_type") if obj.get("subject_type") is not None else 'candidate',
             "checks": [V2ProfileCheck.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None
         })
         return _obj

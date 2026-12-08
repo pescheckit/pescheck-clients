@@ -17,10 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from pescheck.models.v2_candidate import V2Candidate
+from pescheck.models.v2_screened_organisation import V2ScreenedOrganisation
 from pescheck.models.v2_screening_check import V2ScreeningCheck
 from pescheck.models.v2_screening_note_input import V2ScreeningNoteInput
 from typing import Optional, Set
@@ -32,11 +33,13 @@ class V2ScreeningCreate(BaseModel):
     V2ScreeningCreate
     """ # noqa: E501
     profile_id: UUID
-    candidate: V2Candidate
+    candidate: Optional[V2Candidate] = Field(default=None, description="The candidate, for a candidate profile (every profile unless it says organisation).")
+    screened_organisation: Optional[V2ScreenedOrganisation] = Field(default=None, description="The organisation, for a profile whose subject_type is organisation. Replaces candidate.")
     checks: Optional[List[V2ScreeningCheck]] = None
     screening_notes: Optional[List[V2ScreeningNoteInput]] = None
+    hold_for_screener: Optional[StrictBool] = Field(default=False, description="Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.")
     division_id: Optional[UUID] = Field(default=None, description="Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.")
-    __properties: ClassVar[List[str]] = ["profile_id", "candidate", "checks", "screening_notes", "division_id"]
+    __properties: ClassVar[List[str]] = ["profile_id", "candidate", "screened_organisation", "checks", "screening_notes", "hold_for_screener", "division_id"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +83,9 @@ class V2ScreeningCreate(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of candidate
         if self.candidate:
             _dict['candidate'] = self.candidate.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of screened_organisation
+        if self.screened_organisation:
+            _dict['screened_organisation'] = self.screened_organisation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in checks (list)
         _items = []
         if self.checks:
@@ -108,8 +114,10 @@ class V2ScreeningCreate(BaseModel):
         _obj = cls.model_validate({
             "profile_id": obj.get("profile_id"),
             "candidate": V2Candidate.from_dict(obj["candidate"]) if obj.get("candidate") is not None else None,
+            "screened_organisation": V2ScreenedOrganisation.from_dict(obj["screened_organisation"]) if obj.get("screened_organisation") is not None else None,
             "checks": [V2ScreeningCheck.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "screening_notes": [V2ScreeningNoteInput.from_dict(_item) for _item in obj["screening_notes"]] if obj.get("screening_notes") is not None else None,
+            "hold_for_screener": obj.get("hold_for_screener") if obj.get("hold_for_screener") is not None else False,
             "division_id": obj.get("division_id")
         })
         return _obj

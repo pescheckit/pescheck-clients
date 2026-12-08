@@ -23,6 +23,7 @@
 #include "PescheckApi/ModelBase.h"
 
 #include "PescheckApi/model/V2Candidate.h"
+#include "PescheckApi/model/V2ScreeningDetail_screened_organisation.h"
 #include <cpprest/details/basic_types.h>
 #include "PescheckApi/model/V2ScreeningCheckListItem.h"
 #include <vector>
@@ -35,6 +36,7 @@ namespace model {
 
 class V2ScreeningDetail_organisation;
 class V2Candidate;
+class V2ScreeningDetail_screened_organisation;
 class V2ScreeningCheckListItem;
 
 
@@ -84,10 +86,23 @@ public:
     void unsetProfile();
     void setProfile(const std::shared_ptr<V2ScreeningDetail_organisation>& value);
 
+    /// <summary>
+    /// * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    /// </summary>
+    utility::string_t getSubjectType() const;
+    bool subjectTypeIsSet() const;
+    void unsetSubject_type();
+    void setSubjectType(const utility::string_t& value);
+
     std::shared_ptr<V2Candidate> getCandidate() const;
     bool candidateIsSet() const;
     void unsetCandidate();
     void setCandidate(const std::shared_ptr<V2Candidate>& value);
+
+    std::shared_ptr<V2ScreeningDetail_screened_organisation> getScreenedOrganisation() const;
+    bool screenedOrganisationIsSet() const;
+    void unsetScreened_organisation();
+    void setScreenedOrganisation(const std::shared_ptr<V2ScreeningDetail_screened_organisation>& value);
 
     std::vector<std::shared_ptr<V2ScreeningCheckListItem>> getChecks() const;
     bool checksIsSet() const;
@@ -126,8 +141,13 @@ protected:
 
     boost::optional<std::shared_ptr<V2ScreeningDetail_organisation>> m_Profile;
 
+    utility::string_t m_Subject_type;
+    bool m_Subject_typeIsSet;
+
     std::shared_ptr<V2Candidate> m_Candidate;
     bool m_CandidateIsSet;
+
+    boost::optional<std::shared_ptr<V2ScreeningDetail_screened_organisation>> m_Screened_organisation;
 
     std::vector<std::shared_ptr<V2ScreeningCheckListItem>> m_Checks;
     bool m_ChecksIsSet;
