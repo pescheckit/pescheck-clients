@@ -22,6 +22,8 @@ var _ MappedNullable = &V2ProfileUpdate{}
 type V2ProfileUpdate struct {
 	Name string `json:"name"`
 	Description *string `json:"description,omitempty"`
+	// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * `candidate` - Candidate * `organisation` - Organisation
+	SubjectType *string `json:"subject_type,omitempty"`
 	Checks []V2ProfileUpdateCheck `json:"checks"`
 	AdditionalProperties map[string]interface{}
 }
@@ -107,6 +109,38 @@ func (o *V2ProfileUpdate) SetDescription(v string) {
 	o.Description = &v
 }
 
+// GetSubjectType returns the SubjectType field value if set, zero value otherwise.
+func (o *V2ProfileUpdate) GetSubjectType() string {
+	if o == nil || IsNil(o.SubjectType) {
+		var ret string
+		return ret
+	}
+	return *o.SubjectType
+}
+
+// GetSubjectTypeOk returns a tuple with the SubjectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ProfileUpdate) GetSubjectTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubjectType) {
+		return nil, false
+	}
+	return o.SubjectType, true
+}
+
+// HasSubjectType returns a boolean if a field has been set.
+func (o *V2ProfileUpdate) HasSubjectType() bool {
+	if o != nil && !IsNil(o.SubjectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectType gets a reference to the given string and assigns it to the SubjectType field.
+func (o *V2ProfileUpdate) SetSubjectType(v string) {
+	o.SubjectType = &v
+}
+
 // GetChecks returns the Checks field value
 func (o *V2ProfileUpdate) GetChecks() []V2ProfileUpdateCheck {
 	if o == nil {
@@ -144,6 +178,9 @@ func (o V2ProfileUpdate) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
+	}
+	if !IsNil(o.SubjectType) {
+		toSerialize["subject_type"] = o.SubjectType
 	}
 	toSerialize["checks"] = o.Checks
 
@@ -192,6 +229,7 @@ func (o *V2ProfileUpdate) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "subject_type")
 		delete(additionalProperties, "checks")
 		o.AdditionalProperties = additionalProperties
 	}

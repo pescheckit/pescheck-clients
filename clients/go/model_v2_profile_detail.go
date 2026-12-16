@@ -25,6 +25,8 @@ type V2ProfileDetail struct {
 	Name string `json:"name"`
 	Description NullableString `json:"description"`
 	IsCustom *bool `json:"is_custom,omitempty"`
+	// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+	SubjectType *string `json:"subject_type,omitempty"`
 	Checks []V2ProfileCheckEntry `json:"checks"`
 	TotalPrice V2Money `json:"total_price"`
 	SupportedCountriesOfWork []string `json:"supported_countries_of_work"`
@@ -172,6 +174,38 @@ func (o *V2ProfileDetail) HasIsCustom() bool {
 // SetIsCustom gets a reference to the given bool and assigns it to the IsCustom field.
 func (o *V2ProfileDetail) SetIsCustom(v bool) {
 	o.IsCustom = &v
+}
+
+// GetSubjectType returns the SubjectType field value if set, zero value otherwise.
+func (o *V2ProfileDetail) GetSubjectType() string {
+	if o == nil || IsNil(o.SubjectType) {
+		var ret string
+		return ret
+	}
+	return *o.SubjectType
+}
+
+// GetSubjectTypeOk returns a tuple with the SubjectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ProfileDetail) GetSubjectTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubjectType) {
+		return nil, false
+	}
+	return o.SubjectType, true
+}
+
+// HasSubjectType returns a boolean if a field has been set.
+func (o *V2ProfileDetail) HasSubjectType() bool {
+	if o != nil && !IsNil(o.SubjectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectType gets a reference to the given string and assigns it to the SubjectType field.
+func (o *V2ProfileDetail) SetSubjectType(v string) {
+	o.SubjectType = &v
 }
 
 // GetChecks returns the Checks field value
@@ -406,6 +440,9 @@ func (o V2ProfileDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsCustom) {
 		toSerialize["is_custom"] = o.IsCustom
 	}
+	if !IsNil(o.SubjectType) {
+		toSerialize["subject_type"] = o.SubjectType
+	}
 	toSerialize["checks"] = o.Checks
 	toSerialize["total_price"] = o.TotalPrice
 	toSerialize["supported_countries_of_work"] = o.SupportedCountriesOfWork
@@ -473,6 +510,7 @@ func (o *V2ProfileDetail) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "is_custom")
+		delete(additionalProperties, "subject_type")
 		delete(additionalProperties, "checks")
 		delete(additionalProperties, "total_price")
 		delete(additionalProperties, "supported_countries_of_work")

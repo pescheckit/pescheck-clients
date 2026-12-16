@@ -59,6 +59,15 @@ export interface V2ProfileDetail {
      */
     isCustom?: boolean;
     /**
+     * * `candidate` - Candidate
+     * * `organisation` - Organisation
+     * 
+     * Known values: candidate, organisation. New values may be added; handle unknown values.
+     * @type {string}
+     * @memberof V2ProfileDetail
+     */
+    subjectType?: string;
+    /**
      * 
      * @type {Array<V2ProfileCheckEntry>}
      * @memberof V2ProfileDetail
@@ -147,6 +156,7 @@ export function V2ProfileDetailFromJSONTyped(json: any, ignoreDiscriminator: boo
         'name': json['name'],
         'description': json['description'],
         'isCustom': json['is_custom'] == null ? undefined : json['is_custom'],
+        'subjectType': json['subject_type'] == null ? undefined : json['subject_type'],
         'checks': ((json['checks'] as Array<any>).map(V2ProfileCheckEntryFromJSON)),
         'totalPrice': V2MoneyFromJSON(json['total_price']),
         'supportedCountriesOfWork': json['supported_countries_of_work'],
@@ -173,6 +183,7 @@ export function V2ProfileDetailToJSONTyped(value?: Omit<V2ProfileDetail, 'id'|'c
         'name': value['name'],
         'description': value['description'],
         'is_custom': value['isCustom'],
+        'subject_type': value['subjectType'],
     };
 }
 

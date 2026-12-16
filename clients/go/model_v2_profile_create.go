@@ -22,6 +22,8 @@ var _ MappedNullable = &V2ProfileCreate{}
 type V2ProfileCreate struct {
 	Name string `json:"name"`
 	Description *string `json:"description,omitempty"`
+	// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * `candidate` - Candidate * `organisation` - Organisation
+	SubjectType *string `json:"subject_type,omitempty"`
 	Checks []V2ProfileCheck `json:"checks"`
 	AdditionalProperties map[string]interface{}
 }
@@ -37,6 +39,8 @@ func NewV2ProfileCreate(name string, checks []V2ProfileCheck) *V2ProfileCreate {
 	this.Name = name
 	var description string = ""
 	this.Description = &description
+	var subjectType string = "candidate"
+	this.SubjectType = &subjectType
 	this.Checks = checks
 	return &this
 }
@@ -48,6 +52,8 @@ func NewV2ProfileCreateWithDefaults() *V2ProfileCreate {
 	this := V2ProfileCreate{}
 	var description string = ""
 	this.Description = &description
+	var subjectType string = "candidate"
+	this.SubjectType = &subjectType
 	return &this
 }
 
@@ -107,6 +113,38 @@ func (o *V2ProfileCreate) SetDescription(v string) {
 	o.Description = &v
 }
 
+// GetSubjectType returns the SubjectType field value if set, zero value otherwise.
+func (o *V2ProfileCreate) GetSubjectType() string {
+	if o == nil || IsNil(o.SubjectType) {
+		var ret string
+		return ret
+	}
+	return *o.SubjectType
+}
+
+// GetSubjectTypeOk returns a tuple with the SubjectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ProfileCreate) GetSubjectTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubjectType) {
+		return nil, false
+	}
+	return o.SubjectType, true
+}
+
+// HasSubjectType returns a boolean if a field has been set.
+func (o *V2ProfileCreate) HasSubjectType() bool {
+	if o != nil && !IsNil(o.SubjectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectType gets a reference to the given string and assigns it to the SubjectType field.
+func (o *V2ProfileCreate) SetSubjectType(v string) {
+	o.SubjectType = &v
+}
+
 // GetChecks returns the Checks field value
 func (o *V2ProfileCreate) GetChecks() []V2ProfileCheck {
 	if o == nil {
@@ -144,6 +182,9 @@ func (o V2ProfileCreate) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
+	}
+	if !IsNil(o.SubjectType) {
+		toSerialize["subject_type"] = o.SubjectType
 	}
 	toSerialize["checks"] = o.Checks
 
@@ -192,6 +233,7 @@ func (o *V2ProfileCreate) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "subject_type")
 		delete(additionalProperties, "checks")
 		o.AdditionalProperties = additionalProperties
 	}

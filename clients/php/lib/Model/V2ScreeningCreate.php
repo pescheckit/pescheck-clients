@@ -59,8 +59,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPITypes = [
         'profile_id' => 'string',
         'candidate' => '\Pescheck\Client\Model\V2Candidate',
+        'screened_organisation' => '\Pescheck\Client\Model\V2ScreenedOrganisation',
         'checks' => '\Pescheck\Client\Model\V2ScreeningCheck[]',
         'screening_notes' => '\Pescheck\Client\Model\V2ScreeningNoteInput[]',
+        'hold_for_screener' => 'bool',
         'division_id' => 'string'
     ];
 
@@ -74,8 +76,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'profile_id' => 'uuid',
         'candidate' => null,
+        'screened_organisation' => null,
         'checks' => null,
         'screening_notes' => null,
+        'hold_for_screener' => null,
         'division_id' => 'uuid'
     ];
 
@@ -87,8 +91,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static array $openAPINullables = [
         'profile_id' => false,
         'candidate' => false,
+        'screened_organisation' => false,
         'checks' => false,
         'screening_notes' => false,
+        'hold_for_screener' => false,
         'division_id' => false
     ];
 
@@ -180,8 +186,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'profile_id' => 'profile_id',
         'candidate' => 'candidate',
+        'screened_organisation' => 'screened_organisation',
         'checks' => 'checks',
         'screening_notes' => 'screening_notes',
+        'hold_for_screener' => 'hold_for_screener',
         'division_id' => 'division_id'
     ];
 
@@ -193,8 +201,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'profile_id' => 'setProfileId',
         'candidate' => 'setCandidate',
+        'screened_organisation' => 'setScreenedOrganisation',
         'checks' => 'setChecks',
         'screening_notes' => 'setScreeningNotes',
+        'hold_for_screener' => 'setHoldForScreener',
         'division_id' => 'setDivisionId'
     ];
 
@@ -206,8 +216,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'profile_id' => 'getProfileId',
         'candidate' => 'getCandidate',
+        'screened_organisation' => 'getScreenedOrganisation',
         'checks' => 'getChecks',
         'screening_notes' => 'getScreeningNotes',
+        'hold_for_screener' => 'getHoldForScreener',
         'division_id' => 'getDivisionId'
     ];
 
@@ -270,8 +282,10 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('profile_id', $data ?? [], null);
         $this->setIfExists('candidate', $data ?? [], null);
+        $this->setIfExists('screened_organisation', $data ?? [], null);
         $this->setIfExists('checks', $data ?? [], null);
         $this->setIfExists('screening_notes', $data ?? [], null);
+        $this->setIfExists('hold_for_screener', $data ?? [], false);
         $this->setIfExists('division_id', $data ?? [], null);
     }
 
@@ -304,9 +318,6 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if ($this->container['profile_id'] === null) {
             $invalidProperties[] = "'profile_id' can't be null";
-        }
-        if ($this->container['candidate'] === null) {
-            $invalidProperties[] = "'candidate' can't be null";
         }
         return $invalidProperties;
     }
@@ -353,7 +364,7 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets candidate
      *
-     * @return \Pescheck\Client\Model\V2Candidate
+     * @return \Pescheck\Client\Model\V2Candidate|null
      */
     public function getCandidate()
     {
@@ -363,7 +374,7 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets candidate
      *
-     * @param \Pescheck\Client\Model\V2Candidate $candidate candidate
+     * @param \Pescheck\Client\Model\V2Candidate|null $candidate The candidate, for a candidate profile (every profile unless it says organisation).
      *
      * @return self
      */
@@ -373,6 +384,33 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable candidate cannot be null');
         }
         $this->container['candidate'] = $candidate;
+
+        return $this;
+    }
+
+    /**
+     * Gets screened_organisation
+     *
+     * @return \Pescheck\Client\Model\V2ScreenedOrganisation|null
+     */
+    public function getScreenedOrganisation()
+    {
+        return $this->container['screened_organisation'];
+    }
+
+    /**
+     * Sets screened_organisation
+     *
+     * @param \Pescheck\Client\Model\V2ScreenedOrganisation|null $screened_organisation The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+     *
+     * @return self
+     */
+    public function setScreenedOrganisation($screened_organisation)
+    {
+        if (is_null($screened_organisation)) {
+            throw new \InvalidArgumentException('non-nullable screened_organisation cannot be null');
+        }
+        $this->container['screened_organisation'] = $screened_organisation;
 
         return $this;
     }
@@ -427,6 +465,33 @@ class V2ScreeningCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable screening_notes cannot be null');
         }
         $this->container['screening_notes'] = $screening_notes;
+
+        return $this;
+    }
+
+    /**
+     * Gets hold_for_screener
+     *
+     * @return bool|null
+     */
+    public function getHoldForScreener()
+    {
+        return $this->container['hold_for_screener'];
+    }
+
+    /**
+     * Sets hold_for_screener
+     *
+     * @param bool|null $hold_for_screener Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+     *
+     * @return self
+     */
+    public function setHoldForScreener($hold_for_screener)
+    {
+        if (is_null($hold_for_screener)) {
+            throw new \InvalidArgumentException('non-nullable hold_for_screener cannot be null');
+        }
+        $this->container['hold_for_screener'] = $hold_for_screener;
 
         return $this;
     }

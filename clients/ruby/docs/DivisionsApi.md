@@ -103,7 +103,7 @@ api_instance = Pescheck::DivisionsApi.new
 opts = {
   page: 1, # Integer | A page number within the paginated result set.
   page_size: 50, # Integer | Number of results to return per page.
-  paginate: true # Boolean | Enable/disable pagination. When false, max 500 records returned.
+  paginate: true # Boolean | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 }
 
 begin
@@ -139,7 +139,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **page** | **Integer** | A page number within the paginated result set. | [optional][default to 1] |
 | **page_size** | **Integer** | Number of results to return per page. | [optional][default to 50] |
-| **paginate** | **Boolean** | Enable/disable pagination. When false, max 500 records returned. | [optional][default to true] |
+| **paginate** | **Boolean** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional][default to true] |
 
 ### Return type
 

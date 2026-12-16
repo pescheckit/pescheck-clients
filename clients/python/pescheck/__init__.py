@@ -66,12 +66,14 @@ __all__ = [
     "V2ProfileListItem",
     "V2ProfileUpdate",
     "V2ProfileUpdateCheck",
+    "V2ScreenedOrganisation",
     "V2ScreeningCheck",
     "V2ScreeningCheckEntry",
     "V2ScreeningCheckListItem",
     "V2ScreeningCreate",
     "V2ScreeningDetail",
     "V2ScreeningDetailOrganisation",
+    "V2ScreeningDetailScreenedOrganisation",
     "V2ScreeningListItem",
     "V2ScreeningNote",
     "V2ScreeningNoteInput",
@@ -133,12 +135,14 @@ from pescheck.models.v2_profile_detail import V2ProfileDetail as V2ProfileDetail
 from pescheck.models.v2_profile_list_item import V2ProfileListItem as V2ProfileListItem
 from pescheck.models.v2_profile_update import V2ProfileUpdate as V2ProfileUpdate
 from pescheck.models.v2_profile_update_check import V2ProfileUpdateCheck as V2ProfileUpdateCheck
+from pescheck.models.v2_screened_organisation import V2ScreenedOrganisation as V2ScreenedOrganisation
 from pescheck.models.v2_screening_check import V2ScreeningCheck as V2ScreeningCheck
 from pescheck.models.v2_screening_check_entry import V2ScreeningCheckEntry as V2ScreeningCheckEntry
 from pescheck.models.v2_screening_check_list_item import V2ScreeningCheckListItem as V2ScreeningCheckListItem
 from pescheck.models.v2_screening_create import V2ScreeningCreate as V2ScreeningCreate
 from pescheck.models.v2_screening_detail import V2ScreeningDetail as V2ScreeningDetail
 from pescheck.models.v2_screening_detail_organisation import V2ScreeningDetailOrganisation as V2ScreeningDetailOrganisation
+from pescheck.models.v2_screening_detail_screened_organisation import V2ScreeningDetailScreenedOrganisation as V2ScreeningDetailScreenedOrganisation
 from pescheck.models.v2_screening_list_item import V2ScreeningListItem as V2ScreeningListItem
 from pescheck.models.v2_screening_note import V2ScreeningNote as V2ScreeningNote
 from pescheck.models.v2_screening_note_input import V2ScreeningNoteInput as V2ScreeningNoteInput

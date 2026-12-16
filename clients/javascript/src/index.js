@@ -44,12 +44,14 @@ import V2ProfileDetail from './model/V2ProfileDetail';
 import V2ProfileListItem from './model/V2ProfileListItem';
 import V2ProfileUpdate from './model/V2ProfileUpdate';
 import V2ProfileUpdateCheck from './model/V2ProfileUpdateCheck';
+import V2ScreenedOrganisation from './model/V2ScreenedOrganisation';
 import V2ScreeningCheck from './model/V2ScreeningCheck';
 import V2ScreeningCheckEntry from './model/V2ScreeningCheckEntry';
 import V2ScreeningCheckListItem from './model/V2ScreeningCheckListItem';
 import V2ScreeningCreate from './model/V2ScreeningCreate';
 import V2ScreeningDetail from './model/V2ScreeningDetail';
 import V2ScreeningDetailOrganisation from './model/V2ScreeningDetailOrganisation';
+import V2ScreeningDetailScreenedOrganisation from './model/V2ScreeningDetailScreenedOrganisation';
 import V2ScreeningListItem from './model/V2ScreeningListItem';
 import V2ScreeningNote from './model/V2ScreeningNote';
 import V2ScreeningNoteInput from './model/V2ScreeningNoteInput';
@@ -291,6 +293,12 @@ export {
     V2ProfileUpdateCheck,
 
     /**
+     * The V2ScreenedOrganisation model constructor.
+     * @property {module:model/V2ScreenedOrganisation}
+     */
+    V2ScreenedOrganisation,
+
+    /**
      * The V2ScreeningCheck model constructor.
      * @property {module:model/V2ScreeningCheck}
      */
@@ -325,6 +333,12 @@ export {
      * @property {module:model/V2ScreeningDetailOrganisation}
      */
     V2ScreeningDetailOrganisation,
+
+    /**
+     * The V2ScreeningDetailScreenedOrganisation model constructor.
+     * @property {module:model/V2ScreeningDetailScreenedOrganisation}
+     */
+    V2ScreeningDetailScreenedOrganisation,
 
     /**
      * The V2ScreeningListItem model constructor.

@@ -10,6 +10,7 @@ Name | Type
 `name` | string
 `description` | string
 `isCustom` | boolean
+`subjectType` | string
 `checks` | [Array&lt;V2ProfileCheckEntry&gt;](V2ProfileCheckEntry.md)
 `totalPrice` | [V2Money](V2Money.md)
 `supportedCountriesOfWork` | Array&lt;string&gt;
@@ -31,6 +32,7 @@ const example = {
   "name": null,
   "description": null,
   "isCustom": null,
+  "subjectType": null,
   "checks": null,
   "totalPrice": null,
   "supportedCountriesOfWork": null,

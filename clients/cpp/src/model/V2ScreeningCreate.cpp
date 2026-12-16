@@ -23,8 +23,11 @@ V2ScreeningCreate::V2ScreeningCreate()
     m_Profile_id = utility::conversions::to_string_t("");
     m_Profile_idIsSet = false;
     m_CandidateIsSet = false;
+    m_Screened_organisationIsSet = false;
     m_ChecksIsSet = false;
     m_Screening_notesIsSet = false;
+    m_Hold_for_screener = false;
+    m_Hold_for_screenerIsSet = false;
     m_Division_id = utility::conversions::to_string_t("");
     m_Division_idIsSet = false;
 }
@@ -51,6 +54,11 @@ web::json::value V2ScreeningCreate::toJson() const
         
         val[utility::conversions::to_string_t(_XPLATSTR("candidate"))] = ModelBase::toJson(m_Candidate);
     }
+    if(m_Screened_organisationIsSet)
+    {
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))] = ModelBase::toJson(m_Screened_organisation);
+    }
     if(m_ChecksIsSet)
     {
         
@@ -60,6 +68,11 @@ web::json::value V2ScreeningCreate::toJson() const
     {
         
         val[utility::conversions::to_string_t(_XPLATSTR("screening_notes"))] = ModelBase::toJson(m_Screening_notes);
+    }
+    if(m_Hold_for_screenerIsSet)
+    {
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("hold_for_screener"))] = ModelBase::toJson(m_Hold_for_screener);
     }
     if(m_Division_idIsSet)
     {
@@ -95,6 +108,17 @@ bool V2ScreeningCreate::fromJson(const web::json::value& val)
             
         }
     }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("screened_organisation")));
+        if(!fieldValue.is_null())
+        {
+            std::shared_ptr<V2ScreenedOrganisation> refVal_setScreenedOrganisation;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setScreenedOrganisation);
+            setScreenedOrganisation(refVal_setScreenedOrganisation);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("checks")));
@@ -114,6 +138,17 @@ bool V2ScreeningCreate::fromJson(const web::json::value& val)
             std::vector<std::shared_ptr<V2ScreeningNoteInput>> refVal_setScreeningNotes;
             ok &= ModelBase::fromJson(fieldValue, refVal_setScreeningNotes);
             setScreeningNotes(refVal_setScreeningNotes);
+            
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("hold_for_screener"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("hold_for_screener")));
+        if(!fieldValue.is_null())
+        {
+            bool refVal_setHoldForScreener;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setHoldForScreener);
+            setHoldForScreener(refVal_setHoldForScreener);
             
         }
     }
@@ -146,6 +181,10 @@ void V2ScreeningCreate::toMultipart(std::shared_ptr<MultipartFormData> multipart
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("candidate")), m_Candidate));
     }
+    if(m_Screened_organisationIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("screened_organisation")), m_Screened_organisation));
+    }
     if(m_ChecksIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("checks")), m_Checks));
@@ -153,6 +192,10 @@ void V2ScreeningCreate::toMultipart(std::shared_ptr<MultipartFormData> multipart
     if(m_Screening_notesIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("screening_notes")), m_Screening_notes));
+    }
+    if(m_Hold_for_screenerIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("hold_for_screener")), m_Hold_for_screener));
     }
     if(m_Division_idIsSet)
     {
@@ -181,6 +224,12 @@ bool V2ScreeningCreate::fromMultiPart(std::shared_ptr<MultipartFormData> multipa
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("candidate"))), refVal_setCandidate );
         setCandidate(refVal_setCandidate);
     }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))))
+    {
+        std::shared_ptr<V2ScreenedOrganisation> refVal_setScreenedOrganisation;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))), refVal_setScreenedOrganisation );
+        setScreenedOrganisation(refVal_setScreenedOrganisation);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
         std::vector<std::shared_ptr<V2ScreeningCheck>> refVal_setChecks;
@@ -192,6 +241,12 @@ bool V2ScreeningCreate::fromMultiPart(std::shared_ptr<MultipartFormData> multipa
         std::vector<std::shared_ptr<V2ScreeningNoteInput>> refVal_setScreeningNotes;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("screening_notes"))), refVal_setScreeningNotes );
         setScreeningNotes(refVal_setScreeningNotes);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("hold_for_screener"))))
+    {
+        bool refVal_setHoldForScreener;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("hold_for_screener"))), refVal_setHoldForScreener );
+        setHoldForScreener(refVal_setHoldForScreener);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("division_id"))))
     {
@@ -245,6 +300,27 @@ void V2ScreeningCreate::unsetCandidate()
 {
     m_CandidateIsSet = false;
 }
+std::shared_ptr<V2ScreenedOrganisation> V2ScreeningCreate::getScreenedOrganisation() const
+{
+    return m_Screened_organisation;
+}
+
+
+void V2ScreeningCreate::setScreenedOrganisation(const std::shared_ptr<V2ScreenedOrganisation>& value)
+{
+    m_Screened_organisation = value;
+    m_Screened_organisationIsSet = true;
+}
+
+bool V2ScreeningCreate::screenedOrganisationIsSet() const
+{
+    return m_Screened_organisationIsSet;
+}
+
+void V2ScreeningCreate::unsetScreened_organisation()
+{
+    m_Screened_organisationIsSet = false;
+}
 std::vector<std::shared_ptr<V2ScreeningCheck>> V2ScreeningCreate::getChecks() const
 {
     return m_Checks;
@@ -286,6 +362,26 @@ bool V2ScreeningCreate::screeningNotesIsSet() const
 void V2ScreeningCreate::unsetScreening_notes()
 {
     m_Screening_notesIsSet = false;
+}
+bool V2ScreeningCreate::isHoldForScreener() const
+{
+    return m_Hold_for_screener;
+}
+
+void V2ScreeningCreate::setHoldForScreener(bool value)
+{
+    m_Hold_for_screener = value;
+    m_Hold_for_screenerIsSet = true;
+}
+
+bool V2ScreeningCreate::holdForScreenerIsSet() const
+{
+    return m_Hold_for_screenerIsSet;
+}
+
+void V2ScreeningCreate::unsetHold_for_screener()
+{
+    m_Hold_for_screenerIsSet = false;
 }
 utility::string_t V2ScreeningCreate::getDivisionId() const
 {

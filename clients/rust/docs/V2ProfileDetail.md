@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **String** |  | 
 **description** | Option<**String**> |  | 
 **is_custom** | Option<**bool**> |  | [optional]
+**subject_type** | Option<**String**> | * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional]
 **checks** | [**Vec<models::V2ProfileCheckEntry>**](V2ProfileCheckEntry.md) |  | [readonly]
 **total_price** | [**models::V2Money**](V2Money.md) |  | [readonly]
 **supported_countries_of_work** | **Vec<String>** |  | [readonly]

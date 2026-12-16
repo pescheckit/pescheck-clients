@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `name` | string
 `description` | string
+`subjectType` | string
 `checks` | [Array&lt;V2ProfileUpdateCheck&gt;](V2ProfileUpdateCheck.md)
 
 ## Example
@@ -20,6 +21,7 @@ import type { V2ProfileUpdate } from '@pescheckit/pescheck-client'
 const example = {
   "name": null,
   "description": null,
+  "subjectType": null,
   "checks": null,
 } satisfies V2ProfileUpdate
 

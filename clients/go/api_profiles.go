@@ -263,7 +263,7 @@ func (r ApiV2ProfilesListRequest) PageSize(pageSize int32) ApiV2ProfilesListRequ
 	return r
 }
 
-// Enable/disable pagination. When false, max 500 records returned.
+// Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 func (r ApiV2ProfilesListRequest) Paginate(paginate bool) ApiV2ProfilesListRequest {
 	r.paginate = &paginate
 	return r

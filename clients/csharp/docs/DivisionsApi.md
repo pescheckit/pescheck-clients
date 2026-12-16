@@ -140,7 +140,7 @@ namespace Example
             var apiInstance = new DivisionsApi(httpClient, config, httpClientHandler);
             var page = 1;  // int? | A page number within the paginated result set. (optional)  (default to 1)
             var pageSize = 50;  // int? | Number of results to return per page. (optional)  (default to 50)
-            var paginate = true;  // bool? | Enable/disable pagination. When false, max 500 records returned. (optional)  (default to true)
+            var paginate = true;  // bool? | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional)  (default to true)
 
             try
             {
@@ -183,7 +183,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **page** | **int?** | A page number within the paginated result set. | [optional] [default to 1] |
 | **pageSize** | **int?** | Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool?** | Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool?** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 
 ### Return type
 

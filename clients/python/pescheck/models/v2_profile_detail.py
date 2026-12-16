@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from pescheck.models.v2_money import V2Money
@@ -35,6 +35,7 @@ class V2ProfileDetail(BaseModel):
     name: StrictStr
     description: Optional[StrictStr]
     is_custom: Optional[StrictBool] = None
+    subject_type: Optional[StrictStr] = Field(default=None, description="* `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.")
     checks: List[V2ProfileCheckEntry]
     total_price: V2Money
     supported_countries_of_work: List[StrictStr]
@@ -44,7 +45,7 @@ class V2ProfileDetail(BaseModel):
     draft_reasons: List[StrictStr]
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "is_custom", "checks", "total_price", "supported_countries_of_work", "supported_countries_of_residence", "candidate_fields", "creates_as_draft", "draft_reasons", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "name", "description", "is_custom", "subject_type", "checks", "total_price", "supported_countries_of_work", "supported_countries_of_residence", "candidate_fields", "creates_as_draft", "draft_reasons", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -136,6 +137,7 @@ class V2ProfileDetail(BaseModel):
             "name": obj.get("name"),
             "description": obj.get("description"),
             "is_custom": obj.get("is_custom"),
+            "subject_type": obj.get("subject_type"),
             "checks": [V2ProfileCheckEntry.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "total_price": V2Money.from_dict(obj["total_price"]) if obj.get("total_price") is not None else None,
             "supported_countries_of_work": obj.get("supported_countries_of_work"),

@@ -223,7 +223,7 @@ $apiInstance = new Pescheck\Client\Api\ScreeningsApi(
 $organisation = 'organisation_example'; // string | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings.
 $page = 1; // int | A page number within the paginated result set.
 $page_size = 50; // int | Number of results to return per page.
-$paginate = true; // bool | Enable/disable pagination. When false, max 500 records returned.
+$paginate = true; // bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 
 try {
     $result = $apiInstance->v2ScreeningsList($organisation, $page, $page_size, $paginate);
@@ -240,7 +240,7 @@ try {
 | **organisation** | **string**| Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. | [optional] |
 | **page** | **int**| A page number within the paginated result set. | [optional] [default to 1] |
 | **page_size** | **int**| Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 
 ### Return type
 

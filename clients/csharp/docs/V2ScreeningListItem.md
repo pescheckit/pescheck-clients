@@ -9,7 +9,9 @@ Name | Type | Description | Notes
 **Status** | **string** |  | [optional] 
 **Organisation** | [**V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
 **Profile** | [**V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
+**SubjectType** | **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional] 
 **Candidate** | [**V2Candidate**](V2Candidate.md) |  | [readonly] 
+**ScreenedOrganisation** | [**V2ScreeningDetailScreenedOrganisation**](V2ScreeningDetailScreenedOrganisation.md) |  | 
 **Checks** | [**List&lt;V2ScreeningCheckListItem&gt;**](V2ScreeningCheckListItem.md) |  | [readonly] 
 **CandidateWizardUrl** | **string** |  | [readonly] 
 **DashboardUrl** | **string** |  | [readonly] 

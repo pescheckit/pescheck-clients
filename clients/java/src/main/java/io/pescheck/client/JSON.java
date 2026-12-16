@@ -127,12 +127,14 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ProfileListItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ProfileUpdate.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ProfileUpdateCheck.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreenedOrganisation.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningCheck.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningCheckEntry.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningCheckListItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningCreate.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningDetail.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningDetailOrganisation.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningDetailScreenedOrganisation.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningListItem.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningNote.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.pescheck.client.model.V2ScreeningNoteInput.CustomTypeAdapterFactory());

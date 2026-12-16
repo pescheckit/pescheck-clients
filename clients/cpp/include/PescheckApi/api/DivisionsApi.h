@@ -64,7 +64,7 @@ public:
     /// </remarks>
     /// <param name="page">A page number within the paginated result set. (optional, default to 0)</param>
     /// <param name="pageSize">Number of results to return per page. (optional, default to 0)</param>
-    /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to false)</param>
+    /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to false)</param>
     pplx::task<std::shared_ptr<PaginatedDivisionReadOnlyList>> v2OrganisationsDivisionsList(
         boost::optional<int32_t> page,
         boost::optional<int32_t> pageSize,

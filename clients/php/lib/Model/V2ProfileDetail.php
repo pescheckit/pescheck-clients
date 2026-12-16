@@ -61,6 +61,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'description' => 'string',
         'is_custom' => 'bool',
+        'subject_type' => 'string',
         'checks' => '\Pescheck\Client\Model\V2ProfileCheckEntry[]',
         'total_price' => '\Pescheck\Client\Model\V2Money',
         'supported_countries_of_work' => 'string[]',
@@ -84,6 +85,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'description' => null,
         'is_custom' => null,
+        'subject_type' => null,
         'checks' => null,
         'total_price' => null,
         'supported_countries_of_work' => null,
@@ -105,6 +107,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'description' => true,
         'is_custom' => false,
+        'subject_type' => false,
         'checks' => false,
         'total_price' => false,
         'supported_countries_of_work' => false,
@@ -206,6 +209,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'description' => 'description',
         'is_custom' => 'is_custom',
+        'subject_type' => 'subject_type',
         'checks' => 'checks',
         'total_price' => 'total_price',
         'supported_countries_of_work' => 'supported_countries_of_work',
@@ -227,6 +231,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'description' => 'setDescription',
         'is_custom' => 'setIsCustom',
+        'subject_type' => 'setSubjectType',
         'checks' => 'setChecks',
         'total_price' => 'setTotalPrice',
         'supported_countries_of_work' => 'setSupportedCountriesOfWork',
@@ -248,6 +253,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'description' => 'getDescription',
         'is_custom' => 'getIsCustom',
+        'subject_type' => 'getSubjectType',
         'checks' => 'getChecks',
         'total_price' => 'getTotalPrice',
         'supported_countries_of_work' => 'getSupportedCountriesOfWork',
@@ -320,6 +326,7 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('is_custom', $data ?? [], null);
+        $this->setIfExists('subject_type', $data ?? [], null);
         $this->setIfExists('checks', $data ?? [], null);
         $this->setIfExists('total_price', $data ?? [], null);
         $this->setIfExists('supported_countries_of_work', $data ?? [], null);
@@ -520,6 +527,33 @@ class V2ProfileDetail implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable is_custom cannot be null');
         }
         $this->container['is_custom'] = $is_custom;
+
+        return $this;
+    }
+
+    /**
+     * Gets subject_type
+     *
+     * @return string|null
+     */
+    public function getSubjectType()
+    {
+        return $this->container['subject_type'];
+    }
+
+    /**
+     * Sets subject_type
+     *
+     * @param string|null $subject_type * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+     *
+     * @return self
+     */
+    public function setSubjectType($subject_type)
+    {
+        if (is_null($subject_type)) {
+            throw new \InvalidArgumentException('non-nullable subject_type cannot be null');
+        }
+        $this->container['subject_type'] = $subject_type;
 
         return $this;
     }

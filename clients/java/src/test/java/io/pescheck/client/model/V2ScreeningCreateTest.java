@@ -19,6 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.pescheck.client.model.V2Candidate;
+import io.pescheck.client.model.V2ScreenedOrganisation;
 import io.pescheck.client.model.V2ScreeningCheck;
 import io.pescheck.client.model.V2ScreeningNoteInput;
 import java.io.IOException;
@@ -60,6 +61,14 @@ public class V2ScreeningCreateTest {
     }
 
     /**
+     * Test the property 'screenedOrganisation'
+     */
+    @Test
+    public void screenedOrganisationTest() {
+        // TODO: test screenedOrganisation
+    }
+
+    /**
      * Test the property 'checks'
      */
     @Test
@@ -73,6 +82,14 @@ public class V2ScreeningCreateTest {
     @Test
     public void screeningNotesTest() {
         // TODO: test screeningNotes
+    }
+
+    /**
+     * Test the property 'holdForScreener'
+     */
+    @Test
+    public void holdForScreenerTest() {
+        // TODO: test holdForScreener
     }
 
     /**

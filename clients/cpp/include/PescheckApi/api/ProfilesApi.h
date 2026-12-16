@@ -78,7 +78,7 @@ public:
     /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     /// <param name="page">A page number within the paginated result set. (optional, default to 0)</param>
     /// <param name="pageSize">Number of results to return per page. (optional, default to 0)</param>
-    /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to false)</param>
+    /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to false)</param>
     /// <param name="sort">Which field to use when ordering the results. (optional, default to utility::conversions::to_string_t(&quot;&quot;))</param>
     pplx::task<std::shared_ptr<PaginatedV2ProfileListItemList>> v2ProfilesList(
         boost::optional<utility::string_t> checkType,

@@ -24,6 +24,7 @@ from uuid import UUID
 from pescheck.models.v2_candidate import V2Candidate
 from pescheck.models.v2_screening_check_entry import V2ScreeningCheckEntry
 from pescheck.models.v2_screening_detail_organisation import V2ScreeningDetailOrganisation
+from pescheck.models.v2_screening_detail_screened_organisation import V2ScreeningDetailScreenedOrganisation
 from pescheck.models.v2_screening_note import V2ScreeningNote
 from typing import Optional, Set
 from typing_extensions import Self
@@ -37,14 +38,16 @@ class V2ScreeningDetail(BaseModel):
     status: StrictStr
     organisation: Optional[V2ScreeningDetailOrganisation]
     profile: Optional[V2ScreeningDetailOrganisation]
+    subject_type: StrictStr = Field(description="* `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.")
     candidate: V2Candidate
+    screened_organisation: Optional[V2ScreeningDetailScreenedOrganisation]
     checks: List[V2ScreeningCheckEntry]
     screening_notes: List[V2ScreeningNote]
     candidate_wizard_url: Optional[StrictStr] = Field(description="Public wizard URL for the candidate. Null when no check needs candidate input.")
     dashboard_url: StrictStr = Field(description="Dashboard URL for this screening.")
     created_at: datetime
     updated_at: datetime
-    __properties: ClassVar[List[str]] = ["id", "status", "organisation", "profile", "candidate", "checks", "screening_notes", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"]
+    __properties: ClassVar[List[str]] = ["id", "status", "organisation", "profile", "subject_type", "candidate", "screened_organisation", "checks", "screening_notes", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,10 +88,12 @@ class V2ScreeningDetail(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "status",
+            "subject_type",
             "candidate",
             "checks",
             "screening_notes",
@@ -112,6 +117,9 @@ class V2ScreeningDetail(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of candidate
         if self.candidate:
             _dict['candidate'] = self.candidate.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of screened_organisation
+        if self.screened_organisation:
+            _dict['screened_organisation'] = self.screened_organisation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in checks (list)
         _items = []
         if self.checks:
@@ -136,6 +144,11 @@ class V2ScreeningDetail(BaseModel):
         if self.profile is None and "profile" in self.model_fields_set:
             _dict['profile'] = None
 
+        # set to None if screened_organisation (nullable) is None
+        # and model_fields_set contains the field
+        if self.screened_organisation is None and "screened_organisation" in self.model_fields_set:
+            _dict['screened_organisation'] = None
+
         # set to None if candidate_wizard_url (nullable) is None
         # and model_fields_set contains the field
         if self.candidate_wizard_url is None and "candidate_wizard_url" in self.model_fields_set:
@@ -157,7 +170,9 @@ class V2ScreeningDetail(BaseModel):
             "status": obj.get("status"),
             "organisation": V2ScreeningDetailOrganisation.from_dict(obj["organisation"]) if obj.get("organisation") is not None else None,
             "profile": V2ScreeningDetailOrganisation.from_dict(obj["profile"]) if obj.get("profile") is not None else None,
+            "subject_type": obj.get("subject_type"),
             "candidate": V2Candidate.from_dict(obj["candidate"]) if obj.get("candidate") is not None else None,
+            "screened_organisation": V2ScreeningDetailScreenedOrganisation.from_dict(obj["screened_organisation"]) if obj.get("screened_organisation") is not None else None,
             "checks": [V2ScreeningCheckEntry.from_dict(_item) for _item in obj["checks"]] if obj.get("checks") is not None else None,
             "screening_notes": [V2ScreeningNote.from_dict(_item) for _item in obj["screening_notes"]] if obj.get("screening_notes") is not None else None,
             "candidate_wizard_url": obj.get("candidate_wizard_url"),

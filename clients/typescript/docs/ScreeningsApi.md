@@ -260,7 +260,7 @@ async function example() {
     page: 1,
     // number | Number of results to return per page. (optional)
     pageSize: 50,
-    // boolean | Enable/disable pagination. When false, max 500 records returned. (optional)
+    // boolean | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional)
     paginate: true,
   } satisfies V2ScreeningsListRequest;
 
@@ -284,7 +284,7 @@ example().catch(console.error);
 | **organisation** | `string` | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department\&#39;s screenings. | [Optional] [Defaults to `undefined`] |
 | **page** | `number` | A page number within the paginated result set. | [Optional] [Defaults to `1`] |
 | **pageSize** | `number` | Number of results to return per page. | [Optional] [Defaults to `50`] |
-| **paginate** | `boolean` | Enable/disable pagination. When false, max 500 records returned. | [Optional] [Defaults to `true`] |
+| **paginate** | `boolean` | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [Optional] [Defaults to `true`] |
 
 ### Return type
 

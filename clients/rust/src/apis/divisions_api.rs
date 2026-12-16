@@ -27,7 +27,7 @@ pub struct V2OrganisationsDivisionsListParams {
     pub page: Option<i32>,
     /// Number of results to return per page.
     pub page_size: Option<i32>,
-    /// Enable/disable pagination. When false, max 500 records returned.
+    /// Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
     pub paginate: Option<bool>
 }
 

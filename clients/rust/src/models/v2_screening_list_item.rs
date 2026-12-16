@@ -22,8 +22,13 @@ pub struct V2ScreeningListItem {
     pub organisation: Option<Box<models::V2ScreeningDetailOrganisation>>,
     #[serde(rename = "profile", deserialize_with = "Option::deserialize")]
     pub profile: Option<Box<models::V2ScreeningDetailOrganisation>>,
+    /// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    #[serde(rename = "subject_type", skip_serializing_if = "Option::is_none")]
+    pub subject_type: Option<String>,
     #[serde(rename = "candidate")]
     pub candidate: Box<models::V2Candidate>,
+    #[serde(rename = "screened_organisation", deserialize_with = "Option::deserialize")]
+    pub screened_organisation: Option<Box<models::V2ScreeningDetailScreenedOrganisation>>,
     #[serde(rename = "checks")]
     pub checks: Vec<models::V2ScreeningCheckListItem>,
     #[serde(rename = "candidate_wizard_url", deserialize_with = "Option::deserialize")]
@@ -38,13 +43,15 @@ pub struct V2ScreeningListItem {
 
 impl V2ScreeningListItem {
     /// List shape for GET /screenings/. Same candidate as detail; the only thing we slim here is per-check info (status only), since config/input/output are heavy and rarely needed at list time.
-    pub fn new(id: uuid::Uuid, organisation: Option<models::V2ScreeningDetailOrganisation>, profile: Option<models::V2ScreeningDetailOrganisation>, candidate: models::V2Candidate, checks: Vec<models::V2ScreeningCheckListItem>, candidate_wizard_url: Option<String>, dashboard_url: String, created_at: chrono::DateTime<chrono::FixedOffset>, updated_at: chrono::DateTime<chrono::FixedOffset>) -> V2ScreeningListItem {
+    pub fn new(id: uuid::Uuid, organisation: Option<models::V2ScreeningDetailOrganisation>, profile: Option<models::V2ScreeningDetailOrganisation>, candidate: models::V2Candidate, screened_organisation: Option<models::V2ScreeningDetailScreenedOrganisation>, checks: Vec<models::V2ScreeningCheckListItem>, candidate_wizard_url: Option<String>, dashboard_url: String, created_at: chrono::DateTime<chrono::FixedOffset>, updated_at: chrono::DateTime<chrono::FixedOffset>) -> V2ScreeningListItem {
         V2ScreeningListItem {
             id,
             status: None,
             organisation: if let Some(x) = organisation {Some(Box::new(x))} else {None},
             profile: if let Some(x) = profile {Some(Box::new(x))} else {None},
+            subject_type: None,
             candidate: Box::new(candidate),
+            screened_organisation: if let Some(x) = screened_organisation {Some(Box::new(x))} else {None},
             checks,
             candidate_wizard_url,
             dashboard_url,

@@ -39,6 +39,7 @@ class TestV2ProfileDetail(unittest.TestCase):
                 name = '',
                 description = '',
                 is_custom = True,
+                subject_type = '',
                 checks = [
                     pescheck.models.v2_profile_check_entry.V2ProfileCheckEntry(
                         id = '', 

@@ -17,11 +17,18 @@ module Pescheck
   class V2ScreeningCreate < ApiModelBase
     attr_accessor :profile_id
 
+    # The candidate, for a candidate profile (every profile unless it says organisation).
     attr_accessor :candidate
+
+    # The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+    attr_accessor :screened_organisation
 
     attr_accessor :checks
 
     attr_accessor :screening_notes
+
+    # Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+    attr_accessor :hold_for_screener
 
     # Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
     attr_accessor :division_id
@@ -31,8 +38,10 @@ module Pescheck
       {
         :'profile_id' => :'profile_id',
         :'candidate' => :'candidate',
+        :'screened_organisation' => :'screened_organisation',
         :'checks' => :'checks',
         :'screening_notes' => :'screening_notes',
+        :'hold_for_screener' => :'hold_for_screener',
         :'division_id' => :'division_id'
       }
     end
@@ -52,8 +61,10 @@ module Pescheck
       {
         :'profile_id' => :'String',
         :'candidate' => :'V2Candidate',
+        :'screened_organisation' => :'V2ScreenedOrganisation',
         :'checks' => :'Array<V2ScreeningCheck>',
         :'screening_notes' => :'Array<V2ScreeningNoteInput>',
+        :'hold_for_screener' => :'Boolean',
         :'division_id' => :'String'
       }
     end
@@ -88,8 +99,10 @@ module Pescheck
 
       if attributes.key?(:'candidate')
         self.candidate = attributes[:'candidate']
-      else
-        self.candidate = nil
+      end
+
+      if attributes.key?(:'screened_organisation')
+        self.screened_organisation = attributes[:'screened_organisation']
       end
 
       if attributes.key?(:'checks')
@@ -102,6 +115,12 @@ module Pescheck
         if (value = attributes[:'screening_notes']).is_a?(Array)
           self.screening_notes = value
         end
+      end
+
+      if attributes.key?(:'hold_for_screener')
+        self.hold_for_screener = attributes[:'hold_for_screener']
+      else
+        self.hold_for_screener = false
       end
 
       if attributes.key?(:'division_id')
@@ -118,10 +137,6 @@ module Pescheck
         invalid_properties.push('invalid value for "profile_id", profile_id cannot be nil.')
       end
 
-      if @candidate.nil?
-        invalid_properties.push('invalid value for "candidate", candidate cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -130,7 +145,6 @@ module Pescheck
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @profile_id.nil?
-      return false if @candidate.nil?
       true
     end
 
@@ -144,16 +158,6 @@ module Pescheck
       @profile_id = profile_id
     end
 
-    # Custom attribute writer method with validation
-    # @param [Object] candidate Value to be assigned
-    def candidate=(candidate)
-      if candidate.nil?
-        fail ArgumentError, 'candidate cannot be nil'
-      end
-
-      @candidate = candidate
-    end
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -161,8 +165,10 @@ module Pescheck
       self.class == o.class &&
           profile_id == o.profile_id &&
           candidate == o.candidate &&
+          screened_organisation == o.screened_organisation &&
           checks == o.checks &&
           screening_notes == o.screening_notes &&
+          hold_for_screener == o.hold_for_screener &&
           division_id == o.division_id
     end
 
@@ -175,7 +181,7 @@ module Pescheck
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [profile_id, candidate, checks, screening_notes, division_id].hash
+      [profile_id, candidate, screened_organisation, checks, screening_notes, hold_for_screener, division_id].hash
     end
 
     # Builds the object from hash

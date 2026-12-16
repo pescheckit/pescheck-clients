@@ -21,8 +21,13 @@ pub struct V2ScreeningDetail {
     pub organisation: Option<Box<models::V2ScreeningDetailOrganisation>>,
     #[serde(rename = "profile", deserialize_with = "Option::deserialize")]
     pub profile: Option<Box<models::V2ScreeningDetailOrganisation>>,
+    /// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    #[serde(rename = "subject_type")]
+    pub subject_type: String,
     #[serde(rename = "candidate")]
     pub candidate: Box<models::V2Candidate>,
+    #[serde(rename = "screened_organisation", deserialize_with = "Option::deserialize")]
+    pub screened_organisation: Option<Box<models::V2ScreeningDetailScreenedOrganisation>>,
     #[serde(rename = "checks")]
     pub checks: Vec<models::V2ScreeningCheckEntry>,
     #[serde(rename = "screening_notes")]
@@ -40,13 +45,15 @@ pub struct V2ScreeningDetail {
 }
 
 impl V2ScreeningDetail {
-    pub fn new(id: uuid::Uuid, status: String, organisation: Option<models::V2ScreeningDetailOrganisation>, profile: Option<models::V2ScreeningDetailOrganisation>, candidate: models::V2Candidate, checks: Vec<models::V2ScreeningCheckEntry>, screening_notes: Vec<models::V2ScreeningNote>, candidate_wizard_url: Option<String>, dashboard_url: String, created_at: chrono::DateTime<chrono::FixedOffset>, updated_at: chrono::DateTime<chrono::FixedOffset>) -> V2ScreeningDetail {
+    pub fn new(id: uuid::Uuid, status: String, organisation: Option<models::V2ScreeningDetailOrganisation>, profile: Option<models::V2ScreeningDetailOrganisation>, subject_type: String, candidate: models::V2Candidate, screened_organisation: Option<models::V2ScreeningDetailScreenedOrganisation>, checks: Vec<models::V2ScreeningCheckEntry>, screening_notes: Vec<models::V2ScreeningNote>, candidate_wizard_url: Option<String>, dashboard_url: String, created_at: chrono::DateTime<chrono::FixedOffset>, updated_at: chrono::DateTime<chrono::FixedOffset>) -> V2ScreeningDetail {
         V2ScreeningDetail {
             id,
             status,
             organisation: if let Some(x) = organisation {Some(Box::new(x))} else {None},
             profile: if let Some(x) = profile {Some(Box::new(x))} else {None},
+            subject_type,
             candidate: Box::new(candidate),
+            screened_organisation: if let Some(x) = screened_organisation {Some(Box::new(x))} else {None},
             checks,
             screening_notes,
             candidate_wizard_url,

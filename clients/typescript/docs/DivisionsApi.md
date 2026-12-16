@@ -113,7 +113,7 @@ async function example() {
     page: 1,
     // number | Number of results to return per page. (optional)
     pageSize: 50,
-    // boolean | Enable/disable pagination. When false, max 500 records returned. (optional)
+    // boolean | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional)
     paginate: true,
   } satisfies V2OrganisationsDivisionsListRequest;
 
@@ -136,7 +136,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **page** | `number` | A page number within the paginated result set. | [Optional] [Defaults to `1`] |
 | **pageSize** | `number` | Number of results to return per page. | [Optional] [Defaults to `50`] |
-| **paginate** | `boolean` | Enable/disable pagination. When false, max 500 records returned. | [Optional] [Defaults to `true`] |
+| **paginate** | `boolean` | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [Optional] [Defaults to `true`] |
 
 ### Return type
 

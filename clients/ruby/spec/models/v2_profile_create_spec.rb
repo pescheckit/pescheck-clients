@@ -39,6 +39,16 @@ describe Pescheck::V2ProfileCreate do
     end
   end
 
+  describe 'test attribute "subject_type"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["candidate", "organisation"])
+      # validator.allowable_values.each do |value|
+      #   expect { instance.subject_type = value }.not_to raise_error
+      # end
+    end
+  end
+
   describe 'test attribute "checks"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

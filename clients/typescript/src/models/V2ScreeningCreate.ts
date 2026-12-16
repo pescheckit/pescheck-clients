@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V2ScreenedOrganisation } from './V2ScreenedOrganisation';
+import {
+    V2ScreenedOrganisationFromJSON,
+    V2ScreenedOrganisationFromJSONTyped,
+    V2ScreenedOrganisationToJSON,
+    V2ScreenedOrganisationToJSONTyped,
+} from './V2ScreenedOrganisation';
 import type { V2Candidate } from './V2Candidate';
 import {
     V2CandidateFromJSON,
@@ -48,11 +55,17 @@ export interface V2ScreeningCreate {
      */
     profileId: string;
     /**
-     * 
+     * The candidate, for a candidate profile (every profile unless it says organisation).
      * @type {V2Candidate}
      * @memberof V2ScreeningCreate
      */
-    candidate: V2Candidate;
+    candidate?: V2Candidate;
+    /**
+     * The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+     * @type {V2ScreenedOrganisation}
+     * @memberof V2ScreeningCreate
+     */
+    screenedOrganisation?: V2ScreenedOrganisation;
     /**
      * 
      * @type {Array<V2ScreeningCheck>}
@@ -66,6 +79,12 @@ export interface V2ScreeningCreate {
      */
     screeningNotes?: Array<V2ScreeningNoteInput>;
     /**
+     * Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+     * @type {boolean}
+     * @memberof V2ScreeningCreate
+     */
+    holdForScreener?: boolean;
+    /**
      * Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
      * @type {string}
      * @memberof V2ScreeningCreate
@@ -78,7 +97,6 @@ export interface V2ScreeningCreate {
  */
 export function instanceOfV2ScreeningCreate(value: any): value is V2ScreeningCreate {
     if ((!('profileId' in value) && !('profile_id' in value)) || (value['profileId'] === undefined && value['profile_id'] === undefined)) return false;
-    if (!('candidate' in value) || value['candidate'] === undefined) return false;
     return true;
 }
 
@@ -93,9 +111,11 @@ export function V2ScreeningCreateFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'profileId': json['profile_id'],
-        'candidate': V2CandidateFromJSON(json['candidate']),
+        'candidate': json['candidate'] == null ? undefined : V2CandidateFromJSON(json['candidate']),
+        'screenedOrganisation': json['screened_organisation'] == null ? undefined : V2ScreenedOrganisationFromJSON(json['screened_organisation']),
         'checks': json['checks'] == null ? undefined : ((json['checks'] as Array<any>).map(V2ScreeningCheckFromJSON)),
         'screeningNotes': json['screening_notes'] == null ? undefined : ((json['screening_notes'] as Array<any>).map(V2ScreeningNoteInputFromJSON)),
+        'holdForScreener': json['hold_for_screener'] == null ? undefined : json['hold_for_screener'],
         'divisionId': json['division_id'] == null ? undefined : json['division_id'],
     };
 }
@@ -113,8 +133,10 @@ export function V2ScreeningCreateToJSONTyped(value?: V2ScreeningCreate | null, i
         
         'profile_id': value['profileId'],
         'candidate': V2CandidateToJSON(value['candidate']),
+        'screened_organisation': V2ScreenedOrganisationToJSON(value['screenedOrganisation']),
         'checks': value['checks'] == null ? undefined : ((value['checks'] as Array<any>).map(V2ScreeningCheckToJSON)),
         'screening_notes': value['screeningNotes'] == null ? undefined : ((value['screeningNotes'] as Array<any>).map(V2ScreeningNoteInputToJSON)),
+        'hold_for_screener': value['holdForScreener'],
         'division_id': value['divisionId'],
     };
 }

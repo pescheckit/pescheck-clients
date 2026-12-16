@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Description** | **string** |  | 
 **IsCustom** | **bool** |  | [optional] 
+**SubjectType** | **string** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [optional] 
 **Checks** | [**List&lt;V2ProfileCheckEntry&gt;**](V2ProfileCheckEntry.md) |  | [readonly] 
 **TotalPrice** | [**V2Money**](V2Money.md) |  | [readonly] 
 **SupportedCountriesOfWork** | **List&lt;string&gt;** |  | [readonly] 

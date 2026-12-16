@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `name` | string
 `description` | string
+`subjectType` | string
 `checks` | [Array&lt;V2ProfileCheck&gt;](V2ProfileCheck.md)
 
 ## Example
@@ -19,6 +20,7 @@ import type { V2ProfileCreate } from '@pescheckit/pescheck-client'
 const example = {
   "name": null,
   "description": null,
+  "subjectType": null,
   "checks": null,
 } satisfies V2ProfileCreate
 

@@ -25,7 +25,10 @@ type V2ScreeningListItem struct {
 	Status *string `json:"status,omitempty"`
 	Organisation NullableV2ScreeningDetailOrganisation `json:"organisation"`
 	Profile NullableV2ScreeningDetailOrganisation `json:"profile"`
+	// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+	SubjectType *string `json:"subject_type,omitempty"`
 	Candidate V2Candidate `json:"candidate"`
+	ScreenedOrganisation NullableV2ScreeningDetailScreenedOrganisation `json:"screened_organisation"`
 	Checks []V2ScreeningCheckListItem `json:"checks"`
 	CandidateWizardUrl NullableString `json:"candidate_wizard_url"`
 	DashboardUrl string `json:"dashboard_url"`
@@ -40,12 +43,13 @@ type _V2ScreeningListItem V2ScreeningListItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV2ScreeningListItem(id string, organisation NullableV2ScreeningDetailOrganisation, profile NullableV2ScreeningDetailOrganisation, candidate V2Candidate, checks []V2ScreeningCheckListItem, candidateWizardUrl NullableString, dashboardUrl string, createdAt time.Time, updatedAt time.Time) *V2ScreeningListItem {
+func NewV2ScreeningListItem(id string, organisation NullableV2ScreeningDetailOrganisation, profile NullableV2ScreeningDetailOrganisation, candidate V2Candidate, screenedOrganisation NullableV2ScreeningDetailScreenedOrganisation, checks []V2ScreeningCheckListItem, candidateWizardUrl NullableString, dashboardUrl string, createdAt time.Time, updatedAt time.Time) *V2ScreeningListItem {
 	this := V2ScreeningListItem{}
 	this.Id = id
 	this.Organisation = organisation
 	this.Profile = profile
 	this.Candidate = candidate
+	this.ScreenedOrganisation = screenedOrganisation
 	this.Checks = checks
 	this.CandidateWizardUrl = candidateWizardUrl
 	this.DashboardUrl = dashboardUrl
@@ -170,6 +174,38 @@ func (o *V2ScreeningListItem) SetProfile(v V2ScreeningDetailOrganisation) {
 	o.Profile.Set(&v)
 }
 
+// GetSubjectType returns the SubjectType field value if set, zero value otherwise.
+func (o *V2ScreeningListItem) GetSubjectType() string {
+	if o == nil || IsNil(o.SubjectType) {
+		var ret string
+		return ret
+	}
+	return *o.SubjectType
+}
+
+// GetSubjectTypeOk returns a tuple with the SubjectType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ScreeningListItem) GetSubjectTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.SubjectType) {
+		return nil, false
+	}
+	return o.SubjectType, true
+}
+
+// HasSubjectType returns a boolean if a field has been set.
+func (o *V2ScreeningListItem) HasSubjectType() bool {
+	if o != nil && !IsNil(o.SubjectType) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectType gets a reference to the given string and assigns it to the SubjectType field.
+func (o *V2ScreeningListItem) SetSubjectType(v string) {
+	o.SubjectType = &v
+}
+
 // GetCandidate returns the Candidate field value
 func (o *V2ScreeningListItem) GetCandidate() V2Candidate {
 	if o == nil {
@@ -192,6 +228,32 @@ func (o *V2ScreeningListItem) GetCandidateOk() (*V2Candidate, bool) {
 // SetCandidate sets field value
 func (o *V2ScreeningListItem) SetCandidate(v V2Candidate) {
 	o.Candidate = v
+}
+
+// GetScreenedOrganisation returns the ScreenedOrganisation field value
+// If the value is explicit nil, the zero value for V2ScreeningDetailScreenedOrganisation will be returned
+func (o *V2ScreeningListItem) GetScreenedOrganisation() V2ScreeningDetailScreenedOrganisation {
+	if o == nil || o.ScreenedOrganisation.Get() == nil {
+		var ret V2ScreeningDetailScreenedOrganisation
+		return ret
+	}
+
+	return *o.ScreenedOrganisation.Get()
+}
+
+// GetScreenedOrganisationOk returns a tuple with the ScreenedOrganisation field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *V2ScreeningListItem) GetScreenedOrganisationOk() (*V2ScreeningDetailScreenedOrganisation, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ScreenedOrganisation.Get(), o.ScreenedOrganisation.IsSet()
+}
+
+// SetScreenedOrganisation sets field value
+func (o *V2ScreeningListItem) SetScreenedOrganisation(v V2ScreeningDetailScreenedOrganisation) {
+	o.ScreenedOrganisation.Set(&v)
 }
 
 // GetChecks returns the Checks field value
@@ -332,7 +394,11 @@ func (o V2ScreeningListItem) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["organisation"] = o.Organisation.Get()
 	toSerialize["profile"] = o.Profile.Get()
+	if !IsNil(o.SubjectType) {
+		toSerialize["subject_type"] = o.SubjectType
+	}
 	toSerialize["candidate"] = o.Candidate
+	toSerialize["screened_organisation"] = o.ScreenedOrganisation.Get()
 	toSerialize["checks"] = o.Checks
 	toSerialize["candidate_wizard_url"] = o.CandidateWizardUrl.Get()
 	toSerialize["dashboard_url"] = o.DashboardUrl
@@ -355,6 +421,7 @@ func (o *V2ScreeningListItem) UnmarshalJSON(data []byte) (err error) {
 		"organisation",
 		"profile",
 		"candidate",
+		"screened_organisation",
 		"checks",
 		"candidate_wizard_url",
 		"dashboard_url",
@@ -393,7 +460,9 @@ func (o *V2ScreeningListItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "organisation")
 		delete(additionalProperties, "profile")
+		delete(additionalProperties, "subject_type")
 		delete(additionalProperties, "candidate")
+		delete(additionalProperties, "screened_organisation")
 		delete(additionalProperties, "checks")
 		delete(additionalProperties, "candidate_wizard_url")
 		delete(additionalProperties, "dashboard_url")

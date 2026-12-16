@@ -21,6 +21,9 @@ pub struct V2ProfileListItem {
     pub description: Option<String>,
     #[serde(rename = "is_custom", skip_serializing_if = "Option::is_none")]
     pub is_custom: Option<bool>,
+    /// * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    #[serde(rename = "subject_type", skip_serializing_if = "Option::is_none")]
+    pub subject_type: Option<String>,
     #[serde(rename = "check_types")]
     pub check_types: Vec<String>,
     #[serde(rename = "created_at")]
@@ -36,6 +39,7 @@ impl V2ProfileListItem {
             name,
             description,
             is_custom: None,
+            subject_type: None,
             check_types,
             created_at,
             updated_at,

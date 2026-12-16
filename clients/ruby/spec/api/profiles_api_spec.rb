@@ -59,7 +59,7 @@ describe 'ProfilesApi' do
   # @option opts [String] :name Restrict to profiles whose name contains this value (case-insensitive).
   # @option opts [Integer] :page A page number within the paginated result set.
   # @option opts [Integer] :page_size Number of results to return per page.
-  # @option opts [Boolean] :paginate Enable/disable pagination. When false, max 500 records returned.
+  # @option opts [Boolean] :paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
   # @option opts [String] :sort Which field to use when ordering the results.
   # @return [PaginatedV2ProfileListItemList]
   describe 'v2_profiles_list test' do

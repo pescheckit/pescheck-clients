@@ -18,6 +18,9 @@ pub struct V2ProfileUpdate {
     pub name: String,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * `candidate` - Candidate * `organisation` - Organisation
+    #[serde(rename = "subject_type", skip_serializing_if = "Option::is_none")]
+    pub subject_type: Option<SubjectType>,
     #[serde(rename = "checks")]
     pub checks: Vec<models::V2ProfileUpdateCheck>,
 }
@@ -28,8 +31,23 @@ impl V2ProfileUpdate {
         V2ProfileUpdate {
             name,
             description: None,
+            subject_type: None,
             checks,
         }
+    }
+}
+/// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * `candidate` - Candidate * `organisation` - Organisation
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum SubjectType {
+    #[serde(rename = "candidate")]
+    Candidate,
+    #[serde(rename = "organisation")]
+    Organisation,
+}
+
+impl Default for SubjectType {
+    fn default() -> SubjectType {
+        Self::Candidate
     }
 }
 

@@ -23,6 +23,7 @@
 #include "PescheckApi/ModelBase.h"
 
 #include "PescheckApi/model/V2Candidate.h"
+#include "PescheckApi/model/V2ScreenedOrganisation.h"
 #include "PescheckApi/model/V2ScreeningCheck.h"
 #include <cpprest/details/basic_types.h>
 #include "PescheckApi/model/V2ScreeningNoteInput.h"
@@ -34,6 +35,7 @@ namespace client {
 namespace model {
 
 class V2Candidate;
+class V2ScreenedOrganisation;
 class V2ScreeningCheck;
 class V2ScreeningNoteInput;
 
@@ -66,10 +68,21 @@ public:
     void unsetProfile_id();
     void setProfileId(const utility::string_t& value);
 
+    /// <summary>
+    /// The candidate, for a candidate profile (every profile unless it says organisation).
+    /// </summary>
     std::shared_ptr<V2Candidate> getCandidate() const;
     bool candidateIsSet() const;
     void unsetCandidate();
     void setCandidate(const std::shared_ptr<V2Candidate>& value);
+
+    /// <summary>
+    /// The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+    /// </summary>
+    std::shared_ptr<V2ScreenedOrganisation> getScreenedOrganisation() const;
+    bool screenedOrganisationIsSet() const;
+    void unsetScreened_organisation();
+    void setScreenedOrganisation(const std::shared_ptr<V2ScreenedOrganisation>& value);
 
     std::vector<std::shared_ptr<V2ScreeningCheck>> getChecks() const;
     bool checksIsSet() const;
@@ -80,6 +93,14 @@ public:
     bool screeningNotesIsSet() const;
     void unsetScreening_notes();
     void setScreeningNotes(const std::vector<std::shared_ptr<V2ScreeningNoteInput>>& value);
+
+    /// <summary>
+    /// Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+    /// </summary>
+    bool isHoldForScreener() const;
+    bool holdForScreenerIsSet() const;
+    void unsetHold_for_screener();
+    void setHoldForScreener(bool value);
 
     /// <summary>
     /// Create the screening for this department instead of the token&#39;s own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
@@ -97,11 +118,17 @@ protected:
     std::shared_ptr<V2Candidate> m_Candidate;
     bool m_CandidateIsSet;
 
+    std::shared_ptr<V2ScreenedOrganisation> m_Screened_organisation;
+    bool m_Screened_organisationIsSet;
+
     std::vector<std::shared_ptr<V2ScreeningCheck>> m_Checks;
     bool m_ChecksIsSet;
 
     std::vector<std::shared_ptr<V2ScreeningNoteInput>> m_Screening_notes;
     bool m_Screening_notesIsSet;
+
+    bool m_Hold_for_screener;
+    bool m_Hold_for_screenerIsSet;
 
     utility::string_t m_Division_id;
     bool m_Division_idIsSet;

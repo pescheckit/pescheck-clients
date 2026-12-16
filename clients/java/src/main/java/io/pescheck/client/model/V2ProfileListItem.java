@@ -74,6 +74,11 @@ public class V2ProfileListItem {
   @javax.annotation.Nullable
   private Boolean isCustom;
 
+  public static final String SERIALIZED_NAME_SUBJECT_TYPE = "subject_type";
+  @SerializedName(SERIALIZED_NAME_SUBJECT_TYPE)
+  @javax.annotation.Nullable
+  private String subjectType;
+
   public static final String SERIALIZED_NAME_CHECK_TYPES = "check_types";
   @SerializedName(SERIALIZED_NAME_CHECK_TYPES)
   @javax.annotation.Nonnull
@@ -173,6 +178,25 @@ public class V2ProfileListItem {
   }
 
 
+  public V2ProfileListItem subjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
+    return this;
+  }
+
+  /**
+   * * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+   * @return subjectType
+   */
+  @javax.annotation.Nullable
+  public String getSubjectType() {
+    return subjectType;
+  }
+
+  public void setSubjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
+  }
+
+
   /**
    * Get checkTypes
    * @return checkTypes
@@ -264,6 +288,7 @@ public class V2ProfileListItem {
         Objects.equals(this.name, v2ProfileListItem.name) &&
         Objects.equals(this.description, v2ProfileListItem.description) &&
         Objects.equals(this.isCustom, v2ProfileListItem.isCustom) &&
+        Objects.equals(this.subjectType, v2ProfileListItem.subjectType) &&
         Objects.equals(this.checkTypes, v2ProfileListItem.checkTypes) &&
         Objects.equals(this.createdAt, v2ProfileListItem.createdAt) &&
         Objects.equals(this.updatedAt, v2ProfileListItem.updatedAt)&&
@@ -272,7 +297,7 @@ public class V2ProfileListItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, isCustom, checkTypes, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, name, description, isCustom, subjectType, checkTypes, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -283,6 +308,7 @@ public class V2ProfileListItem {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    isCustom: ").append(toIndentedString(isCustom)).append("\n");
+    sb.append("    subjectType: ").append(toIndentedString(subjectType)).append("\n");
     sb.append("    checkTypes: ").append(toIndentedString(checkTypes)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -305,7 +331,7 @@ public class V2ProfileListItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "description", "is_custom", "check_types", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "description", "is_custom", "subject_type", "check_types", "created_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "name", "description", "check_types", "created_at", "updated_at"));
@@ -339,6 +365,9 @@ public class V2ProfileListItem {
       }
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if ((jsonObj.get("subject_type") != null && !jsonObj.get("subject_type").isJsonNull()) && !jsonObj.get("subject_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subject_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject_type").toString()));
       }
       // ensure the required json array is present
       if (jsonObj.get("check_types") == null) {

@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.pescheck.client.model.V2Candidate;
+import io.pescheck.client.model.V2ScreenedOrganisation;
 import io.pescheck.client.model.V2ScreeningCheck;
 import io.pescheck.client.model.V2ScreeningNoteInput;
 import java.io.IOException;
@@ -63,8 +64,13 @@ public class V2ScreeningCreate {
 
   public static final String SERIALIZED_NAME_CANDIDATE = "candidate";
   @SerializedName(SERIALIZED_NAME_CANDIDATE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private V2Candidate candidate;
+
+  public static final String SERIALIZED_NAME_SCREENED_ORGANISATION = "screened_organisation";
+  @SerializedName(SERIALIZED_NAME_SCREENED_ORGANISATION)
+  @javax.annotation.Nullable
+  private V2ScreenedOrganisation screenedOrganisation;
 
   public static final String SERIALIZED_NAME_CHECKS = "checks";
   @SerializedName(SERIALIZED_NAME_CHECKS)
@@ -75,6 +81,11 @@ public class V2ScreeningCreate {
   @SerializedName(SERIALIZED_NAME_SCREENING_NOTES)
   @javax.annotation.Nullable
   private List<V2ScreeningNoteInput> screeningNotes = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_HOLD_FOR_SCREENER = "hold_for_screener";
+  @SerializedName(SERIALIZED_NAME_HOLD_FOR_SCREENER)
+  @javax.annotation.Nullable
+  private Boolean holdForScreener = false;
 
   public static final String SERIALIZED_NAME_DIVISION_ID = "division_id";
   @SerializedName(SERIALIZED_NAME_DIVISION_ID)
@@ -103,22 +114,41 @@ public class V2ScreeningCreate {
   }
 
 
-  public V2ScreeningCreate candidate(@javax.annotation.Nonnull V2Candidate candidate) {
+  public V2ScreeningCreate candidate(@javax.annotation.Nullable V2Candidate candidate) {
     this.candidate = candidate;
     return this;
   }
 
   /**
-   * Get candidate
+   * The candidate, for a candidate profile (every profile unless it says organisation).
    * @return candidate
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public V2Candidate getCandidate() {
     return candidate;
   }
 
-  public void setCandidate(@javax.annotation.Nonnull V2Candidate candidate) {
+  public void setCandidate(@javax.annotation.Nullable V2Candidate candidate) {
     this.candidate = candidate;
+  }
+
+
+  public V2ScreeningCreate screenedOrganisation(@javax.annotation.Nullable V2ScreenedOrganisation screenedOrganisation) {
+    this.screenedOrganisation = screenedOrganisation;
+    return this;
+  }
+
+  /**
+   * The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+   * @return screenedOrganisation
+   */
+  @javax.annotation.Nullable
+  public V2ScreenedOrganisation getScreenedOrganisation() {
+    return screenedOrganisation;
+  }
+
+  public void setScreenedOrganisation(@javax.annotation.Nullable V2ScreenedOrganisation screenedOrganisation) {
+    this.screenedOrganisation = screenedOrganisation;
   }
 
 
@@ -173,6 +203,25 @@ public class V2ScreeningCreate {
 
   public void setScreeningNotes(@javax.annotation.Nullable List<V2ScreeningNoteInput> screeningNotes) {
     this.screeningNotes = screeningNotes;
+  }
+
+
+  public V2ScreeningCreate holdForScreener(@javax.annotation.Nullable Boolean holdForScreener) {
+    this.holdForScreener = holdForScreener;
+    return this;
+  }
+
+  /**
+   * Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners&#39; to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+   * @return holdForScreener
+   */
+  @javax.annotation.Nullable
+  public Boolean getHoldForScreener() {
+    return holdForScreener;
+  }
+
+  public void setHoldForScreener(@javax.annotation.Nullable Boolean holdForScreener) {
+    this.holdForScreener = holdForScreener;
   }
 
 
@@ -251,15 +300,17 @@ public class V2ScreeningCreate {
     V2ScreeningCreate v2ScreeningCreate = (V2ScreeningCreate) o;
     return Objects.equals(this.profileId, v2ScreeningCreate.profileId) &&
         Objects.equals(this.candidate, v2ScreeningCreate.candidate) &&
+        Objects.equals(this.screenedOrganisation, v2ScreeningCreate.screenedOrganisation) &&
         Objects.equals(this.checks, v2ScreeningCreate.checks) &&
         Objects.equals(this.screeningNotes, v2ScreeningCreate.screeningNotes) &&
+        Objects.equals(this.holdForScreener, v2ScreeningCreate.holdForScreener) &&
         Objects.equals(this.divisionId, v2ScreeningCreate.divisionId)&&
         Objects.equals(this.additionalProperties, v2ScreeningCreate.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(profileId, candidate, checks, screeningNotes, divisionId, additionalProperties);
+    return Objects.hash(profileId, candidate, screenedOrganisation, checks, screeningNotes, holdForScreener, divisionId, additionalProperties);
   }
 
   @Override
@@ -268,8 +319,10 @@ public class V2ScreeningCreate {
     sb.append("class V2ScreeningCreate {\n");
     sb.append("    profileId: ").append(toIndentedString(profileId)).append("\n");
     sb.append("    candidate: ").append(toIndentedString(candidate)).append("\n");
+    sb.append("    screenedOrganisation: ").append(toIndentedString(screenedOrganisation)).append("\n");
     sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
     sb.append("    screeningNotes: ").append(toIndentedString(screeningNotes)).append("\n");
+    sb.append("    holdForScreener: ").append(toIndentedString(holdForScreener)).append("\n");
     sb.append("    divisionId: ").append(toIndentedString(divisionId)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -290,10 +343,10 @@ public class V2ScreeningCreate {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("profile_id", "candidate", "checks", "screening_notes", "division_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("profile_id", "candidate", "screened_organisation", "checks", "screening_notes", "hold_for_screener", "division_id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("profile_id", "candidate"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("profile_id"));
   }
 
   /**
@@ -319,8 +372,14 @@ public class V2ScreeningCreate {
       if (!jsonObj.get("profile_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `profile_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("profile_id").toString()));
       }
-      // validate the required field `candidate`
-      V2Candidate.validateJsonElement(jsonObj.get("candidate"));
+      // validate the optional field `candidate`
+      if (jsonObj.get("candidate") != null && !jsonObj.get("candidate").isJsonNull()) {
+        V2Candidate.validateJsonElement(jsonObj.get("candidate"));
+      }
+      // validate the optional field `screened_organisation`
+      if (jsonObj.get("screened_organisation") != null && !jsonObj.get("screened_organisation").isJsonNull()) {
+        V2ScreenedOrganisation.validateJsonElement(jsonObj.get("screened_organisation"));
+      }
       if (jsonObj.get("checks") != null && !jsonObj.get("checks").isJsonNull()) {
         JsonArray jsonArraychecks = jsonObj.getAsJsonArray("checks");
         if (jsonArraychecks != null) {

@@ -146,7 +146,7 @@ module Pescheck
     # @option opts [String] :name Restrict to profiles whose name contains this value (case-insensitive).
     # @option opts [Integer] :page A page number within the paginated result set. (default to 1)
     # @option opts [Integer] :page_size Number of results to return per page. (default to 50)
-    # @option opts [Boolean] :paginate Enable/disable pagination. When false, max 500 records returned. (default to true)
+    # @option opts [Boolean] :paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (default to true)
     # @option opts [String] :sort Which field to use when ordering the results.
     # @return [PaginatedV2ProfileListItemList]
     def v2_profiles_list(opts = {})
@@ -160,7 +160,7 @@ module Pescheck
     # @option opts [String] :name Restrict to profiles whose name contains this value (case-insensitive).
     # @option opts [Integer] :page A page number within the paginated result set. (default to 1)
     # @option opts [Integer] :page_size Number of results to return per page. (default to 50)
-    # @option opts [Boolean] :paginate Enable/disable pagination. When false, max 500 records returned. (default to true)
+    # @option opts [Boolean] :paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (default to true)
     # @option opts [String] :sort Which field to use when ordering the results.
     # @return [Array<(PaginatedV2ProfileListItemList, Integer, Hash)>] PaginatedV2ProfileListItemList data, response status code and response headers
     def v2_profiles_list_with_http_info(opts = {})

@@ -230,7 +230,7 @@ namespace Example
             var name = "name_example";  // string? | Restrict to profiles whose name contains this value (case-insensitive). (optional) 
             var page = 1;  // int? | A page number within the paginated result set. (optional)  (default to 1)
             var pageSize = 50;  // int? | Number of results to return per page. (optional)  (default to 50)
-            var paginate = true;  // bool? | Enable/disable pagination. When false, max 500 records returned. (optional)  (default to true)
+            var paginate = true;  // bool? | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional)  (default to true)
             var sort = "sort_example";  // string? | Which field to use when ordering the results. (optional) 
 
             try
@@ -277,7 +277,7 @@ catch (ApiException e)
 | **name** | **string?** | Restrict to profiles whose name contains this value (case-insensitive). | [optional]  |
 | **page** | **int?** | A page number within the paginated result set. | [optional] [default to 1] |
 | **pageSize** | **int?** | Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool?** | Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool?** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 | **sort** | **string?** | Which field to use when ordering the results. | [optional]  |
 
 ### Return type

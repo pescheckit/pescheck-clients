@@ -23,6 +23,9 @@ module Pescheck
 
     attr_accessor :is_custom
 
+    # * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    attr_accessor :subject_type
+
     attr_accessor :check_types
 
     attr_accessor :created_at
@@ -36,6 +39,7 @@ module Pescheck
         :'name' => :'name',
         :'description' => :'description',
         :'is_custom' => :'is_custom',
+        :'subject_type' => :'subject_type',
         :'check_types' => :'check_types',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at'
@@ -59,6 +63,7 @@ module Pescheck
         :'name' => :'String',
         :'description' => :'String',
         :'is_custom' => :'Boolean',
+        :'subject_type' => :'String',
         :'check_types' => :'Array<String>',
         :'created_at' => :'Time',
         :'updated_at' => :'Time'
@@ -108,6 +113,10 @@ module Pescheck
 
       if attributes.key?(:'is_custom')
         self.is_custom = attributes[:'is_custom']
+      end
+
+      if attributes.key?(:'subject_type')
+        self.subject_type = attributes[:'subject_type']
       end
 
       if attributes.key?(:'check_types')
@@ -230,6 +239,7 @@ module Pescheck
           name == o.name &&
           description == o.description &&
           is_custom == o.is_custom &&
+          subject_type == o.subject_type &&
           check_types == o.check_types &&
           created_at == o.created_at &&
           updated_at == o.updated_at
@@ -244,7 +254,7 @@ module Pescheck
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, is_custom, check_types, created_at, updated_at].hash
+      [id, name, description, is_custom, subject_type, check_types, created_at, updated_at].hash
     end
 
     # Builds the object from hash

@@ -116,6 +116,15 @@ class V2ProfileDetailTest extends TestCase
     }
 
     /**
+     * Test attribute "subject_type"
+     */
+    public function testPropertySubjectType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "checks"
      */
     public function testPropertyChecks()

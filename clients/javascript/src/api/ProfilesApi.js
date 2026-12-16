@@ -133,7 +133,7 @@ export default class ProfilesApi {
      * @param {String} [name] Restrict to profiles whose name contains this value (case-insensitive).
      * @param {Number} [page = 1)] A page number within the paginated result set.
      * @param {Number} [pageSize = 50)] Number of results to return per page.
-     * @param {Boolean} [paginate = true)] Enable/disable pagination. When false, max 500 records returned.
+     * @param {Boolean} [paginate = true)] Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
      * @param {String} [sort] Which field to use when ordering the results.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/PaginatedV2ProfileListItemList} and HTTP response
      */
@@ -175,7 +175,7 @@ export default class ProfilesApi {
      * @param {String} opts.name Restrict to profiles whose name contains this value (case-insensitive).
      * @param {Number} opts.page A page number within the paginated result set. (default to 1)
      * @param {Number} opts.pageSize Number of results to return per page. (default to 50)
-     * @param {Boolean} opts.paginate Enable/disable pagination. When false, max 500 records returned. (default to true)
+     * @param {Boolean} opts.paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (default to true)
      * @param {String} opts.sort Which field to use when ordering the results.
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/PaginatedV2ProfileListItemList}
      */

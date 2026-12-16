@@ -628,7 +628,7 @@ class ProfilesApi
      * @param  string|null $name Restrict to profiles whose name contains this value (case-insensitive). (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string|null $sort Which field to use when ordering the results. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ProfilesList'] to see the possible values for this operation
      *
@@ -650,7 +650,7 @@ class ProfilesApi
      * @param  string|null $name Restrict to profiles whose name contains this value (case-insensitive). (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string|null $sort Which field to use when ordering the results. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ProfilesList'] to see the possible values for this operation
      *
@@ -739,7 +739,7 @@ class ProfilesApi
      * @param  string|null $name Restrict to profiles whose name contains this value (case-insensitive). (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string|null $sort Which field to use when ordering the results. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ProfilesList'] to see the possible values for this operation
      *
@@ -764,7 +764,7 @@ class ProfilesApi
      * @param  string|null $name Restrict to profiles whose name contains this value (case-insensitive). (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string|null $sort Which field to use when ordering the results. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ProfilesList'] to see the possible values for this operation
      *
@@ -820,7 +820,7 @@ class ProfilesApi
      * @param  string|null $name Restrict to profiles whose name contains this value (case-insensitive). (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string|null $sort Which field to use when ordering the results. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ProfilesList'] to see the possible values for this operation
      *

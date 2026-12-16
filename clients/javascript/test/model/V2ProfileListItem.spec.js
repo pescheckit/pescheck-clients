@@ -78,6 +78,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property subjectType (base name: "subject_type")', function() {
+      // uncomment below and update the code to test the property subjectType
+      //var instance = new PescheckApi.V2ProfileListItem();
+      //expect(instance).to.be();
+    });
+
     it('should have the property checkTypes (base name: "check_types")', function() {
       // uncomment below and update the code to test the property checkTypes
       //var instance = new PescheckApi.V2ProfileListItem();
