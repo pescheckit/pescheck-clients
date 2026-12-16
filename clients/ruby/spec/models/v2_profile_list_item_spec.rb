@@ -51,6 +51,12 @@ describe Pescheck::V2ProfileListItem do
     end
   end
 
+  describe 'test attribute "subject_type"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "check_types"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

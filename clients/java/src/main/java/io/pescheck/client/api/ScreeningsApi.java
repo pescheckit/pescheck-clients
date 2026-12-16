@@ -714,7 +714,7 @@ public class ScreeningsApi {
 
         /**
          * Set paginate
-         * @param paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+         * @param paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
          * @return APIv2ScreeningsListRequest
          */
         public APIv2ScreeningsListRequest paginate(@javax.annotation.Nullable Boolean paginate) {

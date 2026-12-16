@@ -24,6 +24,7 @@ V2ProfileUpdate::V2ProfileUpdate()
     m_NameIsSet = false;
     m_Description = utility::conversions::to_string_t("");
     m_DescriptionIsSet = false;
+    m_Subject_typeIsSet = false;
     m_ChecksIsSet = false;
 }
 
@@ -48,6 +49,13 @@ web::json::value V2ProfileUpdate::toJson() const
     {
         
         val[utility::conversions::to_string_t(_XPLATSTR("description"))] = ModelBase::toJson(m_Description);
+    }
+    if(m_Subject_typeIsSet)
+    {
+        
+        utility::string_t refVal = fromSubject_typeEnum(m_Subject_type);
+        val[utility::conversions::to_string_t(_XPLATSTR("subject_type"))] = ModelBase::toJson(refVal);
+        
     }
     if(m_ChecksIsSet)
     {
@@ -83,6 +91,18 @@ bool V2ProfileUpdate::fromJson(const web::json::value& val)
             
         }
     }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("subject_type")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setSubjectType;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setSubjectType);
+            
+            setSubjectType(toSubject_typeEnum(refVal_setSubjectType));
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("checks")));
@@ -112,6 +132,10 @@ void V2ProfileUpdate::toMultipart(std::shared_ptr<MultipartFormData> multipart, 
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("description")), m_Description));
     }
+    if(m_Subject_typeIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("subject_type")), fromSubject_typeEnum(m_Subject_type)));
+    }
     if(m_ChecksIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("checks")), m_Checks));
@@ -139,6 +163,12 @@ bool V2ProfileUpdate::fromMultiPart(std::shared_ptr<MultipartFormData> multipart
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("description"))), refVal_setDescription );
         setDescription(refVal_setDescription);
     }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        utility::string_t refVal_setSubjectType;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))), refVal_setSubjectType );
+        setSubjectType(toSubject_typeEnum(refVal_setSubjectType));
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
         std::vector<std::shared_ptr<V2ProfileUpdateCheck>> refVal_setChecks;
@@ -146,6 +176,33 @@ bool V2ProfileUpdate::fromMultiPart(std::shared_ptr<MultipartFormData> multipart
         setChecks(refVal_setChecks);
     }
     return ok;
+}
+
+V2ProfileUpdate::Subject_typeEnum V2ProfileUpdate::toSubject_typeEnum(const utility::string_t& value) const
+{
+    
+    if (value == utility::conversions::to_string_t("candidate")) {
+        return Subject_typeEnum::CANDIDATE;
+    }
+    
+    if (value == utility::conversions::to_string_t("organisation")) {
+        return Subject_typeEnum::ORGANISATION;
+    }
+    
+    throw std::invalid_argument("Invalid value for conversion to Subject_typeEnum");
+}
+
+
+const utility::string_t V2ProfileUpdate::fromSubject_typeEnum(const Subject_typeEnum value) const
+{
+    switch(value)
+    {
+        
+        case Subject_typeEnum::CANDIDATE: return utility::conversions::to_string_t("candidate");
+        
+        case Subject_typeEnum::ORGANISATION: return utility::conversions::to_string_t("organisation");
+        
+    }
 }
 
 
@@ -190,6 +247,27 @@ bool V2ProfileUpdate::descriptionIsSet() const
 void V2ProfileUpdate::unsetDescription()
 {
     m_DescriptionIsSet = false;
+}
+V2ProfileUpdate::Subject_typeEnum V2ProfileUpdate::getSubjectType() const
+{
+    return m_Subject_type;
+}
+
+
+void V2ProfileUpdate::setSubjectType(const Subject_typeEnum value)
+{
+    m_Subject_type = value;
+    m_Subject_typeIsSet = true;
+}
+
+bool V2ProfileUpdate::subjectTypeIsSet() const
+{
+    return m_Subject_typeIsSet;
+}
+
+void V2ProfileUpdate::unsetSubject_type()
+{
+    m_Subject_typeIsSet = false;
 }
 std::vector<std::shared_ptr<V2ProfileUpdateCheck>> V2ProfileUpdate::getChecks() const
 {

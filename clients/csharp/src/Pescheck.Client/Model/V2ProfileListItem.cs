@@ -43,7 +43,8 @@ namespace Pescheck.Client.Model
         /// <param name="name">name (required).</param>
         /// <param name="description">description (required).</param>
         /// <param name="isCustom">isCustom.</param>
-        public V2ProfileListItem(string name = default, string description = default, bool isCustom = default)
+        /// <param name="subjectType">* &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values..</param>
+        public V2ProfileListItem(string name = default, string description = default, bool isCustom = default, string subjectType = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -58,6 +59,7 @@ namespace Pescheck.Client.Model
             }
             this.Description = description;
             this.IsCustom = isCustom;
+            this.SubjectType = subjectType;
         }
 
         /// <summary>
@@ -91,6 +93,13 @@ namespace Pescheck.Client.Model
         /// </summary>
         [DataMember(Name = "is_custom", EmitDefaultValue = true)]
         public bool IsCustom { get; set; }
+
+        /// <summary>
+        /// * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+        /// </summary>
+        /// <value>* &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.</value>
+        [DataMember(Name = "subject_type", EmitDefaultValue = false)]
+        public string SubjectType { get; set; }
 
         /// <summary>
         /// Gets or Sets CheckTypes
@@ -146,6 +155,7 @@ namespace Pescheck.Client.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  IsCustom: ").Append(IsCustom).Append("\n");
+            sb.Append("  SubjectType: ").Append(SubjectType).Append("\n");
             sb.Append("  CheckTypes: ").Append(CheckTypes).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");

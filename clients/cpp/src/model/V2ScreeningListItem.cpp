@@ -24,6 +24,8 @@ V2ScreeningListItem::V2ScreeningListItem()
     m_IdIsSet = false;
     m_Status = utility::conversions::to_string_t("");
     m_StatusIsSet = false;
+    m_Subject_type = utility::conversions::to_string_t("");
+    m_Subject_typeIsSet = false;
     m_CandidateIsSet = false;
     m_ChecksIsSet = false;
     m_Dashboard_url = utility::conversions::to_string_t("");
@@ -66,10 +68,20 @@ web::json::value V2ScreeningListItem::toJson() const
         
         val[utility::conversions::to_string_t(_XPLATSTR("profile"))] = ModelBase::toJson(m_Profile.get());
     }
+    if(m_Subject_typeIsSet)
+    {
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("subject_type"))] = ModelBase::toJson(m_Subject_type);
+    }
     if(m_CandidateIsSet)
     {
         
         val[utility::conversions::to_string_t(_XPLATSTR("candidate"))] = ModelBase::toJson(m_Candidate);
+    }
+    if(m_Screened_organisation.has_value())
+    {
+        
+        val[utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))] = ModelBase::toJson(m_Screened_organisation.get());
     }
     if(m_ChecksIsSet)
     {
@@ -147,6 +159,17 @@ bool V2ScreeningListItem::fromJson(const web::json::value& val)
             
         }
     }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("subject_type")));
+        if(!fieldValue.is_null())
+        {
+            utility::string_t refVal_setSubjectType;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setSubjectType);
+            setSubjectType(refVal_setSubjectType);
+            
+        }
+    }
     if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("candidate"))))
     {
         const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("candidate")));
@@ -155,6 +178,17 @@ bool V2ScreeningListItem::fromJson(const web::json::value& val)
             std::shared_ptr<V2Candidate> refVal_setCandidate;
             ok &= ModelBase::fromJson(fieldValue, refVal_setCandidate);
             setCandidate(refVal_setCandidate);
+            
+        }
+    }
+    if(val.has_field(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))))
+    {
+        const web::json::value& fieldValue = val.at(utility::conversions::to_string_t(_XPLATSTR("screened_organisation")));
+        if(!fieldValue.is_null())
+        {
+            std::shared_ptr<V2ScreeningDetail_screened_organisation> refVal_setScreenedOrganisation;
+            ok &= ModelBase::fromJson(fieldValue, refVal_setScreenedOrganisation);
+            setScreenedOrganisation(refVal_setScreenedOrganisation);
             
         }
     }
@@ -239,9 +273,17 @@ void V2ScreeningListItem::toMultipart(std::shared_ptr<MultipartFormData> multipa
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("profile")), m_Profile.get()));
     }
+    if(m_Subject_typeIsSet)
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("subject_type")), m_Subject_type));
+    }
     if(m_CandidateIsSet)
     {
         multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("candidate")), m_Candidate));
+    }
+    if(m_Screened_organisation.has_value())
+    {
+        multipart->add(ModelBase::toHttpContent(namePrefix + utility::conversions::to_string_t(_XPLATSTR("screened_organisation")), m_Screened_organisation.get()));
     }
     if(m_ChecksIsSet)
     {
@@ -298,11 +340,23 @@ bool V2ScreeningListItem::fromMultiPart(std::shared_ptr<MultipartFormData> multi
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("profile"))), refVal_setProfile );
         setProfile(refVal_setProfile);
     }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))))
+    {
+        utility::string_t refVal_setSubjectType;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("subject_type"))), refVal_setSubjectType );
+        setSubjectType(refVal_setSubjectType);
+    }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("candidate"))))
     {
         std::shared_ptr<V2Candidate> refVal_setCandidate;
         ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("candidate"))), refVal_setCandidate );
         setCandidate(refVal_setCandidate);
+    }
+    if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))))
+    {
+        std::shared_ptr<V2ScreeningDetail_screened_organisation> refVal_setScreenedOrganisation;
+        ok &= ModelBase::fromHttpContent(multipart->getContent(utility::conversions::to_string_t(_XPLATSTR("screened_organisation"))), refVal_setScreenedOrganisation );
+        setScreenedOrganisation(refVal_setScreenedOrganisation);
     }
     if(multipart->hasContent(utility::conversions::to_string_t(_XPLATSTR("checks"))))
     {
@@ -420,6 +474,27 @@ void V2ScreeningListItem::unsetProfile()
 {
     m_Profile.reset();
 }
+utility::string_t V2ScreeningListItem::getSubjectType() const
+{
+    return m_Subject_type;
+}
+
+
+void V2ScreeningListItem::setSubjectType(const utility::string_t& value)
+{
+    m_Subject_type = value;
+    m_Subject_typeIsSet = true;
+}
+
+bool V2ScreeningListItem::subjectTypeIsSet() const
+{
+    return m_Subject_typeIsSet;
+}
+
+void V2ScreeningListItem::unsetSubject_type()
+{
+    m_Subject_typeIsSet = false;
+}
 std::shared_ptr<V2Candidate> V2ScreeningListItem::getCandidate() const
 {
     return m_Candidate;
@@ -440,6 +515,26 @@ bool V2ScreeningListItem::candidateIsSet() const
 void V2ScreeningListItem::unsetCandidate()
 {
     m_CandidateIsSet = false;
+}
+std::shared_ptr<V2ScreeningDetail_screened_organisation> V2ScreeningListItem::getScreenedOrganisation() const
+{
+    return m_Screened_organisation.get();
+}
+
+
+void V2ScreeningListItem::setScreenedOrganisation(const std::shared_ptr<V2ScreeningDetail_screened_organisation>& value)
+{
+    m_Screened_organisation = value;
+}
+
+bool V2ScreeningListItem::screenedOrganisationIsSet() const
+{
+    return m_Screened_organisation.has_value();
+}
+
+void V2ScreeningListItem::unsetScreened_organisation()
+{
+    m_Screened_organisation.reset();
 }
 std::vector<std::shared_ptr<V2ScreeningCheckListItem>> V2ScreeningListItem::getChecks() const
 {

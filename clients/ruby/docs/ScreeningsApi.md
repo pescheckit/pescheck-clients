@@ -98,7 +98,7 @@ Pescheck.configure do |config|
 end
 
 api_instance = Pescheck::ScreeningsApi.new
-v2_screening_create = Pescheck::V2ScreeningCreate.new({profile_id: 'profile_id_example', candidate: Pescheck::V2Candidate.new({first_name: 'first_name_example', last_name: 'last_name_example', email: 'email_example'})}) # V2ScreeningCreate | 
+v2_screening_create = Pescheck::V2ScreeningCreate.new({profile_id: 'profile_id_example'}) # V2ScreeningCreate | 
 
 begin
   
@@ -244,7 +244,7 @@ opts = {
   organisation: '38400000-8cf0-11bd-b23e-10b96e4ef00d', # String | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings.
   page: 1, # Integer | A page number within the paginated result set.
   page_size: 50, # Integer | Number of results to return per page.
-  paginate: true # Boolean | Enable/disable pagination. When false, max 500 records returned.
+  paginate: true # Boolean | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 }
 
 begin
@@ -281,7 +281,7 @@ end
 | **organisation** | **String** | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. | [optional] |
 | **page** | **Integer** | A page number within the paginated result set. | [optional][default to 1] |
 | **page_size** | **Integer** | Number of results to return per page. | [optional][default to 50] |
-| **paginate** | **Boolean** | Enable/disable pagination. When false, max 500 records returned. | [optional][default to true] |
+| **paginate** | **Boolean** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional][default to true] |
 
 ### Return type
 

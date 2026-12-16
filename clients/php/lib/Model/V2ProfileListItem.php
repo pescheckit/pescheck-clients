@@ -61,6 +61,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => 'string',
         'description' => 'string',
         'is_custom' => 'bool',
+        'subject_type' => 'string',
         'check_types' => 'string[]',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
@@ -78,6 +79,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => null,
         'description' => null,
         'is_custom' => null,
+        'subject_type' => null,
         'check_types' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
@@ -93,6 +95,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => false,
         'description' => true,
         'is_custom' => false,
+        'subject_type' => false,
         'check_types' => false,
         'created_at' => false,
         'updated_at' => false
@@ -188,6 +191,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => 'name',
         'description' => 'description',
         'is_custom' => 'is_custom',
+        'subject_type' => 'subject_type',
         'check_types' => 'check_types',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at'
@@ -203,6 +207,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => 'setName',
         'description' => 'setDescription',
         'is_custom' => 'setIsCustom',
+        'subject_type' => 'setSubjectType',
         'check_types' => 'setCheckTypes',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
@@ -218,6 +223,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'name' => 'getName',
         'description' => 'getDescription',
         'is_custom' => 'getIsCustom',
+        'subject_type' => 'getSubjectType',
         'check_types' => 'getCheckTypes',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
@@ -284,6 +290,7 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('is_custom', $data ?? [], null);
+        $this->setIfExists('subject_type', $data ?? [], null);
         $this->setIfExists('check_types', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
@@ -460,6 +467,33 @@ class V2ProfileListItem implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable is_custom cannot be null');
         }
         $this->container['is_custom'] = $is_custom;
+
+        return $this;
+    }
+
+    /**
+     * Gets subject_type
+     *
+     * @return string|null
+     */
+    public function getSubjectType()
+    {
+        return $this->container['subject_type'];
+    }
+
+    /**
+     * Sets subject_type
+     *
+     * @param string|null $subject_type * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+     *
+     * @return self
+     */
+    public function setSubjectType($subject_type)
+    {
+        if (is_null($subject_type)) {
+            throw new \InvalidArgumentException('non-nullable subject_type cannot be null');
+        }
+        $this->container['subject_type'] = $subject_type;
 
         return $this;
     }

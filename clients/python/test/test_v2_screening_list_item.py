@@ -43,6 +43,7 @@ class TestV2ScreeningListItem(unittest.TestCase):
                 profile = pescheck.models.v2_screening_detail_organisation.V2ScreeningDetail_organisation(
                     id = '', 
                     name = '', ),
+                subject_type = '',
                 candidate = pescheck.models.v2_candidate.V2Candidate(
                     first_name = '', 
                     last_name = '', 
@@ -54,6 +55,10 @@ class TestV2ScreeningListItem(unittest.TestCase):
                     postal_code = '', 
                     house_number = '', 
                     extension = '', ),
+                screened_organisation = pescheck.models.v2_screening_detail_screened_organisation.V2ScreeningDetail_screened_organisation(
+                    name = '', 
+                    country = '', 
+                    registration_number = '', ),
                 checks = [
                     pescheck.models.v2_screening_check_list_item.V2ScreeningCheckListItem(
                         id = '', 
@@ -85,6 +90,10 @@ class TestV2ScreeningListItem(unittest.TestCase):
                     postal_code = '', 
                     house_number = '', 
                     extension = '', ),
+                screened_organisation = pescheck.models.v2_screening_detail_screened_organisation.V2ScreeningDetail_screened_organisation(
+                    name = '', 
+                    country = '', 
+                    registration_number = '', ),
                 checks = [
                     pescheck.models.v2_screening_check_list_item.V2ScreeningCheckListItem(
                         id = '', 

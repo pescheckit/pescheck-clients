@@ -62,7 +62,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => 'string',
         'organisation' => '\Pescheck\Client\Model\V2ScreeningDetailOrganisation',
         'profile' => '\Pescheck\Client\Model\V2ScreeningDetailOrganisation',
+        'subject_type' => 'string',
         'candidate' => '\Pescheck\Client\Model\V2Candidate',
+        'screened_organisation' => '\Pescheck\Client\Model\V2ScreeningDetailScreenedOrganisation',
         'checks' => '\Pescheck\Client\Model\V2ScreeningCheckListItem[]',
         'candidate_wizard_url' => 'string',
         'dashboard_url' => 'string',
@@ -82,7 +84,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => null,
         'organisation' => null,
         'profile' => null,
+        'subject_type' => null,
         'candidate' => null,
+        'screened_organisation' => null,
         'checks' => null,
         'candidate_wizard_url' => 'uri',
         'dashboard_url' => 'uri',
@@ -100,7 +104,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => false,
         'organisation' => true,
         'profile' => true,
+        'subject_type' => false,
         'candidate' => false,
+        'screened_organisation' => true,
         'checks' => false,
         'candidate_wizard_url' => true,
         'dashboard_url' => false,
@@ -198,7 +204,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => 'status',
         'organisation' => 'organisation',
         'profile' => 'profile',
+        'subject_type' => 'subject_type',
         'candidate' => 'candidate',
+        'screened_organisation' => 'screened_organisation',
         'checks' => 'checks',
         'candidate_wizard_url' => 'candidate_wizard_url',
         'dashboard_url' => 'dashboard_url',
@@ -216,7 +224,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => 'setStatus',
         'organisation' => 'setOrganisation',
         'profile' => 'setProfile',
+        'subject_type' => 'setSubjectType',
         'candidate' => 'setCandidate',
+        'screened_organisation' => 'setScreenedOrganisation',
         'checks' => 'setChecks',
         'candidate_wizard_url' => 'setCandidateWizardUrl',
         'dashboard_url' => 'setDashboardUrl',
@@ -234,7 +244,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'status' => 'getStatus',
         'organisation' => 'getOrganisation',
         'profile' => 'getProfile',
+        'subject_type' => 'getSubjectType',
         'candidate' => 'getCandidate',
+        'screened_organisation' => 'getScreenedOrganisation',
         'checks' => 'getChecks',
         'candidate_wizard_url' => 'getCandidateWizardUrl',
         'dashboard_url' => 'getDashboardUrl',
@@ -303,7 +315,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('organisation', $data ?? [], null);
         $this->setIfExists('profile', $data ?? [], null);
+        $this->setIfExists('subject_type', $data ?? [], null);
         $this->setIfExists('candidate', $data ?? [], null);
+        $this->setIfExists('screened_organisation', $data ?? [], null);
         $this->setIfExists('checks', $data ?? [], null);
         $this->setIfExists('candidate_wizard_url', $data ?? [], null);
         $this->setIfExists('dashboard_url', $data ?? [], null);
@@ -349,6 +363,9 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         if ($this->container['candidate'] === null) {
             $invalidProperties[] = "'candidate' can't be null";
+        }
+        if ($this->container['screened_organisation'] === null && !$this->isNullableSetToNull('screened_organisation')) {
+            $invalidProperties[] = "'screened_organisation' is required";
         }
         if ($this->container['checks'] === null) {
             $invalidProperties[] = "'checks' can't be null";
@@ -503,6 +520,33 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
+     * Gets subject_type
+     *
+     * @return string|null
+     */
+    public function getSubjectType()
+    {
+        return $this->container['subject_type'];
+    }
+
+    /**
+     * Sets subject_type
+     *
+     * @param string|null $subject_type * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+     *
+     * @return self
+     */
+    public function setSubjectType($subject_type)
+    {
+        if (is_null($subject_type)) {
+            throw new \InvalidArgumentException('non-nullable subject_type cannot be null');
+        }
+        $this->container['subject_type'] = $subject_type;
+
+        return $this;
+    }
+
+    /**
      * Gets candidate
      *
      * @return \Pescheck\Client\Model\V2Candidate
@@ -525,6 +569,40 @@ class V2ScreeningListItem implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable candidate cannot be null');
         }
         $this->container['candidate'] = $candidate;
+
+        return $this;
+    }
+
+    /**
+     * Gets screened_organisation
+     *
+     * @return \Pescheck\Client\Model\V2ScreeningDetailScreenedOrganisation|null
+     */
+    public function getScreenedOrganisation()
+    {
+        return $this->container['screened_organisation'];
+    }
+
+    /**
+     * Sets screened_organisation
+     *
+     * @param \Pescheck\Client\Model\V2ScreeningDetailScreenedOrganisation|null $screened_organisation screened_organisation
+     *
+     * @return self
+     */
+    public function setScreenedOrganisation($screened_organisation)
+    {
+        if (is_null($screened_organisation)) {
+            array_push($this->openAPINullablesSetToNull, 'screened_organisation');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('screened_organisation', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['screened_organisation'] = $screened_organisation;
 
         return $this;
     }

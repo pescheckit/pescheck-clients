@@ -15,24 +15,33 @@ use serde::{Deserialize, Serialize};
 pub struct V2ScreeningCreate {
     #[serde(rename = "profile_id")]
     pub profile_id: uuid::Uuid,
-    #[serde(rename = "candidate")]
-    pub candidate: Box<models::V2Candidate>,
+    /// The candidate, for a candidate profile (every profile unless it says organisation).
+    #[serde(rename = "candidate", skip_serializing_if = "Option::is_none")]
+    pub candidate: Option<Box<models::V2Candidate>>,
+    /// The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+    #[serde(rename = "screened_organisation", skip_serializing_if = "Option::is_none")]
+    pub screened_organisation: Option<Box<models::V2ScreenedOrganisation>>,
     #[serde(rename = "checks", skip_serializing_if = "Option::is_none")]
     pub checks: Option<Vec<models::V2ScreeningCheck>>,
     #[serde(rename = "screening_notes", skip_serializing_if = "Option::is_none")]
     pub screening_notes: Option<Vec<models::V2ScreeningNoteInput>>,
+    /// Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+    #[serde(rename = "hold_for_screener", skip_serializing_if = "Option::is_none")]
+    pub hold_for_screener: Option<bool>,
     /// Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
     #[serde(rename = "division_id", skip_serializing_if = "Option::is_none")]
     pub division_id: Option<uuid::Uuid>,
 }
 
 impl V2ScreeningCreate {
-    pub fn new(profile_id: uuid::Uuid, candidate: models::V2Candidate) -> V2ScreeningCreate {
+    pub fn new(profile_id: uuid::Uuid) -> V2ScreeningCreate {
         V2ScreeningCreate {
             profile_id,
-            candidate: Box::new(candidate),
+            candidate: None,
+            screened_organisation: None,
             checks: None,
             screening_notes: None,
+            hold_for_screener: None,
             division_id: None,
         }
     }

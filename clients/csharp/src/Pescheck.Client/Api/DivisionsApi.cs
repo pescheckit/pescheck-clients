@@ -57,7 +57,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <returns>PaginatedDivisionReadOnlyList</returns>
         PaginatedDivisionReadOnlyList V2OrganisationsDivisionsList(int? page = default, int? pageSize = default, bool? paginate = default);
 
@@ -70,7 +70,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <returns>ApiResponse of PaginatedDivisionReadOnlyList</returns>
         ApiResponse<PaginatedDivisionReadOnlyList> V2OrganisationsDivisionsListWithHttpInfo(int? page = default, int? pageSize = default, bool? paginate = default);
         /// <summary>
@@ -181,7 +181,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedDivisionReadOnlyList</returns>
         System.Threading.Tasks.Task<PaginatedDivisionReadOnlyList> V2OrganisationsDivisionsListAsync(int? page = default, int? pageSize = default, bool? paginate = default, System.Threading.CancellationToken cancellationToken = default);
@@ -195,7 +195,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedDivisionReadOnlyList)</returns>
         System.Threading.Tasks.Task<ApiResponse<PaginatedDivisionReadOnlyList>> V2OrganisationsDivisionsListWithHttpInfoAsync(int? page = default, int? pageSize = default, bool? paginate = default, System.Threading.CancellationToken cancellationToken = default);
@@ -622,7 +622,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <returns>PaginatedDivisionReadOnlyList</returns>
         public PaginatedDivisionReadOnlyList V2OrganisationsDivisionsList(int? page = default, int? pageSize = default, bool? paginate = default)
         {
@@ -636,7 +636,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <returns>ApiResponse of PaginatedDivisionReadOnlyList</returns>
         public Pescheck.Client.Client.ApiResponse<PaginatedDivisionReadOnlyList> V2OrganisationsDivisionsListWithHttpInfo(int? page = default, int? pageSize = default, bool? paginate = default)
         {
@@ -694,7 +694,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedDivisionReadOnlyList</returns>
         public async System.Threading.Tasks.Task<PaginatedDivisionReadOnlyList> V2OrganisationsDivisionsListAsync(int? page = default, int? pageSize = default, bool? paginate = default, System.Threading.CancellationToken cancellationToken = default)
@@ -709,7 +709,7 @@ namespace Pescheck.Client.Api
         /// <exception cref="Pescheck.Client.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedDivisionReadOnlyList)</returns>
         public async System.Threading.Tasks.Task<Pescheck.Client.Client.ApiResponse<PaginatedDivisionReadOnlyList>> V2OrganisationsDivisionsListWithHttpInfoAsync(int? page = default, int? pageSize = default, bool? paginate = default, System.Threading.CancellationToken cancellationToken = default)

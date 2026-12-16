@@ -101,7 +101,7 @@ import (
 func main() {
 	page := int32(1) // int32 | A page number within the paginated result set. (optional) (default to 1)
 	pageSize := int32(50) // int32 | Number of results to return per page. (optional) (default to 50)
-	paginate := true // bool | Enable/disable pagination. When false, max 500 records returned. (optional) (default to true)
+	paginate := true // bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional) (default to true)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -128,7 +128,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int32** | A page number within the paginated result set. | [default to 1]
  **pageSize** | **int32** | Number of results to return per page. | [default to 50]
- **paginate** | **bool** | Enable/disable pagination. When false, max 500 records returned. | [default to true]
+ **paginate** | **bool** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [default to true]
 
 ### Return type
 

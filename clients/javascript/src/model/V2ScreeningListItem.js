@@ -15,6 +15,7 @@ import ApiClient from '../ApiClient';
 import V2Candidate from './V2Candidate';
 import V2ScreeningCheckListItem from './V2ScreeningCheckListItem';
 import V2ScreeningDetailOrganisation from './V2ScreeningDetailOrganisation';
+import V2ScreeningDetailScreenedOrganisation from './V2ScreeningDetailScreenedOrganisation';
 
 /**
  * The V2ScreeningListItem model module.
@@ -30,15 +31,16 @@ class V2ScreeningListItem {
      * @param organisation {module:model/V2ScreeningDetailOrganisation} 
      * @param profile {module:model/V2ScreeningDetailOrganisation} 
      * @param candidate {module:model/V2Candidate} 
+     * @param screenedOrganisation {module:model/V2ScreeningDetailScreenedOrganisation} 
      * @param checks {Array.<module:model/V2ScreeningCheckListItem>} 
      * @param candidateWizardUrl {String} 
      * @param dashboardUrl {String} 
      * @param createdAt {Date} 
      * @param updatedAt {Date} 
      */
-    constructor(id, organisation, profile, candidate, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
+    constructor(id, organisation, profile, candidate, screenedOrganisation, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
         
-        V2ScreeningListItem.initialize(this, id, organisation, profile, candidate, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt);
+        V2ScreeningListItem.initialize(this, id, organisation, profile, candidate, screenedOrganisation, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt);
     }
 
     /**
@@ -46,11 +48,12 @@ class V2ScreeningListItem {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, organisation, profile, candidate, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
+    static initialize(obj, id, organisation, profile, candidate, screenedOrganisation, checks, candidateWizardUrl, dashboardUrl, createdAt, updatedAt) { 
         obj['id'] = id;
         obj['organisation'] = organisation;
         obj['profile'] = profile;
         obj['candidate'] = candidate;
+        obj['screened_organisation'] = screenedOrganisation;
         obj['checks'] = checks;
         obj['candidate_wizard_url'] = candidateWizardUrl;
         obj['dashboard_url'] = dashboardUrl;
@@ -81,8 +84,14 @@ class V2ScreeningListItem {
             if (data.hasOwnProperty('profile')) {
                 obj['profile'] = V2ScreeningDetailOrganisation.constructFromObject(data['profile']);
             }
+            if (data.hasOwnProperty('subject_type')) {
+                obj['subject_type'] = ApiClient.convertToType(data['subject_type'], 'String');
+            }
             if (data.hasOwnProperty('candidate')) {
                 obj['candidate'] = ApiClient.convertToType(data['candidate'], V2Candidate);
+            }
+            if (data.hasOwnProperty('screened_organisation')) {
+                obj['screened_organisation'] = V2ScreeningDetailScreenedOrganisation.constructFromObject(data['screened_organisation']);
             }
             if (data.hasOwnProperty('checks')) {
                 obj['checks'] = ApiClient.convertToType(data['checks'], [V2ScreeningCheckListItem]);
@@ -131,9 +140,17 @@ class V2ScreeningListItem {
         if (data['profile']) { // data not null
           V2ScreeningDetailOrganisation.validateJSON(data['profile']);
         }
+        // ensure the json data is a string
+        if (data['subject_type'] && !(typeof data['subject_type'] === 'string' || data['subject_type'] instanceof String)) {
+            throw new Error("Expected the field `subject_type` to be a primitive type in the JSON string but got " + data['subject_type']);
+        }
         // validate the optional field `candidate`
         if (data['candidate']) { // data not null
           V2Candidate.validateJSON(data['candidate']);
+        }
+        // validate the optional field `screened_organisation`
+        if (data['screened_organisation']) { // data not null
+          V2ScreeningDetailScreenedOrganisation.validateJSON(data['screened_organisation']);
         }
         if (data['checks']) { // data not null
             // ensure the json data is an array
@@ -160,7 +177,7 @@ class V2ScreeningListItem {
 
 }
 
-V2ScreeningListItem.RequiredProperties = ["id", "organisation", "profile", "candidate", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"];
+V2ScreeningListItem.RequiredProperties = ["id", "organisation", "profile", "candidate", "screened_organisation", "checks", "candidate_wizard_url", "dashboard_url", "created_at", "updated_at"];
 
 /**
  * @member {String} id
@@ -183,9 +200,20 @@ V2ScreeningListItem.prototype['organisation'] = undefined;
 V2ScreeningListItem.prototype['profile'] = undefined;
 
 /**
+ * * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+ * @member {String} subject_type
+ */
+V2ScreeningListItem.prototype['subject_type'] = undefined;
+
+/**
  * @member {module:model/V2Candidate} candidate
  */
 V2ScreeningListItem.prototype['candidate'] = undefined;
+
+/**
+ * @member {module:model/V2ScreeningDetailScreenedOrganisation} screened_organisation
+ */
+V2ScreeningListItem.prototype['screened_organisation'] = undefined;
 
 /**
  * @member {Array.<module:model/V2ScreeningCheckListItem>} checks

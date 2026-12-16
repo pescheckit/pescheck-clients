@@ -338,7 +338,7 @@ namespace Example
             var organisation = "organisation_example";  // Guid? | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings. (optional) 
             var page = 1;  // int? | A page number within the paginated result set. (optional)  (default to 1)
             var pageSize = 50;  // int? | Number of results to return per page. (optional)  (default to 50)
-            var paginate = true;  // bool? | Enable/disable pagination. When false, max 500 records returned. (optional)  (default to true)
+            var paginate = true;  // bool? | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional)  (default to true)
 
             try
             {
@@ -382,7 +382,7 @@ catch (ApiException e)
 | **organisation** | **Guid?** | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. | [optional]  |
 | **page** | **int?** | A page number within the paginated result set. | [optional] [default to 1] |
 | **pageSize** | **int?** | Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool?** | Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool?** | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 
 ### Return type
 

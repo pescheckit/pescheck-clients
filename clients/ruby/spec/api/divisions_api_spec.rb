@@ -48,7 +48,7 @@ describe 'DivisionsApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :page A page number within the paginated result set.
   # @option opts [Integer] :page_size Number of results to return per page.
-  # @option opts [Boolean] :paginate Enable/disable pagination. When false, max 500 records returned.
+  # @option opts [Boolean] :paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
   # @return [PaginatedDivisionReadOnlyList]
   describe 'v2_organisations_divisions_list test' do
     it 'should work' do

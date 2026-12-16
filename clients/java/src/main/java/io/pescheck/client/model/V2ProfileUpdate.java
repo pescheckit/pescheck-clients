@@ -63,6 +63,63 @@ public class V2ProfileUpdate {
   @javax.annotation.Nullable
   private String description = "";
 
+  /**
+   * Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+   */
+  @JsonAdapter(SubjectTypeEnum.Adapter.class)
+  public enum SubjectTypeEnum {
+    CANDIDATE("candidate"),
+    
+    ORGANISATION("organisation");
+
+    private String value;
+
+    SubjectTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SubjectTypeEnum fromValue(String value) {
+      for (SubjectTypeEnum b : SubjectTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SubjectTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SubjectTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SubjectTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SubjectTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SubjectTypeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SUBJECT_TYPE = "subject_type";
+  @SerializedName(SERIALIZED_NAME_SUBJECT_TYPE)
+  @javax.annotation.Nullable
+  private SubjectTypeEnum subjectType;
+
   public static final String SERIALIZED_NAME_CHECKS = "checks";
   @SerializedName(SERIALIZED_NAME_CHECKS)
   @javax.annotation.Nonnull
@@ -106,6 +163,25 @@ public class V2ProfileUpdate {
 
   public void setDescription(@javax.annotation.Nullable String description) {
     this.description = description;
+  }
+
+
+  public V2ProfileUpdate subjectType(@javax.annotation.Nullable SubjectTypeEnum subjectType) {
+    this.subjectType = subjectType;
+    return this;
+  }
+
+  /**
+   * Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+   * @return subjectType
+   */
+  @javax.annotation.Nullable
+  public SubjectTypeEnum getSubjectType() {
+    return subjectType;
+  }
+
+  public void setSubjectType(@javax.annotation.Nullable SubjectTypeEnum subjectType) {
+    this.subjectType = subjectType;
   }
 
 
@@ -192,13 +268,14 @@ public class V2ProfileUpdate {
     V2ProfileUpdate v2ProfileUpdate = (V2ProfileUpdate) o;
     return Objects.equals(this.name, v2ProfileUpdate.name) &&
         Objects.equals(this.description, v2ProfileUpdate.description) &&
+        Objects.equals(this.subjectType, v2ProfileUpdate.subjectType) &&
         Objects.equals(this.checks, v2ProfileUpdate.checks)&&
         Objects.equals(this.additionalProperties, v2ProfileUpdate.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, checks, additionalProperties);
+    return Objects.hash(name, description, subjectType, checks, additionalProperties);
   }
 
   @Override
@@ -207,6 +284,7 @@ public class V2ProfileUpdate {
     sb.append("class V2ProfileUpdate {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    subjectType: ").append(toIndentedString(subjectType)).append("\n");
     sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -227,7 +305,7 @@ public class V2ProfileUpdate {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "checks"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "subject_type", "checks"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "checks"));
@@ -258,6 +336,13 @@ public class V2ProfileUpdate {
       }
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if ((jsonObj.get("subject_type") != null && !jsonObj.get("subject_type").isJsonNull()) && !jsonObj.get("subject_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subject_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject_type").toString()));
+      }
+      // validate the optional field `subject_type`
+      if (jsonObj.get("subject_type") != null && !jsonObj.get("subject_type").isJsonNull()) {
+        SubjectTypeEnum.validateJsonElement(jsonObj.get("subject_type"));
       }
       if (jsonObj.get("checks") != null) {
         if (!jsonObj.get("checks").isJsonArray()) {

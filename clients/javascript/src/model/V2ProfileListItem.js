@@ -71,6 +71,9 @@ class V2ProfileListItem {
             if (data.hasOwnProperty('is_custom')) {
                 obj['is_custom'] = ApiClient.convertToType(data['is_custom'], 'Boolean');
             }
+            if (data.hasOwnProperty('subject_type')) {
+                obj['subject_type'] = ApiClient.convertToType(data['subject_type'], 'String');
+            }
             if (data.hasOwnProperty('check_types')) {
                 obj['check_types'] = ApiClient.convertToType(data['check_types'], ['String']);
             }
@@ -108,6 +111,10 @@ class V2ProfileListItem {
         if (data['description'] && !(typeof data['description'] === 'string' || data['description'] instanceof String)) {
             throw new Error("Expected the field `description` to be a primitive type in the JSON string but got " + data['description']);
         }
+        // ensure the json data is a string
+        if (data['subject_type'] && !(typeof data['subject_type'] === 'string' || data['subject_type'] instanceof String)) {
+            throw new Error("Expected the field `subject_type` to be a primitive type in the JSON string but got " + data['subject_type']);
+        }
         // ensure the json data is an array
         if (!Array.isArray(data['check_types'])) {
             throw new Error("Expected the field `check_types` to be an array in the JSON data but got " + data['check_types']);
@@ -140,6 +147,12 @@ V2ProfileListItem.prototype['description'] = undefined;
  * @member {Boolean} is_custom
  */
 V2ProfileListItem.prototype['is_custom'] = undefined;
+
+/**
+ * * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+ * @member {String} subject_type
+ */
+V2ProfileListItem.prototype['subject_type'] = undefined;
 
 /**
  * @member {Array.<String>} check_types

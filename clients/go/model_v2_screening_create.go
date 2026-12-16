@@ -21,9 +21,14 @@ var _ MappedNullable = &V2ScreeningCreate{}
 // V2ScreeningCreate struct for V2ScreeningCreate
 type V2ScreeningCreate struct {
 	ProfileId string `json:"profile_id"`
-	Candidate V2Candidate `json:"candidate"`
+	// The candidate, for a candidate profile (every profile unless it says organisation).
+	Candidate *V2Candidate `json:"candidate,omitempty"`
+	// The organisation, for a profile whose subject_type is organisation. Replaces candidate.
+	ScreenedOrganisation *V2ScreenedOrganisation `json:"screened_organisation,omitempty"`
 	Checks []V2ScreeningCheck `json:"checks,omitempty"`
 	ScreeningNotes []V2ScreeningNoteInput `json:"screening_notes,omitempty"`
+	// Let a PESCHECK screener complete the VOG. When the only missing input is in the VOG check (no screening profiles chosen, for instance), the screening goes to HOLD, in the screeners' to-do list, instead of DRAFT. Any other missing input still gives DRAFT.
+	HoldForScreener *bool `json:"hold_for_screener,omitempty"`
 	// Create the screening for this department instead of the token's own organisation. Omit for the usual case. Same field as on webhook and OAuth application creation.
 	DivisionId *string `json:"division_id,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -35,10 +40,11 @@ type _V2ScreeningCreate V2ScreeningCreate
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV2ScreeningCreate(profileId string, candidate V2Candidate) *V2ScreeningCreate {
+func NewV2ScreeningCreate(profileId string) *V2ScreeningCreate {
 	this := V2ScreeningCreate{}
 	this.ProfileId = profileId
-	this.Candidate = candidate
+	var holdForScreener bool = false
+	this.HoldForScreener = &holdForScreener
 	return &this
 }
 
@@ -47,6 +53,8 @@ func NewV2ScreeningCreate(profileId string, candidate V2Candidate) *V2ScreeningC
 // but it doesn't guarantee that properties required by API are set
 func NewV2ScreeningCreateWithDefaults() *V2ScreeningCreate {
 	this := V2ScreeningCreate{}
+	var holdForScreener bool = false
+	this.HoldForScreener = &holdForScreener
 	return &this
 }
 
@@ -74,28 +82,68 @@ func (o *V2ScreeningCreate) SetProfileId(v string) {
 	o.ProfileId = v
 }
 
-// GetCandidate returns the Candidate field value
+// GetCandidate returns the Candidate field value if set, zero value otherwise.
 func (o *V2ScreeningCreate) GetCandidate() V2Candidate {
-	if o == nil {
+	if o == nil || IsNil(o.Candidate) {
 		var ret V2Candidate
 		return ret
 	}
-
-	return o.Candidate
+	return *o.Candidate
 }
 
-// GetCandidateOk returns a tuple with the Candidate field value
+// GetCandidateOk returns a tuple with the Candidate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *V2ScreeningCreate) GetCandidateOk() (*V2Candidate, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Candidate) {
 		return nil, false
 	}
-	return &o.Candidate, true
+	return o.Candidate, true
 }
 
-// SetCandidate sets field value
+// HasCandidate returns a boolean if a field has been set.
+func (o *V2ScreeningCreate) HasCandidate() bool {
+	if o != nil && !IsNil(o.Candidate) {
+		return true
+	}
+
+	return false
+}
+
+// SetCandidate gets a reference to the given V2Candidate and assigns it to the Candidate field.
 func (o *V2ScreeningCreate) SetCandidate(v V2Candidate) {
-	o.Candidate = v
+	o.Candidate = &v
+}
+
+// GetScreenedOrganisation returns the ScreenedOrganisation field value if set, zero value otherwise.
+func (o *V2ScreeningCreate) GetScreenedOrganisation() V2ScreenedOrganisation {
+	if o == nil || IsNil(o.ScreenedOrganisation) {
+		var ret V2ScreenedOrganisation
+		return ret
+	}
+	return *o.ScreenedOrganisation
+}
+
+// GetScreenedOrganisationOk returns a tuple with the ScreenedOrganisation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ScreeningCreate) GetScreenedOrganisationOk() (*V2ScreenedOrganisation, bool) {
+	if o == nil || IsNil(o.ScreenedOrganisation) {
+		return nil, false
+	}
+	return o.ScreenedOrganisation, true
+}
+
+// HasScreenedOrganisation returns a boolean if a field has been set.
+func (o *V2ScreeningCreate) HasScreenedOrganisation() bool {
+	if o != nil && !IsNil(o.ScreenedOrganisation) {
+		return true
+	}
+
+	return false
+}
+
+// SetScreenedOrganisation gets a reference to the given V2ScreenedOrganisation and assigns it to the ScreenedOrganisation field.
+func (o *V2ScreeningCreate) SetScreenedOrganisation(v V2ScreenedOrganisation) {
+	o.ScreenedOrganisation = &v
 }
 
 // GetChecks returns the Checks field value if set, zero value otherwise.
@@ -162,6 +210,38 @@ func (o *V2ScreeningCreate) SetScreeningNotes(v []V2ScreeningNoteInput) {
 	o.ScreeningNotes = v
 }
 
+// GetHoldForScreener returns the HoldForScreener field value if set, zero value otherwise.
+func (o *V2ScreeningCreate) GetHoldForScreener() bool {
+	if o == nil || IsNil(o.HoldForScreener) {
+		var ret bool
+		return ret
+	}
+	return *o.HoldForScreener
+}
+
+// GetHoldForScreenerOk returns a tuple with the HoldForScreener field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2ScreeningCreate) GetHoldForScreenerOk() (*bool, bool) {
+	if o == nil || IsNil(o.HoldForScreener) {
+		return nil, false
+	}
+	return o.HoldForScreener, true
+}
+
+// HasHoldForScreener returns a boolean if a field has been set.
+func (o *V2ScreeningCreate) HasHoldForScreener() bool {
+	if o != nil && !IsNil(o.HoldForScreener) {
+		return true
+	}
+
+	return false
+}
+
+// SetHoldForScreener gets a reference to the given bool and assigns it to the HoldForScreener field.
+func (o *V2ScreeningCreate) SetHoldForScreener(v bool) {
+	o.HoldForScreener = &v
+}
+
 // GetDivisionId returns the DivisionId field value if set, zero value otherwise.
 func (o *V2ScreeningCreate) GetDivisionId() string {
 	if o == nil || IsNil(o.DivisionId) {
@@ -205,12 +285,20 @@ func (o V2ScreeningCreate) MarshalJSON() ([]byte, error) {
 func (o V2ScreeningCreate) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["profile_id"] = o.ProfileId
-	toSerialize["candidate"] = o.Candidate
+	if !IsNil(o.Candidate) {
+		toSerialize["candidate"] = o.Candidate
+	}
+	if !IsNil(o.ScreenedOrganisation) {
+		toSerialize["screened_organisation"] = o.ScreenedOrganisation
+	}
 	if !IsNil(o.Checks) {
 		toSerialize["checks"] = o.Checks
 	}
 	if !IsNil(o.ScreeningNotes) {
 		toSerialize["screening_notes"] = o.ScreeningNotes
+	}
+	if !IsNil(o.HoldForScreener) {
+		toSerialize["hold_for_screener"] = o.HoldForScreener
 	}
 	if !IsNil(o.DivisionId) {
 		toSerialize["division_id"] = o.DivisionId
@@ -229,7 +317,6 @@ func (o *V2ScreeningCreate) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"profile_id",
-		"candidate",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -261,8 +348,10 @@ func (o *V2ScreeningCreate) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "profile_id")
 		delete(additionalProperties, "candidate")
+		delete(additionalProperties, "screened_organisation")
 		delete(additionalProperties, "checks")
 		delete(additionalProperties, "screening_notes")
+		delete(additionalProperties, "hold_for_screener")
 		delete(additionalProperties, "division_id")
 		o.AdditionalProperties = additionalProperties
 	}

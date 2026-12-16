@@ -124,7 +124,7 @@ with pescheck.ApiClient(configuration) as api_client:
     api_instance = pescheck.DivisionsApi(api_client)
     page = 1 # int | A page number within the paginated result set. (optional) (default to 1)
     page_size = 50 # int | Number of results to return per page. (optional) (default to 50)
-    paginate = True # bool | Enable/disable pagination. When false, max 500 records returned. (optional) (default to True)
+    paginate = True # bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional) (default to True)
 
     try:
         api_response = api_instance.v2_organisations_divisions_list(page=page, page_size=page_size, paginate=paginate)
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| A page number within the paginated result set. | [optional] [default to 1]
  **page_size** | **int**| Number of results to return per page. | [optional] [default to 50]
- **paginate** | **bool**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to True]
+ **paginate** | **bool**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to True]
 
 ### Return type
 

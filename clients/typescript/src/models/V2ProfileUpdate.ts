@@ -42,12 +42,32 @@ export interface V2ProfileUpdate {
      */
     description?: string;
     /**
+     * Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.
+     * 
+     * * `candidate` - Candidate
+     * * `organisation` - Organisation
+     * @type {V2ProfileUpdateSubjectTypeEnum}
+     * @memberof V2ProfileUpdate
+     */
+    subjectType?: V2ProfileUpdateSubjectTypeEnum;
+    /**
      * 
      * @type {Array<V2ProfileUpdateCheck>}
      * @memberof V2ProfileUpdate
      */
     checks: Array<V2ProfileUpdateCheck>;
 }
+
+
+/**
+ * @export
+ */
+export const V2ProfileUpdateSubjectTypeEnum = {
+    Candidate: 'candidate',
+    Organisation: 'organisation'
+} as const;
+export type V2ProfileUpdateSubjectTypeEnum = typeof V2ProfileUpdateSubjectTypeEnum[keyof typeof V2ProfileUpdateSubjectTypeEnum];
+
 
 /**
  * Check if a given object implements the V2ProfileUpdate interface.
@@ -70,6 +90,7 @@ export function V2ProfileUpdateFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
+        'subjectType': json['subject_type'] == null ? undefined : json['subject_type'],
         'checks': ((json['checks'] as Array<any>).map(V2ProfileUpdateCheckFromJSON)),
     };
 }
@@ -87,6 +108,7 @@ export function V2ProfileUpdateToJSONTyped(value?: V2ProfileUpdate | null, ignor
         
         'name': value['name'],
         'description': value['description'],
+        'subject_type': value['subjectType'],
         'checks': ((value['checks'] as Array<any>).map(V2ProfileUpdateCheckToJSON)),
     };
 }

@@ -23,7 +23,12 @@ module Pescheck
 
     attr_accessor :profile
 
+    # * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+    attr_accessor :subject_type
+
     attr_accessor :candidate
+
+    attr_accessor :screened_organisation
 
     attr_accessor :checks
 
@@ -46,7 +51,9 @@ module Pescheck
         :'status' => :'status',
         :'organisation' => :'organisation',
         :'profile' => :'profile',
+        :'subject_type' => :'subject_type',
         :'candidate' => :'candidate',
+        :'screened_organisation' => :'screened_organisation',
         :'checks' => :'checks',
         :'screening_notes' => :'screening_notes',
         :'candidate_wizard_url' => :'candidate_wizard_url',
@@ -73,7 +80,9 @@ module Pescheck
         :'status' => :'String',
         :'organisation' => :'V2ScreeningDetailOrganisation',
         :'profile' => :'V2ScreeningDetailOrganisation',
+        :'subject_type' => :'String',
         :'candidate' => :'V2Candidate',
+        :'screened_organisation' => :'V2ScreeningDetailScreenedOrganisation',
         :'checks' => :'Array<V2ScreeningCheckEntry>',
         :'screening_notes' => :'Array<V2ScreeningNote>',
         :'candidate_wizard_url' => :'String',
@@ -88,6 +97,7 @@ module Pescheck
       Set.new([
         :'organisation',
         :'profile',
+        :'screened_organisation',
         :'candidate_wizard_url',
       ])
     end
@@ -132,10 +142,22 @@ module Pescheck
         self.profile = nil
       end
 
+      if attributes.key?(:'subject_type')
+        self.subject_type = attributes[:'subject_type']
+      else
+        self.subject_type = nil
+      end
+
       if attributes.key?(:'candidate')
         self.candidate = attributes[:'candidate']
       else
         self.candidate = nil
+      end
+
+      if attributes.key?(:'screened_organisation')
+        self.screened_organisation = attributes[:'screened_organisation']
+      else
+        self.screened_organisation = nil
       end
 
       if attributes.key?(:'checks')
@@ -192,6 +214,10 @@ module Pescheck
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
+      if @subject_type.nil?
+        invalid_properties.push('invalid value for "subject_type", subject_type cannot be nil.')
+      end
+
       if @candidate.nil?
         invalid_properties.push('invalid value for "candidate", candidate cannot be nil.')
       end
@@ -225,6 +251,7 @@ module Pescheck
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
       return false if @status.nil?
+      return false if @subject_type.nil?
       return false if @candidate.nil?
       return false if @checks.nil?
       return false if @screening_notes.nil?
@@ -252,6 +279,16 @@ module Pescheck
       end
 
       @status = status
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] subject_type Value to be assigned
+    def subject_type=(subject_type)
+      if subject_type.nil?
+        fail ArgumentError, 'subject_type cannot be nil'
+      end
+
+      @subject_type = subject_type
     end
 
     # Custom attribute writer method with validation
@@ -323,7 +360,9 @@ module Pescheck
           status == o.status &&
           organisation == o.organisation &&
           profile == o.profile &&
+          subject_type == o.subject_type &&
           candidate == o.candidate &&
+          screened_organisation == o.screened_organisation &&
           checks == o.checks &&
           screening_notes == o.screening_notes &&
           candidate_wizard_url == o.candidate_wizard_url &&
@@ -341,7 +380,7 @@ module Pescheck
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, status, organisation, profile, candidate, checks, screening_notes, candidate_wizard_url, dashboard_url, created_at, updated_at].hash
+      [id, status, organisation, profile, subject_type, candidate, screened_organisation, checks, screening_notes, candidate_wizard_url, dashboard_url, created_at, updated_at].hash
     end
 
     # Builds the object from hash

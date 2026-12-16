@@ -8,8 +8,10 @@ Name | Type
 ------------ | -------------
 `profileId` | string
 `candidate` | [V2Candidate](V2Candidate.md)
+`screenedOrganisation` | [V2ScreenedOrganisation](V2ScreenedOrganisation.md)
 `checks` | [Array&lt;V2ScreeningCheck&gt;](V2ScreeningCheck.md)
 `screeningNotes` | [Array&lt;V2ScreeningNoteInput&gt;](V2ScreeningNoteInput.md)
+`holdForScreener` | boolean
 `divisionId` | string
 
 ## Example
@@ -21,8 +23,10 @@ import type { V2ScreeningCreate } from '@pescheckit/pescheck-client'
 const example = {
   "profileId": null,
   "candidate": null,
+  "screenedOrganisation": null,
   "checks": null,
   "screeningNotes": null,
+  "holdForScreener": null,
   "divisionId": null,
 } satisfies V2ScreeningCreate
 

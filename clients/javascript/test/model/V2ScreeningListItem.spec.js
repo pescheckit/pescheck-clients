@@ -78,8 +78,20 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property subjectType (base name: "subject_type")', function() {
+      // uncomment below and update the code to test the property subjectType
+      //var instance = new PescheckApi.V2ScreeningListItem();
+      //expect(instance).to.be();
+    });
+
     it('should have the property candidate (base name: "candidate")', function() {
       // uncomment below and update the code to test the property candidate
+      //var instance = new PescheckApi.V2ScreeningListItem();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property screenedOrganisation (base name: "screened_organisation")', function() {
+      // uncomment below and update the code to test the property screenedOrganisation
       //var instance = new PescheckApi.V2ScreeningListItem();
       //expect(instance).to.be();
     });

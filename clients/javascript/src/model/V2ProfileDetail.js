@@ -85,6 +85,9 @@ class V2ProfileDetail {
             if (data.hasOwnProperty('is_custom')) {
                 obj['is_custom'] = ApiClient.convertToType(data['is_custom'], 'Boolean');
             }
+            if (data.hasOwnProperty('subject_type')) {
+                obj['subject_type'] = ApiClient.convertToType(data['subject_type'], 'String');
+            }
             if (data.hasOwnProperty('checks')) {
                 obj['checks'] = ApiClient.convertToType(data['checks'], [V2ProfileCheckEntry]);
             }
@@ -139,6 +142,10 @@ class V2ProfileDetail {
         // ensure the json data is a string
         if (data['description'] && !(typeof data['description'] === 'string' || data['description'] instanceof String)) {
             throw new Error("Expected the field `description` to be a primitive type in the JSON string but got " + data['description']);
+        }
+        // ensure the json data is a string
+        if (data['subject_type'] && !(typeof data['subject_type'] === 'string' || data['subject_type'] instanceof String)) {
+            throw new Error("Expected the field `subject_type` to be a primitive type in the JSON string but got " + data['subject_type']);
         }
         if (data['checks']) { // data not null
             // ensure the json data is an array
@@ -198,6 +205,12 @@ V2ProfileDetail.prototype['description'] = undefined;
  * @member {Boolean} is_custom
  */
 V2ProfileDetail.prototype['is_custom'] = undefined;
+
+/**
+ * * `candidate` - Candidate * `organisation` - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+ * @member {String} subject_type
+ */
+V2ProfileDetail.prototype['subject_type'] = undefined;
 
 /**
  * @member {Array.<module:model/V2ProfileCheckEntry>} checks

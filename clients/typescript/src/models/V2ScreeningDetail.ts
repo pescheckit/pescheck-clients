@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { V2ScreeningDetailScreenedOrganisation } from './V2ScreeningDetailScreenedOrganisation';
+import {
+    V2ScreeningDetailScreenedOrganisationFromJSON,
+    V2ScreeningDetailScreenedOrganisationFromJSONTyped,
+    V2ScreeningDetailScreenedOrganisationToJSON,
+    V2ScreeningDetailScreenedOrganisationToJSONTyped,
+} from './V2ScreeningDetailScreenedOrganisation';
 import type { V2ScreeningDetailOrganisation } from './V2ScreeningDetailOrganisation';
 import {
     V2ScreeningDetailOrganisationFromJSON,
@@ -73,11 +80,26 @@ export interface V2ScreeningDetail {
      */
     profile: V2ScreeningDetailOrganisation | null;
     /**
+     * * `candidate` - Candidate
+     * * `organisation` - Organisation
+     * 
+     * Known values: candidate, organisation. New values may be added; handle unknown values.
+     * @type {string}
+     * @memberof V2ScreeningDetail
+     */
+    readonly subjectType: string;
+    /**
      * 
      * @type {V2Candidate}
      * @memberof V2ScreeningDetail
      */
     readonly candidate: V2Candidate;
+    /**
+     * 
+     * @type {V2ScreeningDetailScreenedOrganisation}
+     * @memberof V2ScreeningDetail
+     */
+    screenedOrganisation: V2ScreeningDetailScreenedOrganisation | null;
     /**
      * 
      * @type {Array<V2ScreeningCheckEntry>}
@@ -124,7 +146,9 @@ export function instanceOfV2ScreeningDetail(value: any): value is V2ScreeningDet
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('organisation' in value) || value['organisation'] === undefined) return false;
     if (!('profile' in value) || value['profile'] === undefined) return false;
+    if ((!('subjectType' in value) && !('subject_type' in value)) || (value['subjectType'] === undefined && value['subject_type'] === undefined)) return false;
     if (!('candidate' in value) || value['candidate'] === undefined) return false;
+    if ((!('screenedOrganisation' in value) && !('screened_organisation' in value)) || (value['screenedOrganisation'] === undefined && value['screened_organisation'] === undefined)) return false;
     if (!('checks' in value) || value['checks'] === undefined) return false;
     if ((!('screeningNotes' in value) && !('screening_notes' in value)) || (value['screeningNotes'] === undefined && value['screening_notes'] === undefined)) return false;
     if ((!('candidateWizardUrl' in value) && !('candidate_wizard_url' in value)) || (value['candidateWizardUrl'] === undefined && value['candidate_wizard_url'] === undefined)) return false;
@@ -148,7 +172,9 @@ export function V2ScreeningDetailFromJSONTyped(json: any, ignoreDiscriminator: b
         'status': json['status'],
         'organisation': V2ScreeningDetailOrganisationFromJSON(json['organisation']),
         'profile': V2ScreeningDetailOrganisationFromJSON(json['profile']),
+        'subjectType': json['subject_type'],
         'candidate': V2CandidateFromJSON(json['candidate']),
+        'screenedOrganisation': V2ScreeningDetailScreenedOrganisationFromJSON(json['screened_organisation']),
         'checks': ((json['checks'] as Array<any>).map(V2ScreeningCheckEntryFromJSON)),
         'screeningNotes': ((json['screening_notes'] as Array<any>).map(V2ScreeningNoteFromJSON)),
         'candidateWizardUrl': json['candidate_wizard_url'],
@@ -162,7 +188,7 @@ export function V2ScreeningDetailToJSON(json: any): V2ScreeningDetail {
     return V2ScreeningDetailToJSONTyped(json, false);
 }
 
-export function V2ScreeningDetailToJSONTyped(value?: Omit<V2ScreeningDetail, 'id'|'status'|'candidate'|'checks'|'screening_notes'|'candidate_wizard_url'|'dashboard_url'|'created_at'|'updated_at'> | null, ignoreDiscriminator: boolean = false): any {
+export function V2ScreeningDetailToJSONTyped(value?: Omit<V2ScreeningDetail, 'id'|'status'|'subject_type'|'candidate'|'checks'|'screening_notes'|'candidate_wizard_url'|'dashboard_url'|'created_at'|'updated_at'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -171,6 +197,7 @@ export function V2ScreeningDetailToJSONTyped(value?: Omit<V2ScreeningDetail, 'id
         
         'organisation': V2ScreeningDetailOrganisationToJSON(value['organisation']),
         'profile': V2ScreeningDetailOrganisationToJSON(value['profile']),
+        'screened_organisation': V2ScreeningDetailScreenedOrganisationToJSON(value['screenedOrganisation']),
     };
 }
 

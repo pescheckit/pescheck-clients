@@ -91,12 +91,30 @@ namespace Pescheck.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SubjectType'
+        /// </summary>
+        [Fact]
+        public void SubjectTypeTest()
+        {
+            // TODO unit test for the property 'SubjectType'
+        }
+
+        /// <summary>
         /// Test the property 'Candidate'
         /// </summary>
         [Fact]
         public void CandidateTest()
         {
             // TODO unit test for the property 'Candidate'
+        }
+
+        /// <summary>
+        /// Test the property 'ScreenedOrganisation'
+        /// </summary>
+        [Fact]
+        public void ScreenedOrganisationTest()
+        {
+            // TODO unit test for the property 'ScreenedOrganisation'
         }
 
         /// <summary>

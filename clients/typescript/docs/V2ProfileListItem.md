@@ -10,6 +10,7 @@ Name | Type
 `name` | string
 `description` | string
 `isCustom` | boolean
+`subjectType` | string
 `checkTypes` | Array&lt;string&gt;
 `createdAt` | Date
 `updatedAt` | Date
@@ -25,6 +26,7 @@ const example = {
   "name": null,
   "description": null,
   "isCustom": null,
+  "subjectType": null,
   "checkTypes": null,
   "createdAt": null,
   "updatedAt": null,

@@ -879,7 +879,7 @@ class ScreeningsApi:
         organisation: Annotated[Optional[UUID], Field(description="Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings.")] = None,
         page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of results to return per page.")] = None,
-        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, max 500 records returned.")] = None,
+        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -902,7 +902,7 @@ class ScreeningsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param paginate: Enable/disable pagination. When false, max 500 records returned.
+        :param paginate: Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
         :type paginate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -957,7 +957,7 @@ class ScreeningsApi:
         organisation: Annotated[Optional[UUID], Field(description="Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings.")] = None,
         page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of results to return per page.")] = None,
-        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, max 500 records returned.")] = None,
+        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -980,7 +980,7 @@ class ScreeningsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param paginate: Enable/disable pagination. When false, max 500 records returned.
+        :param paginate: Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
         :type paginate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1035,7 +1035,7 @@ class ScreeningsApi:
         organisation: Annotated[Optional[UUID], Field(description="Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings.")] = None,
         page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Number of results to return per page.")] = None,
-        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, max 500 records returned.")] = None,
+        paginate: Annotated[Optional[StrictBool], Field(description="Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1058,7 +1058,7 @@ class ScreeningsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param paginate: Enable/disable pagination. When false, max 500 records returned.
+        :param paginate: Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
         :type paginate: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

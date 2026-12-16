@@ -20,13 +20,39 @@ module Pescheck
 
     attr_accessor :description
 
+    # Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check. It cannot change: left out or the same, the profile keeps it; another value is rejected.  * `candidate` - Candidate * `organisation` - Organisation
+    attr_accessor :subject_type
+
     attr_accessor :checks
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'name' => :'name',
         :'description' => :'description',
+        :'subject_type' => :'subject_type',
         :'checks' => :'checks'
       }
     end
@@ -46,6 +72,7 @@ module Pescheck
       {
         :'name' => :'String',
         :'description' => :'String',
+        :'subject_type' => :'String',
         :'checks' => :'Array<V2ProfileUpdateCheck>'
       }
     end
@@ -84,6 +111,10 @@ module Pescheck
         self.description = ''
       end
 
+      if attributes.key?(:'subject_type')
+        self.subject_type = attributes[:'subject_type']
+      end
+
       if attributes.key?(:'checks')
         if (value = attributes[:'checks']).is_a?(Array)
           self.checks = value
@@ -119,6 +150,8 @@ module Pescheck
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @name.nil?
       return false if @name.to_s.length > 255
+      subject_type_validator = EnumAttributeValidator.new('String', ["candidate", "organisation"])
+      return false unless subject_type_validator.valid?(@subject_type)
       return false if @checks.nil?
       true
     end
@@ -135,6 +168,16 @@ module Pescheck
       end
 
       @name = name
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] subject_type Object to be assigned
+    def subject_type=(subject_type)
+      validator = EnumAttributeValidator.new('String', ["candidate", "organisation"])
+      unless validator.valid?(subject_type)
+        fail ArgumentError, "invalid value for \"subject_type\", must be one of #{validator.allowable_values}."
+      end
+      @subject_type = subject_type
     end
 
     # Custom attribute writer method with validation
@@ -154,6 +197,7 @@ module Pescheck
       self.class == o.class &&
           name == o.name &&
           description == o.description &&
+          subject_type == o.subject_type &&
           checks == o.checks
     end
 
@@ -166,7 +210,7 @@ module Pescheck
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, checks].hash
+      [name, description, subject_type, checks].hash
     end
 
     # Builds the object from hash

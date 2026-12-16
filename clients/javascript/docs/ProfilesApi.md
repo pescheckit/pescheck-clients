@@ -127,7 +127,7 @@ let opts = {
   'name': "name_example", // String | Restrict to profiles whose name contains this value (case-insensitive).
   'page': 1, // Number | A page number within the paginated result set.
   'pageSize': 50, // Number | Number of results to return per page.
-  'paginate': true, // Boolean | Enable/disable pagination. When false, max 500 records returned.
+  'paginate': true, // Boolean | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
   'sort': "sort_example" // String | Which field to use when ordering the results.
 };
 apiInstance.v2ProfilesList(opts).then((data) => {
@@ -148,7 +148,7 @@ Name | Type | Description  | Notes
  **name** | **String**| Restrict to profiles whose name contains this value (case-insensitive). | [optional] 
  **page** | **Number**| A page number within the paginated result set. | [optional] [default to 1]
  **pageSize** | **Number**| Number of results to return per page. | [optional] [default to 50]
- **paginate** | **Boolean**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true]
+ **paginate** | **Boolean**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true]
  **sort** | **String**| Which field to use when ordering the results. | [optional] 
 
 ### Return type

@@ -981,7 +981,7 @@ class ScreeningsApi
      * @param  string|null $organisation Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ScreeningsList'] to see the possible values for this operation
      *
      * @throws \Pescheck\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1000,7 +1000,7 @@ class ScreeningsApi
      * @param  string|null $organisation Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ScreeningsList'] to see the possible values for this operation
      *
      * @throws \Pescheck\Client\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1086,7 +1086,7 @@ class ScreeningsApi
      * @param  string|null $organisation Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ScreeningsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1108,7 +1108,7 @@ class ScreeningsApi
      * @param  string|null $organisation Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ScreeningsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1161,7 +1161,7 @@ class ScreeningsApi
      * @param  string|null $organisation Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department&#39;s screenings. (optional)
      * @param  int|null $page A page number within the paginated result set. (optional, default to 1)
      * @param  int|null $page_size Number of results to return per page. (optional, default to 50)
-     * @param  bool|null $paginate Enable/disable pagination. When false, max 500 records returned. (optional, default to true)
+     * @param  bool|null $paginate Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2ScreeningsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

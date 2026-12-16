@@ -115,7 +115,7 @@ Name | Type | Description  | Required | Notes
 **organisation** | Option<**uuid::Uuid**> | Restrict to screenings owned by this organisation. Use it with a parent-organisation token to list a single department's screenings. |  |
 **page** | Option<**i32**> | A page number within the paginated result set. |  |[default to 1]
 **page_size** | Option<**i32**> | Number of results to return per page. |  |[default to 50]
-**paginate** | Option<**bool**> | Enable/disable pagination. When false, max 500 records returned. |  |[default to true]
+**paginate** | Option<**bool**> | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. |  |[default to true]
 
 ### Return type
 

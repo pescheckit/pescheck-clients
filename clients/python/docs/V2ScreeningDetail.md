@@ -9,7 +9,9 @@ Name | Type | Description | Notes
 **status** | **str** |  | [readonly] 
 **organisation** | [**V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
 **profile** | [**V2ScreeningDetailOrganisation**](V2ScreeningDetailOrganisation.md) |  | 
+**subject_type** | **str** | * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values. | [readonly] 
 **candidate** | [**V2Candidate**](V2Candidate.md) |  | [readonly] 
+**screened_organisation** | [**V2ScreeningDetailScreenedOrganisation**](V2ScreeningDetailScreenedOrganisation.md) |  | 
 **checks** | [**List[V2ScreeningCheckEntry]**](V2ScreeningCheckEntry.md) |  | [readonly] 
 **screening_notes** | [**List[V2ScreeningNote]**](V2ScreeningNote.md) |  | [readonly] 
 **candidate_wizard_url** | **str** | Public wizard URL for the candidate. Null when no check needs candidate input. | [readonly] 

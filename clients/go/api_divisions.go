@@ -159,7 +159,7 @@ func (r ApiV2OrganisationsDivisionsListRequest) PageSize(pageSize int32) ApiV2Or
 	return r
 }
 
-// Enable/disable pagination. When false, max 500 records returned.
+// Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 func (r ApiV2OrganisationsDivisionsListRequest) Paginate(paginate bool) ApiV2OrganisationsDivisionsListRequest {
 	r.paginate = &paginate
 	return r

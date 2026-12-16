@@ -159,7 +159,7 @@ $is_custom = True; // bool | Restrict to custom (true) or system (false) profile
 $name = 'name_example'; // string | Restrict to profiles whose name contains this value (case-insensitive).
 $page = 1; // int | A page number within the paginated result set.
 $page_size = 50; // int | Number of results to return per page.
-$paginate = true; // bool | Enable/disable pagination. When false, max 500 records returned.
+$paginate = true; // bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 $sort = 'sort_example'; // string | Which field to use when ordering the results.
 
 try {
@@ -179,7 +179,7 @@ try {
 | **name** | **string**| Restrict to profiles whose name contains this value (case-insensitive). | [optional] |
 | **page** | **int**| A page number within the paginated result set. | [optional] [default to 1] |
 | **page_size** | **int**| Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 | **sort** | **string**| Which field to use when ordering the results. | [optional] |
 
 ### Return type

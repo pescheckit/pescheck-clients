@@ -33,6 +33,33 @@ namespace Pescheck.Client.Model
     public partial class V2ProfileCreate : IValidatableObject
     {
         /// <summary>
+        /// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+        /// </summary>
+        /// <value>Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SubjectTypeEnum
+        {
+            /// <summary>
+            /// Enum Candidate for value: candidate
+            /// </summary>
+            [EnumMember(Value = "candidate")]
+            Candidate = 1,
+
+            /// <summary>
+            /// Enum Organisation for value: organisation
+            /// </summary>
+            [EnumMember(Value = "organisation")]
+            Organisation = 2
+        }
+
+
+        /// <summary>
+        /// Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation
+        /// </summary>
+        /// <value>Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation</value>
+        [DataMember(Name = "subject_type", EmitDefaultValue = false)]
+        public SubjectTypeEnum? SubjectType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="V2ProfileCreate" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -42,8 +69,9 @@ namespace Pescheck.Client.Model
         /// </summary>
         /// <param name="name">name (required).</param>
         /// <param name="description">description (default to &quot;&quot;).</param>
+        /// <param name="subjectType">Who the profile screens: candidate (people, the default) or organisation. An organisation profile holds only these checks: watchlist2check.  * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation (default to SubjectTypeEnum.Candidate).</param>
         /// <param name="checks">checks (required).</param>
-        public V2ProfileCreate(string name = default, string description = @"", List<V2ProfileCheck> checks = default)
+        public V2ProfileCreate(string name = default, string description = @"", SubjectTypeEnum? subjectType = SubjectTypeEnum.Candidate, List<V2ProfileCheck> checks = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -59,6 +87,7 @@ namespace Pescheck.Client.Model
             this.Checks = checks;
             // use default value if no "description" provided
             this.Description = description ?? @"";
+            this.SubjectType = subjectType;
         }
 
         /// <summary>
@@ -89,6 +118,7 @@ namespace Pescheck.Client.Model
             sb.Append("class V2ProfileCreate {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  SubjectType: ").Append(SubjectType).Append("\n");
             sb.Append("  Checks: ").Append(Checks).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

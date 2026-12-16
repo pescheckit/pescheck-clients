@@ -37,6 +37,7 @@ class TestV2ProfileCreate(unittest.TestCase):
             return V2ProfileCreate(
                 name = '',
                 description = '',
+                subject_type = 'candidate',
                 checks = [
                     pescheck.models.v2_profile_check.V2ProfileCheck(
                         check_type = 'addresscheck', 

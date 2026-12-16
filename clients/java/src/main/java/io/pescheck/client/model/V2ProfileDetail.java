@@ -76,6 +76,11 @@ public class V2ProfileDetail {
   @javax.annotation.Nullable
   private Boolean isCustom;
 
+  public static final String SERIALIZED_NAME_SUBJECT_TYPE = "subject_type";
+  @SerializedName(SERIALIZED_NAME_SUBJECT_TYPE)
+  @javax.annotation.Nullable
+  private String subjectType;
+
   public static final String SERIALIZED_NAME_CHECKS = "checks";
   @SerializedName(SERIALIZED_NAME_CHECKS)
   @javax.annotation.Nonnull
@@ -214,6 +219,25 @@ public class V2ProfileDetail {
 
   public void setIsCustom(@javax.annotation.Nullable Boolean isCustom) {
     this.isCustom = isCustom;
+  }
+
+
+  public V2ProfileDetail subjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
+    return this;
+  }
+
+  /**
+   * * &#x60;candidate&#x60; - Candidate * &#x60;organisation&#x60; - Organisation  Known values: candidate, organisation. New values may be added; handle unknown values.
+   * @return subjectType
+   */
+  @javax.annotation.Nullable
+  public String getSubjectType() {
+    return subjectType;
+  }
+
+  public void setSubjectType(@javax.annotation.Nullable String subjectType) {
+    this.subjectType = subjectType;
   }
 
 
@@ -374,6 +398,7 @@ public class V2ProfileDetail {
         Objects.equals(this.name, v2ProfileDetail.name) &&
         Objects.equals(this.description, v2ProfileDetail.description) &&
         Objects.equals(this.isCustom, v2ProfileDetail.isCustom) &&
+        Objects.equals(this.subjectType, v2ProfileDetail.subjectType) &&
         Objects.equals(this.checks, v2ProfileDetail.checks) &&
         Objects.equals(this.totalPrice, v2ProfileDetail.totalPrice) &&
         Objects.equals(this.supportedCountriesOfWork, v2ProfileDetail.supportedCountriesOfWork) &&
@@ -388,7 +413,7 @@ public class V2ProfileDetail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, isCustom, checks, totalPrice, supportedCountriesOfWork, supportedCountriesOfResidence, candidateFields, createsAsDraft, draftReasons, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, name, description, isCustom, subjectType, checks, totalPrice, supportedCountriesOfWork, supportedCountriesOfResidence, candidateFields, createsAsDraft, draftReasons, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -399,6 +424,7 @@ public class V2ProfileDetail {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    isCustom: ").append(toIndentedString(isCustom)).append("\n");
+    sb.append("    subjectType: ").append(toIndentedString(subjectType)).append("\n");
     sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
     sb.append("    totalPrice: ").append(toIndentedString(totalPrice)).append("\n");
     sb.append("    supportedCountriesOfWork: ").append(toIndentedString(supportedCountriesOfWork)).append("\n");
@@ -427,7 +453,7 @@ public class V2ProfileDetail {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "description", "is_custom", "checks", "total_price", "supported_countries_of_work", "supported_countries_of_residence", "candidate_fields", "creates_as_draft", "draft_reasons", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "description", "is_custom", "subject_type", "checks", "total_price", "supported_countries_of_work", "supported_countries_of_residence", "candidate_fields", "creates_as_draft", "draft_reasons", "created_at", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "name", "description", "checks", "total_price", "supported_countries_of_work", "supported_countries_of_residence", "candidate_fields", "creates_as_draft", "draft_reasons", "created_at", "updated_at"));
@@ -461,6 +487,9 @@ public class V2ProfileDetail {
       }
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if ((jsonObj.get("subject_type") != null && !jsonObj.get("subject_type").isJsonNull()) && !jsonObj.get("subject_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `subject_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject_type").toString()));
       }
       if (jsonObj.get("checks") != null) {
         if (!jsonObj.get("checks").isJsonArray()) {

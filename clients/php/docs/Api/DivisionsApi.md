@@ -102,7 +102,7 @@ $apiInstance = new Pescheck\Client\Api\DivisionsApi(
 );
 $page = 1; // int | A page number within the paginated result set.
 $page_size = 50; // int | Number of results to return per page.
-$paginate = true; // bool | Enable/disable pagination. When false, max 500 records returned.
+$paginate = true; // bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object.
 
 try {
     $result = $apiInstance->v2OrganisationsDivisionsList($page, $page_size, $paginate);
@@ -118,7 +118,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **page** | **int**| A page number within the paginated result set. | [optional] [default to 1] |
 | **page_size** | **int**| Number of results to return per page. | [optional] [default to 50] |
-| **paginate** | **bool**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to true] |
+| **paginate** | **bool**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to true] |
 
 ### Return type
 

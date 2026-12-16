@@ -185,7 +185,7 @@ with pescheck.ApiClient(configuration) as api_client:
     name = 'name_example' # str | Restrict to profiles whose name contains this value (case-insensitive). (optional)
     page = 1 # int | A page number within the paginated result set. (optional) (default to 1)
     page_size = 50 # int | Number of results to return per page. (optional) (default to 50)
-    paginate = True # bool | Enable/disable pagination. When false, max 500 records returned. (optional) (default to True)
+    paginate = True # bool | Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional) (default to True)
     sort = 'sort_example' # str | Which field to use when ordering the results. (optional)
 
     try:
@@ -208,7 +208,7 @@ Name | Type | Description  | Notes
  **name** | **str**| Restrict to profiles whose name contains this value (case-insensitive). | [optional] 
  **page** | **int**| A page number within the paginated result set. | [optional] [default to 1]
  **page_size** | **int**| Number of results to return per page. | [optional] [default to 50]
- **paginate** | **bool**| Enable/disable pagination. When false, max 500 records returned. | [optional] [default to True]
+ **paginate** | **bool**| Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. | [optional] [default to True]
  **sort** | **str**| Which field to use when ordering the results. | [optional] 
 
 ### Return type

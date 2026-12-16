@@ -72,7 +72,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <returns>PaginatedV2ProfileListItemList</returns>
         PaginatedV2ProfileListItemList V2ProfilesList(string? checkType = default, bool? isCustom = default, string? name = default, int? page = default, int? pageSize = default, bool? paginate = default, string? sort = default);
@@ -89,7 +89,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <returns>ApiResponse of PaginatedV2ProfileListItemList</returns>
         ApiResponse<PaginatedV2ProfileListItemList> V2ProfilesListWithHttpInfo(string? checkType = default, bool? isCustom = default, string? name = default, int? page = default, int? pageSize = default, bool? paginate = default, string? sort = default);
@@ -224,7 +224,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedV2ProfileListItemList</returns>
@@ -242,7 +242,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedV2ProfileListItemList)</returns>
@@ -788,7 +788,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <returns>PaginatedV2ProfileListItemList</returns>
         public PaginatedV2ProfileListItemList V2ProfilesList(string? checkType = default, bool? isCustom = default, string? name = default, int? page = default, int? pageSize = default, bool? paginate = default, string? sort = default)
@@ -806,7 +806,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <returns>ApiResponse of PaginatedV2ProfileListItemList</returns>
         public Pescheck.Client.Client.ApiResponse<PaginatedV2ProfileListItemList> V2ProfilesListWithHttpInfo(string? checkType = default, bool? isCustom = default, string? name = default, int? page = default, int? pageSize = default, bool? paginate = default, string? sort = default)
@@ -884,7 +884,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PaginatedV2ProfileListItemList</returns>
@@ -903,7 +903,7 @@ namespace Pescheck.Client.Api
         /// <param name="name">Restrict to profiles whose name contains this value (case-insensitive). (optional)</param>
         /// <param name="page">A page number within the paginated result set. (optional, default to 1)</param>
         /// <param name="pageSize">Number of results to return per page. (optional, default to 50)</param>
-        /// <param name="paginate">Enable/disable pagination. When false, max 500 records returned. (optional, default to true)</param>
+        /// <param name="paginate">Enable/disable pagination. When false, the response is a plain array of at most 500 records instead of the paginated object. (optional, default to true)</param>
         /// <param name="sort">Which field to use when ordering the results. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PaginatedV2ProfileListItemList)</returns>
